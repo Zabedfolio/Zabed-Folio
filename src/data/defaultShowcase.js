@@ -93,7 +93,7 @@ export const defaultShowcase = [
     ],
     liveUrl: "https://neighbor-notes-client-eta.vercel.app/",
     githubUrl: "",
-    caseStudyUrl: "/case-study",
+    caseStudyUrl: "/case-study/neighbornotes",
     // TODO: Add local NeighborNotes screenshot in /public
     image: "https://i.ibb.co.com/xtYHqmCj/Mockup-Views-1x-PNG-20260727-210.png",
     logo: "/neighbornotes-bell.png",
@@ -118,7 +118,7 @@ export const defaultShowcase = [
     ],
     liveUrl: "",
     githubUrl: "https://github.com/Zabedfolio/Intelligent-Collaborative-Academic-Workspace",
-    caseStudyUrl: "",
+    caseStudyUrl: "/case-study/icaw",
     // TODO: Add local ICAW screenshot in /public
     image: "https://i.ibb.co.com/7Jnk8CkF/Mockup-Views-2x-PNG-20261107-135.png",
     logo: "/ICAW.png",

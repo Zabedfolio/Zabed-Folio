@@ -75,10 +75,10 @@ export default function NeighborNotesCaseStudy({ study, variant = "full", slug }
     return (
       <main className="min-h-screen bg-white text-[#1a1a1a] select-text">
         {/* Navigation */}
-        <div className="section-shell pt-10 flex items-center justify-between">
+        <div className="section-shell pt-10 flex items-center justify-between gap-4">
           <Link
-            href="/"
-            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-black/35 transition-colors hover:text-black/70"
+            href="/case-study"
+            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-black/45 transition-colors hover:text-[#12A36B]"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -92,7 +92,14 @@ export default function NeighborNotesCaseStudy({ study, variant = "full", slug }
                 clipRule="evenodd"
               />
             </svg>
-            Back home
+            All Case Studies
+          </Link>
+
+          <Link
+            href="/"
+            className="font-mono text-xs uppercase tracking-[0.2em] text-black/35 transition-colors hover:text-black/70"
+          >
+            Home
           </Link>
         </div>
 
@@ -204,16 +211,40 @@ export default function NeighborNotesCaseStudy({ study, variant = "full", slug }
         {/* Content Sections */}
         <section className="section-shell py-12 space-y-16">
           
+          {/* Introduction / Why This Case Study Story */}
+          {study?.introduction?.content && (
+            <div className="space-y-4 max-w-3xl">
+              <p className="font-mono text-xs uppercase tracking-[0.24em] text-black/35 font-semibold">
+                {study.introduction.heading || "Introduction & Story"}
+              </p>
+              <div className="space-y-4 text-[1.05rem] leading-[1.9] text-black/65 whitespace-pre-line">
+                {study.introduction.content}
+              </div>
+            </div>
+          )}
+
+          {/* Problem Narrative if any */}
+          {study?.problemIdentification?.content && (
+            <div className="space-y-4 max-w-3xl">
+              <p className="font-mono text-xs uppercase tracking-[0.24em] text-black/35 font-semibold">
+                {study.problemIdentification.heading || "The Problem"}
+              </p>
+              <div className="space-y-4 text-[1.02rem] leading-[1.85] text-black/60 whitespace-pre-line">
+                {study.problemIdentification.content}
+              </div>
+            </div>
+          )}
+
           {/* Market Stats if any */}
           {marketStats.length > 0 && (
             <div className="space-y-4">
               <p className="font-mono text-xs uppercase tracking-[0.24em] text-black/35 font-semibold">Supporting Stats</p>
-              <div className="grid gap-6 md:grid-cols-3">
+              <div className={`grid gap-6 ${marketStats.length >= 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
                 {marketStats.map((stat, i) => (
                   <div key={i} className="rounded-3xl border border-black/8 bg-white p-6 shadow-sm hover:border-[#1FB57A]/40 transition-colors">
                     <span className="text-[9px] font-mono text-black/40 font-bold uppercase tracking-wider">{stat.label}</span>
                     <p className="text-3xl font-extrabold text-[#1a1a1a] mt-2">{stat.value}</p>
-                    {stat.detail && <p className="text-[10px] text-black/40 mt-1">{stat.detail}</p>}
+                    {stat.detail && <p className="text-[11px] text-black/45 mt-1.5 leading-snug">{stat.detail}</p>}
                   </div>
                 ))}
               </div>
@@ -327,8 +358,12 @@ export default function NeighborNotesCaseStudy({ study, variant = "full", slug }
           {/* What I learned if any */}
           {study?.whatILearned && (
             <div className="space-y-4 pt-12 max-w-3xl border-t border-black/5">
-              <p className="font-mono text-xs uppercase tracking-[0.24em] text-black/35 font-semibold">What I Learned</p>
-              <p className="text-[1.05rem] leading-[1.9] text-black/55 italic">"{study.whatILearned}"</p>
+              <p className="font-mono text-xs uppercase tracking-[0.24em] text-black/35 font-semibold">
+                {typeof study.whatILearned === "object" ? study.whatILearned.heading || "What I Learned" : "What I Learned"}
+              </p>
+              <p className="text-[1.05rem] leading-[1.9] text-black/55 italic">
+                &ldquo;{typeof study.whatILearned === "string" ? study.whatILearned : study.whatILearned.content}&rdquo;
+              </p>
             </div>
           )}
 

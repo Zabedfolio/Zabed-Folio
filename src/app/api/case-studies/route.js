@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/mongodb";
 import { neighborNotesCaseStudyFallback } from "@/data/neighborNotesCaseStudy";
+import { icawCaseStudyFallback } from "@/data/icawCaseStudy";
 
 export async function GET() {
   try {
@@ -13,8 +14,8 @@ export async function GET() {
       );
     }
 
-    return NextResponse.json([neighborNotesCaseStudyFallback]);
+    return NextResponse.json([neighborNotesCaseStudyFallback, icawCaseStudyFallback]);
   } catch {
-    return NextResponse.json([neighborNotesCaseStudyFallback]);
+    return NextResponse.json([neighborNotesCaseStudyFallback, icawCaseStudyFallback]);
   }
 }

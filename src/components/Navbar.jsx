@@ -129,7 +129,7 @@ export default function Navbar() {
   return (
     <>
       {/* Desktop Vertical Sidebar Navigation Dock */}
-      <aside className="hidden md:flex fixed left-5 top-1/2 -translate-y-1/2 z-50 flex-col items-center gap-3 rounded-3xl border border-black/10 bg-white/80 p-2.5 shadow-xl shadow-black/5 backdrop-blur-xl">
+      <aside className="hidden md:flex fixed left-3 top-1/2 -translate-y-1/2 z-50 flex-col items-center gap-1.5 rounded-3xl border border-black/10 bg-white/85 p-2 shadow-xl shadow-black/5 backdrop-blur-xl">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = item.type === "link" && (item.isActive !== undefined ? item.isActive : pathname === item.href);
@@ -141,13 +141,16 @@ export default function Navbar() {
                   href={item.href}
                   onClick={item.onClick}
                   aria-label={item.label}
-                  className={`relative flex h-11 w-11 items-center justify-center rounded-2xl transition-all duration-300 ${
+                  className={`relative flex flex-col w-14 py-2 gap-1 items-center justify-center rounded-2xl transition-all duration-300 ${
                     isActive
                       ? "bg-[#1a1a1a] text-white shadow-md shadow-black/10"
-                      : "text-black/60 hover:bg-black/5 hover:text-[#1a1a1a]"
+                      : "text-black/65 hover:bg-black/5 hover:text-[#1a1a1a]"
                   }`}
                 >
-                  <Icon className="text-xl" />
+                  <Icon className="text-lg shrink-0" />
+                  <span className="text-[9.5px] font-bold leading-none tracking-tight whitespace-nowrap">
+                    {item.label}
+                  </span>
                   {isActive && (
                     <motion.span
                       layoutId="sidebarActivePill"
@@ -160,16 +163,14 @@ export default function Navbar() {
                 <button
                   onClick={item.onClick}
                   aria-label={item.label}
-                  className="relative flex h-11 w-11 items-center justify-center rounded-2xl text-black/60 hover:bg-black/5 hover:text-[#1a1a1a] transition-all duration-300"
+                  className="relative flex flex-col w-14 py-2 gap-1 items-center justify-center rounded-2xl text-black/65 hover:bg-black/5 hover:text-[#1a1a1a] transition-all duration-300 cursor-pointer"
                 >
-                  <Icon className="text-xl" />
+                  <Icon className="text-lg shrink-0" />
+                  <span className="text-[9.5px] font-bold leading-none tracking-tight whitespace-nowrap">
+                    {item.label}
+                  </span>
                 </button>
               )}
-
-              {/* Hover Tooltip */}
-              <div className="pointer-events-none absolute left-full ml-3 top-1/2 -translate-y-1/2 rounded-xl bg-[#1a1a1a] px-3 py-1.5 font-mono text-[11px] font-semibold text-white opacity-0 shadow-lg transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-1 whitespace-nowrap z-50">
-                {item.label}
-              </div>
             </div>
           );
         })}

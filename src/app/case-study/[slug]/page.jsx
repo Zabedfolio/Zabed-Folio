@@ -1,6 +1,7 @@
 import NeighborNotesCaseStudy from "@/components/NeighborNotesCaseStudy";
 import { getDb } from "@/lib/mongodb";
 import { neighborNotesCaseStudyFallback } from "@/data/neighborNotesCaseStudy";
+import { icawCaseStudyFallback } from "@/data/icawCaseStudy";
 
 export default async function CaseStudyDetailPage({ params }) {
   // Await params since Next.js 15/16 makes dynamic route parameters asynchronous
@@ -20,6 +21,8 @@ export default async function CaseStudyDetailPage({ params }) {
   // Fallback to static mockup data if not found or DB query fails
   if (!study && (slug === "neighbornotes" || slug === "fallback-case-study")) {
     study = neighborNotesCaseStudyFallback;
+  } else if (!study && slug === "icaw") {
+    study = icawCaseStudyFallback;
   }
 
   return (

@@ -185,37 +185,41 @@ export default function About() {
             </h1>
 
             {/* Title Line 2 */}
-            <h2 className="font-bricolage text-[clamp(1.35rem,3.6vw,2.85rem)] font-extrabold leading-[1.2] sm:leading-[1.15] tracking-[-0.035em] text-[#1a1a1a] flex flex-wrap items-center gap-x-2.5 sm:gap-x-3.5 gap-y-2 sm:gap-y-2.5">
-              <span className="w-full">Full-Stack Developer</span>
-
-              {/* E-commerce & SaaS with Icon */}
-              <span className="inline-flex items-center gap-2 sm:gap-3">
-                <span className="inline-flex items-center justify-center h-8 w-8 sm:h-11 sm:w-11 md:h-12 md:w-12 rounded-xl sm:rounded-2xl bg-[#1a1a1a] text-white shadow-md sm:shadow-lg shadow-black/10 transition-transform hover:scale-105 duration-300 shrink-0">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 sm:h-5 sm:w-5 text-[#1FB57A]">
-                    <polyline points="16 18 22 12 16 6"></polyline>
-                    <polyline points="8 6 2 12 8 18"></polyline>
-                  </svg>
-                </span>
-                <span>Building high-performance E-commerce,</span>
+            <h2 className="font-bricolage font-extrabold tracking-[-0.035em] text-[#1a1a1a] space-y-2">
+              <span className="block text-[clamp(1.45rem,3.6vw,2.75rem)] leading-[1.15]">
+                Full-Stack Developer
               </span>
 
-              {/* SaaS & AI-Powered Web Apps with Icon */}
-              <span className="inline-flex items-center gap-2 sm:gap-3">
-                <span className="inline-flex items-center justify-center h-8 w-8 sm:h-11 sm:w-11 md:h-12 md:w-12 rounded-xl sm:rounded-2xl bg-[#1a1a1a] text-white shadow-md sm:shadow-lg shadow-black/10 transition-transform hover:scale-105 duration-300 shrink-0">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 sm:h-5 sm:w-5 text-[#1FB57A]">
-                    <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
-                    <rect x="9" y="9" width="6" height="6"></rect>
-                    <line x1="9" y1="1" x2="9" y2="4"></line>
-                    <line x1="15" y1="1" x2="15" y2="4"></line>
-                    <line x1="9" y1="20" x2="9" y2="23"></line>
-                    <line x1="15" y1="20" x2="15" y2="23"></line>
-                    <line x1="20" y1="9" x2="23" y2="9"></line>
-                    <line x1="20" y1="15" x2="23" y2="15"></line>
-                    <line x1="1" y1="9" x2="4" y2="9"></line>
-                    <line x1="1" y1="15" x2="4" y2="15"></line>
-                  </svg>
+              <span className="flex flex-wrap lg:flex-nowrap items-center gap-x-2.5 gap-y-2 text-[clamp(1.02rem,2.05vw,1.62rem)] leading-[1.25]">
+                {/* E-commerce & SaaS with Icon */}
+                <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                  <span className="inline-flex items-center justify-center h-7 w-7 sm:h-9 sm:w-9 rounded-xl bg-[#1a1a1a] text-white shadow-md shadow-black/10 transition-transform hover:scale-105 duration-300 shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#1FB57A]">
+                      <polyline points="16 18 22 12 16 6"></polyline>
+                      <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                  </span>
+                  <span>Building high-performance E-commerce,</span>
                 </span>
-                <span>SaaS &amp; AI-powered web apps</span>
+
+                {/* SaaS & AI-Powered Web Apps with Icon */}
+                <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                  <span className="inline-flex items-center justify-center h-7 w-7 sm:h-9 sm:w-9 rounded-xl bg-[#1a1a1a] text-white shadow-md shadow-black/10 transition-transform hover:scale-105 duration-300 shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#1FB57A]">
+                      <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                      <rect x="9" y="9" width="6" height="6"></rect>
+                      <line x1="9" y1="1" x2="9" y2="4"></line>
+                      <line x1="15" y1="1" x2="15" y2="4"></line>
+                      <line x1="9" y1="20" x2="9" y2="23"></line>
+                      <line x1="15" y1="20" x2="15" y2="23"></line>
+                      <line x1="20" y1="9" x2="23" y2="9"></line>
+                      <line x1="20" y1="15" x2="23" y2="15"></line>
+                      <line x1="1" y1="9" x2="4" y2="9"></line>
+                      <line x1="1" y1="15" x2="4" y2="15"></line>
+                    </svg>
+                  </span>
+                  <span>SaaS &amp; AI-powered web apps</span>
+                </span>
               </span>
             </h2>
 
