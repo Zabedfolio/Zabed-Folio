@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function CaseStudyPage() {
   return (
-    <main className="min-h-screen bg-[#eeeeee]">
+    <main className="min-h-screen bg-[#eeeeee] pt-16 md:pt-0 md:pl-20">
       <CaseStudiesSection />
     </main>
   );

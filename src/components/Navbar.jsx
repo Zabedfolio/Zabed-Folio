@@ -128,45 +128,41 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Desktop Vertical Sidebar Navigation Dock */}
-      <aside className="hidden md:flex fixed left-3 top-1/2 -translate-y-1/2 z-50 flex-col items-center gap-1.5 rounded-3xl border border-black/10 bg-white/85 p-2 shadow-xl shadow-black/5 backdrop-blur-xl">
+      {/* Desktop Vertical Sidebar Navigation Dock (Expands cleanly on hover to show labels) */}
+      <aside className="group/sidebar hidden md:flex fixed left-4 top-1/2 -translate-y-1/2 z-50 flex-col gap-1.5 w-[58px] hover:w-44 rounded-3xl border border-black/10 bg-white/85 p-2 shadow-xl shadow-black/5 backdrop-blur-xl transition-all duration-300 ease-out overflow-hidden">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = item.type === "link" && (item.isActive !== undefined ? item.isActive : pathname === item.href);
 
           return (
-            <div key={item.label} className="relative group">
+            <div key={item.label} className="relative w-full">
               {item.type === "link" ? (
                 <Link
                   href={item.href}
                   onClick={item.onClick}
                   aria-label={item.label}
-                  className={`relative flex flex-col w-14 py-2 gap-1 items-center justify-center rounded-2xl transition-all duration-300 ${
+                  className={`relative flex items-center h-10 w-full px-[11px] rounded-2xl transition-all duration-200 ${
                     isActive
                       ? "bg-[#1a1a1a] text-white shadow-md shadow-black/10"
-                      : "text-black/65 hover:bg-black/5 hover:text-[#1a1a1a]"
+                      : "text-black/60 hover:bg-black/5 hover:text-[#1a1a1a]"
                   }`}
                 >
-                  <Icon className="text-lg shrink-0" />
-                  <span className="text-[9.5px] font-bold leading-none tracking-tight whitespace-nowrap">
+                  <Icon className="text-xl shrink-0" />
+                  <span className="ml-3 text-xs font-bold tracking-tight whitespace-nowrap opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-200">
                     {item.label}
                   </span>
                   {isActive && (
-                    <motion.span
-                      layoutId="sidebarActivePill"
-                      className="absolute -right-1 h-2 w-2 rounded-full bg-gradient-to-tr from-[#12A36B] to-[#1FB57A]"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
+                    <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#1FB57A] shrink-0 opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-200" />
                   )}
                 </Link>
               ) : (
                 <button
                   onClick={item.onClick}
                   aria-label={item.label}
-                  className="relative flex flex-col w-14 py-2 gap-1 items-center justify-center rounded-2xl text-black/65 hover:bg-black/5 hover:text-[#1a1a1a] transition-all duration-300 cursor-pointer"
+                  className="relative flex items-center h-10 w-full px-[11px] rounded-2xl text-black/60 hover:bg-black/5 hover:text-[#1a1a1a] transition-all duration-200 cursor-pointer"
                 >
-                  <Icon className="text-lg shrink-0" />
-                  <span className="text-[9.5px] font-bold leading-none tracking-tight whitespace-nowrap">
+                  <Icon className="text-xl shrink-0" />
+                  <span className="ml-3 text-xs font-bold tracking-tight whitespace-nowrap opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-200">
                     {item.label}
                   </span>
                 </button>

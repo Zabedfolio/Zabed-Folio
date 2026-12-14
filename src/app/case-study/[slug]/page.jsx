@@ -26,7 +26,7 @@ export default async function CaseStudyDetailPage({ params }) {
   }
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-white pt-16 md:pt-0 md:pl-20">
       <NeighborNotesCaseStudy variant="full" study={study} slug={slug} />
     </main>
   );

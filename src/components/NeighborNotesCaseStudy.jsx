@@ -94,13 +94,6 @@ export default function NeighborNotesCaseStudy({ study, variant = "full", slug }
             </svg>
             All Case Studies
           </Link>
-
-          <Link
-            href="/"
-            className="font-mono text-xs uppercase tracking-[0.2em] text-black/35 transition-colors hover:text-black/70"
-          >
-            Home
-          </Link>
         </div>
 
         {/* Hero Section */}
