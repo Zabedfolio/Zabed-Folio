@@ -11,7 +11,7 @@ import {
 
 
 
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -111,61 +111,7 @@ function AnimatedDigit({ char }) {
   );
 }
 
-// Hover image popup component
-function HoverImage({ src, alt, label }) {
-  const [visible, setVisible] = useState(false);
-  const [mouse, setMouse] = useState({ x: 0, y: 0 });
-
-  const handleMouseMove = (e) => {
-    setMouse({ x: e.clientX, y: e.clientY });
-  };
-
-  return (
-    <span
-      className="relative inline-block"
-      onMouseEnter={() => setVisible(true)}
-      onMouseLeave={() => setVisible(false)}
-      onMouseMove={handleMouseMove}
-    >
-      <span className="cursor-default font-semibold text-[#1a1a1a] underline decoration-dashed decoration-[#1FB57A]/60 underline-offset-4">
-        {label}
-      </span>
-
-      {visible && (
-        <span
-          className="pointer-events-none fixed z-50"
-          style={{ left: mouse.x + 20, top: mouse.y - 100 }}
-        >
-          <motion.span
-            initial={{ opacity: 0, scale: 0.88, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="block overflow-hidden rounded-2xl border border-black/10 shadow-2xl shadow-black/20 bg-white"
-            style={{ width: 260, height: 170 }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={src}
-              alt={alt}
-              className="h-full w-full object-cover"
-              draggable={false}
-            />
-          </motion.span>
-          <motion.span
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.1 }}
-            className="mt-1.5 block text-center font-mono text-[10px] tracking-widest text-black/40"
-          >
-            {alt}
-          </motion.span>
-        </span>
-      )}
-    </span>
-  );
-}
-
-
+// Social links bar
 const socialLinks = [
   {
     name: "Facebook",
@@ -239,27 +185,24 @@ export default function About() {
             </h1>
 
             {/* Title Line 2 */}
-            <h2 className="font-bricolage text-[clamp(1.55rem,4.6vw,4rem)] font-extrabold leading-[1.18] sm:leading-[1.12] tracking-[-0.04em] text-[#1a1a1a] flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-2.5 sm:gap-y-3">
-              <span>Full Stack Developer</span>
-              
-              {/* Web Solutions / SaaS with Icon */}
+            <h2 className="font-bricolage text-[clamp(1.35rem,3.6vw,2.85rem)] font-extrabold leading-[1.2] sm:leading-[1.15] tracking-[-0.035em] text-[#1a1a1a] flex flex-wrap items-center gap-x-2.5 sm:gap-x-3.5 gap-y-2 sm:gap-y-2.5">
+              <span className="w-full">Full-Stack Developer</span>
+
+              {/* E-commerce & SaaS with Icon */}
               <span className="inline-flex items-center gap-2 sm:gap-3">
-                <span className="inline-flex items-center justify-center h-8 w-8 sm:h-12 sm:w-12 md:h-14 md:w-14 rounded-xl sm:rounded-2xl bg-[#1a1a1a] text-white shadow-md sm:shadow-lg shadow-black/10 transition-transform hover:scale-105 duration-300 shrink-0">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 sm:h-6 sm:w-6 text-[#1FB57A]">
+                <span className="inline-flex items-center justify-center h-8 w-8 sm:h-11 sm:w-11 md:h-12 md:w-12 rounded-xl sm:rounded-2xl bg-[#1a1a1a] text-white shadow-md sm:shadow-lg shadow-black/10 transition-transform hover:scale-105 duration-300 shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 sm:h-5 sm:w-5 text-[#1FB57A]">
                     <polyline points="16 18 22 12 16 6"></polyline>
                     <polyline points="8 6 2 12 8 18"></polyline>
                   </svg>
                 </span>
-                <span className="inline sm:whitespace-nowrap">
-                  <span className="whitespace-nowrap">Building Saas,</span>{" "}
-                  <span className="whitespace-nowrap">E-commerce &amp;</span>
-                </span>
+                <span>Building high-performance E-commerce,</span>
               </span>
 
-              {/* Digital Products / AI with Icon */}
+              {/* SaaS & AI-Powered Web Apps with Icon */}
               <span className="inline-flex items-center gap-2 sm:gap-3">
-                <span className="inline-flex items-center justify-center h-8 w-8 sm:h-12 sm:w-12 md:h-14 md:w-14 rounded-xl sm:rounded-2xl bg-[#1a1a1a] text-white shadow-md sm:shadow-lg shadow-black/10 transition-transform hover:scale-105 duration-300 shrink-0">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 sm:h-6 sm:w-6 text-[#1FB57A]">
+                <span className="inline-flex items-center justify-center h-8 w-8 sm:h-11 sm:w-11 md:h-12 md:w-12 rounded-xl sm:rounded-2xl bg-[#1a1a1a] text-white shadow-md sm:shadow-lg shadow-black/10 transition-transform hover:scale-105 duration-300 shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 sm:h-5 sm:w-5 text-[#1FB57A]">
                     <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
                     <rect x="9" y="9" width="6" height="6"></rect>
                     <line x1="9" y1="1" x2="9" y2="4"></line>
@@ -272,10 +215,7 @@ export default function About() {
                     <line x1="1" y1="15" x2="4" y2="15"></line>
                   </svg>
                 </span>
-                <span className="inline sm:whitespace-nowrap">
-                  <span className="whitespace-nowrap">AI-Powered</span>{" "}
-                  <span className="whitespace-nowrap">Web Apps</span>
-                </span>
+                <span>SaaS &amp; AI-powered web apps</span>
               </span>
             </h2>
 
@@ -298,7 +238,7 @@ export default function About() {
             </div>
           </motion.div>
 
-          {/* Intro Paragraphs */}
+          {/* Intro Paragraphs & Proof Stats */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -306,28 +246,42 @@ export default function About() {
             className="space-y-4 text-[1.05rem] leading-[1.85] text-black/65 font-normal pt-2"
           >
             <p>
-              I'm a Web Developer, Designer, and Tech Enthusiast from Chittagong, Bangladesh <span className="opacity-100 text-black font-normal inline-block select-none">🇧🇩</span>. I've been coding and building web applications for about <span className="font-bold text-lg text-[#1a1a1a]">{months}</span> months — or <span className="italic">exactly</span>{" "}
-              <span className="font-mono font-extrabold text-base sm:text-lg text-[#12A36B] tracking-tight px-1 tabular-nums inline-flex items-baseline">
-                {seconds !== null ? (
-                  formatSeconds(seconds).split("").map((char, i, arr) => {
-                    const posFromRight = arr.length - 1 - i;
-                    return <AnimatedDigit key={posFromRight} char={char} />;
-                  })
-                ) : (
-                  <span>...</span>
-                )}
-              </span>{" "}
-              Seconds!
+              I&apos;m a Full-Stack Developer from Chittagong, Bangladesh <span className="opacity-100 text-black font-normal inline-block select-none">🇧🇩</span>. I build fast e-commerce stores, SaaS products and AI-powered web apps. I&apos;ve shipped two live client stores, including one that cut mobile load times by 70%.
             </p>
 
             <p className="leading-[2.2]">
               I use <TechBadge techKey="react" />, <TechBadge techKey="next" />, <TechBadge techKey="express" />, <TechBadge techKey="postgres" />, <TechBadge techKey="mongo" />, <TechBadge techKey="tailwind" />, and <TechBadge techKey="typescript" /> most of the time. My focus is on building clean, high-performance web products, scalable APIs, and intuitive user interfaces.
             </p>
 
-            <p>
-              I have developed modern software applications for clients and personal projects, crafting digital experiences that perform seamlessly. I love what I do ❤️.
-            </p>
+            {/* Proof Stats Row */}
+            <div className="pt-2 space-y-2">
+              <div className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-2xl bg-white border border-black/10 px-4 py-2.5 shadow-sm text-xs sm:text-sm font-mono font-bold text-[#1a1a1a]">
+                <span className="text-[#12A36B]">2 live client stores</span>
+                <span className="text-black/25">·</span>
+                <span>70% faster mobile load</span>
+                <span className="text-black/25">·</span>
+                <span>6-dev team led</span>
+              </div>
+
+              <p className="text-xs sm:text-sm text-black/45 font-normal">
+                Building web apps for <span className="font-semibold text-black/65">{months}</span> months —{" "}
+                <span className="font-mono font-semibold text-xs text-[#12A36B]/85 tracking-tight tabular-nums inline-flex items-baseline">
+                  {seconds !== null ? (
+                    formatSeconds(seconds).split("").map((char, i, arr) => {
+                      const posFromRight = arr.length - 1 - i;
+                      return <AnimatedDigit key={posFromRight} char={char} />;
+                    })
+                  ) : (
+                    <span>...</span>
+                  )}
+                </span>{" "}
+                seconds and counting.
+              </p>
+            </div>
           </motion.div>
+
+          {/* Production Engineering Showcase (Flagship Works) */}
+          <ProductionShowcase />
 
           {/* Section Heading: Little more about me.. */}
           <motion.div
@@ -342,36 +296,20 @@ export default function About() {
             </h3>
           </motion.div>
 
-          {/* Story Narrative Paragraphs */}
+          {/* Condensed Story Narrative */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="space-y-6 text-[1.05rem] leading-[1.85] text-black/65 font-normal"
+            className="space-y-3 text-[1.05rem] leading-[1.8] text-black/65 font-normal pb-6"
           >
             <p>
-              It started in <span className="font-semibold text-[#1a1a1a]">March 2024</span> — I discovered a full web development playlist online. Watching raw code turn into live interactive elements in the browser felt like unlocking a whole new creative world.
+              I started web development in <span className="font-semibold text-[#1a1a1a]">March 2024</span>, hooked by turning raw code into live interactive experiences.
             </p>
-
-            <p className="relative">
-              Then came{" "}
-              <HoverImage
-                src="https://i.ibb.co.com/rf7qNgB2/credit-prothom-alo.webp"
-                alt="July Uprising"
-                label="July 2024"
-              />
-              . Bangladesh saw a student uprising, internet blackouts occurred, and momentum paused. Weeks went by, but the passion never truly left.
-            </p>
-
             <p>
-              By <span className="font-semibold text-[#1a1a1a]">September 2024</span>, I re-ignited my learning. And on <span className="font-semibold text-[#1a1a1a]">December 24, 2025</span>, I enrolled in Programming Hero's web development course.
+              In <span className="font-semibold text-[#1a1a1a]">January 2026</span>, I went all-in on the full-stack path—building with React, Next.js, Express.js, MongoDB, PostgreSQL, and REST APIs.
             </p>
-
-            <p>
-              <span className="font-semibold text-[#1a1a1a]">January 1, 2026.</span> I went all-in. HTML, CSS, Tailwind CSS, JavaScript, React, Next.js, Express.js, MongoDB, PostgreSQL, and REST APIs. Each piece built upon the last into a full stack workflow.
-            </p>
-
             <p>
               My{" "}
               <a
@@ -385,17 +323,9 @@ export default function About() {
                   <path d="M3.5 1.5a.5.5 0 0 0 0 1H8.29L1.65 9.15a.5.5 0 1 0 .7.7L9 3.21V8a.5.5 0 0 0 1 0V2a.5.5 0 0 0-.5-.5H3.5Z" />
                 </svg>
               </a>
-              {" "}was a knowledge-base platform. I'm constantly learning, building real-world applications, and sharpening my skill set every day.
+              {" "}was a knowledge-base platform, and I&apos;m still building real-world apps every day.
             </p>
-
-            <blockquote className="mt-8 border-l-2 border-[#12A36B]/50 pl-5 text-base italic leading-7 text-black/50">
-              "The best time to start was yesterday. The second best time is{" "}
-              <span className="font-semibold not-italic text-[#1a1a1a]">right now.</span>"
-            </blockquote>
           </motion.div>
-
-          {/* Production Engineering Showcase (Flagship Works) */}
-          <ProductionShowcase />
 
           {/* 5-Step Work Process (From Meeting to Launch) */}
           <WorkProcess />

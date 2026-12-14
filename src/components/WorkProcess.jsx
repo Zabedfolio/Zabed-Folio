@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import Link from "next/link";
 import Image from "next/image";
 import {
   HiOutlineVideoCamera,
@@ -245,20 +244,22 @@ export default function WorkProcess() {
                   <HiOutlineSparkles className="text-xs" />
                   <span className="whitespace-nowrap">Your Project Starts With Step 01</span>
                 </div>
-                <h3 className="text-base sm:text-lg font-bold text-white tracking-tight truncate">
-                  Looking to start a project? Book a free 30-min strategy call.
+                <h3 className="text-base sm:text-lg font-bold text-white tracking-tight leading-snug">
+                  Ready to start a project? Book a free 30-min call.
                 </h3>
               </div>
             </div>
 
             <div className="shrink-0 pt-2 sm:pt-0">
-              <Link
-                href="/30-min"
+              <a
+                href="https://zabedmahmud.com/30-min"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#0B3B2B] hover:bg-neutral-100 text-xs sm:text-sm font-mono font-extrabold shadow-md transition-transform hover:scale-105 active:scale-95 whitespace-nowrap"
               >
                 <span className="whitespace-nowrap">Book 30-Min Strategy Call</span>
                 <HiOutlineArrowRight className="text-sm shrink-0" />
-              </Link>
+              </a>
             </div>
           </motion.div>
 

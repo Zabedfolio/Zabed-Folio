@@ -53,6 +53,7 @@ function ProjectLogo({ logo, title }) {
 export default function ProductionShowcase() {
   const [items, setItems] = useState(defaultShowcase);
   const [activeId, setActiveId] = useState(defaultShowcase[0].id);
+  const [brokenImages, setBrokenImages] = useState({});
 
   useEffect(() => {
     async function loadShowcase() {
@@ -76,6 +77,8 @@ export default function ProductionShowcase() {
   }, []);
 
   const activeItem = items.find((it) => (it.id || it._id) === activeId) || items[0];
+  const activeItemId = activeItem ? (activeItem.id || activeItem._id) : "";
+  const hasValidImage = Boolean(activeItem?.image) && !brokenImages[activeItemId];
 
   return (
     <section id="proof-of-work" className="relative z-10 pt-16 pb-24 sm:pt-24 sm:pb-32 border-t border-black/8">
@@ -193,7 +196,7 @@ export default function ProductionShowcase() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#1FB57A] to-[#12A36B] hover:from-[#19A36D] hover:to-[#0E8A5A] text-white text-xs sm:text-sm font-bold shadow-md shadow-[#12A36B]/20 hover:shadow-lg hover:shadow-[#12A36B]/30 transition-all hover:scale-[1.02] active:scale-[0.98]"
                       >
-                        <span>Visit Live Platform</span>
+                        <span>{activeItem.id === "neighbornotes" ? "Visit Live Platform" : "Visit Live Site"}</span>
                         <HiOutlineExternalLink className="text-base" />
                       </a>
                     )}
@@ -222,48 +225,50 @@ export default function ProductionShowcase() {
                   </div>
                 </div>
 
-                {/* Right Side: Mockup Image & Floating Metric Chips (5 Cols) */}
+                {/* Right Side: Mockup Image (only when screenshot exists & loads) + Impact Metric Chips (5 Cols) */}
                 <div className="lg:col-span-5 relative">
-                  {/* Browser Window Chrome */}
-                  <div className="relative rounded-2xl sm:rounded-3xl border border-black/10 bg-[#fafafa] p-2.5 sm:p-3 shadow-lg shadow-black/5 overflow-hidden">
-                    {/* Top Browser dots */}
-                    <div className="flex items-center gap-1.5 pb-2.5 px-1 border-b border-black/5">
-                      <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80 inline-block" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80 inline-block" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80 inline-block" />
-                      <span className="ml-2 text-[10px] font-mono text-black/35 truncate">
-                        {(() => {
-                          if (!activeItem.liveUrl) return "production-build.preview";
-                          try {
-                            const u = activeItem.liveUrl.startsWith("http") ? activeItem.liveUrl : `https://${activeItem.liveUrl}`;
-                            return new URL(u).hostname.replace(/^www\./, "");
-                          } catch {
-                            return "production-build.preview";
-                          }
-                        })()}
-                      </span>
-                    </div>
+                  {/* TODO: Add local screenshot assets in /public for projects without a working preview image */}
+                  {hasValidImage && (
+                    <div className="relative rounded-2xl sm:rounded-3xl border border-black/10 bg-[#fafafa] p-2.5 sm:p-3 shadow-lg shadow-black/5 overflow-hidden">
+                      {/* Top Browser dots */}
+                      <div className="flex items-center gap-1.5 pb-2.5 px-1 border-b border-black/5">
+                        <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80 inline-block" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80 inline-block" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80 inline-block" />
+                        <span className="ml-2 text-[10px] font-mono text-black/35 truncate">
+                          {(() => {
+                            if (!activeItem.liveUrl) return "production-build.preview";
+                            try {
+                              const u = activeItem.liveUrl.startsWith("http") ? activeItem.liveUrl : `https://${activeItem.liveUrl}`;
+                              return new URL(u).hostname.replace(/^www\./, "");
+                            } catch {
+                              return "production-build.preview";
+                            }
+                          })()}
+                        </span>
+                      </div>
 
-                    {/* Image Mockup */}
-                    <div className="relative aspect-[16/11] w-full rounded-xl sm:rounded-2xl overflow-hidden bg-black/5">
-                      {activeItem.image ? (
-                        // eslint-disable-next-line @next/next/no-img-element
+                      {/* Image Mockup */}
+                      <div className="relative aspect-[16/11] w-full rounded-xl sm:rounded-2xl overflow-hidden bg-black/5">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={activeItem.image}
                           alt={activeItem.title}
+                          onError={() =>
+                            setBrokenImages((prev) => ({
+                              ...prev,
+                              [activeItemId]: true,
+                            }))
+                          }
                           className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                         />
-                      ) : (
-                        <div className="h-full w-full flex items-center justify-center text-black/30 font-mono text-xs">
-                          Live Architecture Preview
-                        </div>
-                      )}
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   {/* Floating Impact Metric Chips */}
                   {Array.isArray(activeItem.metrics) && activeItem.metrics.length > 0 && (
-                    <div className="mt-3.5 sm:mt-4 grid grid-cols-2 gap-2.5">
+                    <div className={`${hasValidImage ? "mt-3.5 sm:mt-4" : ""} grid grid-cols-2 gap-2.5`}>
                       {activeItem.metrics.map((metric, idx) => (
                         <div
                           key={idx}

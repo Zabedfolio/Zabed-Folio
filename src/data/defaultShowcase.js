@@ -42,10 +42,38 @@ export const defaultShowcase = [
     liveUrl: "https://hatkhola-bazar.zabedmahmud.com",
     githubUrl: "",
     caseStudyUrl: "",
+    // TODO: Add local Hatkhola Bazar screenshot in /public
     image: "https://i.ibb.co.com/ccbP8KBw/Mockup-Views-2x-WEBP-20261031-348.webp",
     logo: "/hatkhola.png",
     active: true,
     order: 1,
+  },
+  {
+    id: "vestra",
+    title: "Vestra",
+    category: "AI & E-COMMERCE · LIVE",
+    tagline: "AI-Powered Fashion E-Commerce Store",
+    story:
+      "A minimalist fashion storefront with a Gemini-powered AI stylist chatbot that hands off to an admin when needed, plus Gemini Vision product tagging and an admin dashboard.",
+    highlights: [
+      "Gemini AI stylist chatbot with admin takeover",
+      "Gemini Vision auto-tagging replaces manual product cataloging",
+      "Product search, filters, cart and wishlist with an admin dashboard for orders",
+    ],
+    metrics: [
+      { label: "AI Stylist", value: "Gemini" },
+      { label: "Product Tagging", value: "Vision" },
+    ],
+    // TODO: Add Vestra live URL
+    liveUrl: "",
+    githubUrl: "",
+    caseStudyUrl: "",
+    // TODO: Add Vestra screenshot in /public
+    image: "",
+    // TODO: Add Vestra logo in /public
+    logo: "",
+    active: true,
+    order: 2,
   },
   {
     id: "neighbornotes",
@@ -65,11 +93,12 @@ export const defaultShowcase = [
     ],
     liveUrl: "https://neighbor-notes-client-eta.vercel.app/",
     githubUrl: "",
-    caseStudyUrl: "/case-study/neighbornotes",
+    caseStudyUrl: "/case-study",
+    // TODO: Add local NeighborNotes screenshot in /public
     image: "https://i.ibb.co.com/xtYHqmCj/Mockup-Views-1x-PNG-20260727-210.png",
     logo: "/neighbornotes-bell.png",
     active: true,
-    order: 2,
+    order: 3,
   },
   {
     id: "icaw",
@@ -90,9 +119,10 @@ export const defaultShowcase = [
     liveUrl: "",
     githubUrl: "https://github.com/Zabedfolio/Intelligent-Collaborative-Academic-Workspace",
     caseStudyUrl: "",
+    // TODO: Add local ICAW screenshot in /public
     image: "https://i.ibb.co.com/7Jnk8CkF/Mockup-Views-2x-PNG-20261107-135.png",
     logo: "/ICAW.png",
     active: true,
-    order: 3,
+    order: 4,
   },
 ];

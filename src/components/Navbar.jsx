@@ -17,6 +17,7 @@ import {
   HiOutlineMenuAlt4,
   HiOutlineX,
   HiOutlineDocumentText,
+  HiOutlineBookOpen,
 } from "react-icons/hi";
 import { LuBadgeDollarSign } from "react-icons/lu";
 
@@ -27,6 +28,7 @@ export default function Navbar() {
   const [experienceOpen, setExperienceOpen] = useState(false);
   const [educationOpen, setEducationOpen] = useState(false);
   const [isAdminLocal, setIsAdminLocal] = useState(false);
+  const [activeSection, setActiveSection] = useState("story");
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -34,13 +36,94 @@ export default function Navbar() {
     }
   }, [session]);
 
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    const sectionIds = ["story", "proof-of-work", "process"];
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-35% 0px -45% 0px", threshold: [0, 0.15, 0.4] }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+
+    // Also handle top-of-page scroll so Home stays active at scrollY === 0
+    const onScroll = () => {
+      if (window.scrollY < 160) {
+        setActiveSection("story");
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [pathname]);
+
   const navItems = [
-    { type: "link", href: "/", label: "Home", icon: HiOutlineHome },
-    { type: "link", href: "/projects", label: "Projects", icon: HiOutlineFolder },
-    { type: "button", label: "Experience", icon: HiOutlineBriefcase, onClick: () => setExperienceOpen(true) },
-    { type: "button", label: "Education", icon: HiOutlineAcademicCap, onClick: () => setEducationOpen(true) },
-    { type: "link", href: "/pricing", label: "Pricing", icon: LuBadgeDollarSign },
-    { type: "link", href: "/admin", label: "Admin", icon: HiOutlineShieldCheck },
+    {
+      type: "link",
+      href: "/",
+      label: "Home",
+      icon: HiOutlineHome,
+      isActive: pathname === "/" && activeSection === "story",
+    },
+    {
+      type: "link",
+      href: "/projects",
+      label: "Projects",
+      icon: HiOutlineFolder,
+      isActive:
+        pathname.startsWith("/projects") ||
+        (pathname === "/" && activeSection === "proof-of-work"),
+    },
+    {
+      type: "link",
+      href: "/case-study",
+      label: "Case Study",
+      icon: HiOutlineBookOpen,
+      isActive: pathname.startsWith("/case-study"),
+    },
+    {
+      type: "button",
+      label: "Experience",
+      icon: HiOutlineBriefcase,
+      onClick: () => setExperienceOpen(true),
+    },
+    {
+      type: "button",
+      label: "Education",
+      icon: HiOutlineAcademicCap,
+      onClick: () => setEducationOpen(true),
+    },
+    {
+      type: "link",
+      href: "/pricing",
+      label: "Pricing",
+      icon: LuBadgeDollarSign,
+      isActive: pathname === "/pricing",
+    },
+    {
+      type: "link",
+      href: "/admin",
+      label: "Admin",
+      icon: HiOutlineShieldCheck,
+      isActive: pathname.startsWith("/admin"),
+    },
   ];
 
   return (
@@ -57,6 +140,7 @@ export default function Navbar() {
                 <Link
                   href={item.href}
                   onClick={item.onClick}
+                  aria-label={item.label}
                   className={`relative flex h-11 w-11 items-center justify-center rounded-2xl transition-all duration-300 ${
                     isActive
                       ? "bg-[#1a1a1a] text-white shadow-md shadow-black/10"
@@ -75,6 +159,7 @@ export default function Navbar() {
               ) : (
                 <button
                   onClick={item.onClick}
+                  aria-label={item.label}
                   className="relative flex h-11 w-11 items-center justify-center rounded-2xl text-black/60 hover:bg-black/5 hover:text-[#1a1a1a] transition-all duration-300"
                 >
                   <Icon className="text-xl" />
@@ -199,12 +284,14 @@ export default function Navbar() {
         </a>
 
         {pathname !== "/30-min" && (
-          <Link
-            href="/30-min"
-            className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#1FB57A] to-[#12A36B] hover:from-[#19A36D] hover:to-[#0E8A5A] px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-xl shadow-[#12A36B]/25 transition-all duration-300 hover:scale-105 hover:shadow-[#12A36B]/40 active:scale-95 tracking-wide"
+          <a
+            href="https://zabedmahmud.com/30-min"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#1FB57A] to-[#12A36B] hover:from-[#19A36D] hover:to-[#0E8A5A] px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-xl shadow-[#12A36B]/25 transition-all duration-300 hover:scale-105 hover:shadow-[#12A36B]/40 active:scale-95 tracking-wide whitespace-nowrap"
           >
-            Wanna talk?
-          </Link>
+            Book a free call
+          </a>
         )}
       </div>
 

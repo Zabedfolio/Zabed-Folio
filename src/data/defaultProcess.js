@@ -41,7 +41,7 @@ export const defaultProcess = [
     subtitle: "Fast, Secure & Scalable",
     icon: "code",
     description:
-      "We choose the battle-tested technologies for your project (Next.js, Tailwind, PostgreSQL / MongoDB), making it Fast🚀, Secure🔒, and Scalable📈.",
+      "We choose the battle-tested technologies for your project (Next.js, Tailwind, PostgreSQL / MongoDB), making it Fast, Secure, and Scalable.",
     pinColor: "teal",
     tag: "Fast & Scalable Build",
     order: 3,
@@ -50,12 +50,12 @@ export const defaultProcess = [
   {
     step: "05",
     title: "Development & Launch",
-    subtitle: "Audited & Live in Prod",
+    subtitle: "Tested & Live",
     icon: "rocket",
     description:
-      "Full-Stack engineering working directly on your project. Weekly interactive demos, sub-second speed audits, custom domain setup, and live launch.",
+      "Full-Stack engineering working directly on your project. Weekly interactive demos, performance audits, custom domain setup, and live launch.",
     pinColor: "amber",
-    tag: "Live & Audited in Prod",
+    tag: "Live & Performance-Checked",
     order: 4,
     active: true,
   },
