@@ -26,6 +26,16 @@ ICAW (Intelligent Collaborative Academic Workspace) solves this around one archi
 
 3. Zero Budget Governance: Without per-course token budgets, rate limits, or caching, midterm and finals traffic spikes trigger API quota exhaustion and unpredictable institutional bills.`,
   },
+  solution: {
+    heading: "The Solution: What ICAW Solves",
+    content: `1. Eliminates Redundant Uploads: Instructors upload and version course materials once inside a University → Department → Semester → Course → Exam Type hierarchy. Students select their study scope instead of re-uploading slides.
+
+2. Solves Token Explosion & Slow Responses: Every query hits a Redis cache-first gate (normalizeQuestion + MD5 hash, 7-day TTL) before any embedding or LLM call—returning page-cited answers on cache hits with 0 LLM tokens, while bounding cache misses via Zod (500–6,000 context tokens) and SSE streaming.
+
+3. Prevents Stale Answers Automatically: Replacing or deleting a course resource emits an event on courseEventBus that purges only that course's cached answers immediately.
+
+4. Enforces Institutional Budget Governance: Redis ZSET sliding-window rate limits (10 req/min burst, 100 req/day), non-blocking setImmediate() token telemetry, and monthly spending caps with 80% Warning and 100% Critical alerts keep campus AI spend predictable.`,
+  },
   marketStats: [
     {
       label: "Per-Turn Context Load (Modeled)",

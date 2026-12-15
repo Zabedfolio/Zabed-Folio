@@ -228,6 +228,18 @@ export default function NeighborNotesCaseStudy({ study, variant = "full", slug }
             </div>
           )}
 
+          {/* Solution Narrative if any */}
+          {study?.solution?.content && (
+            <div className="space-y-4 max-w-3xl border-l-2 border-[#12A36B] pl-5 sm:pl-6 bg-[#12A36B]/[0.03] py-4 pr-4 rounded-r-2xl">
+              <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#12A36B] font-bold">
+                {study.solution.heading || "The Solution"}
+              </p>
+              <div className="space-y-4 text-[1.02rem] leading-[1.85] text-black/75 whitespace-pre-line">
+                {study.solution.content}
+              </div>
+            </div>
+          )}
+
           {/* Market Stats if any */}
           {marketStats.length > 0 && (
             <div className="space-y-4">
