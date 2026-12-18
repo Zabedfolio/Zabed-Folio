@@ -149,12 +149,19 @@ export default function About() {
                 <HiOutlineArrowRight className="text-base" />
               </Link>
 
-              <Link
-                href="/service"
+              <a
+                href="#services"
+                onClick={(e) => {
+                  const el = document.getElementById("services");
+                  if (el) {
+                    e.preventDefault();
+                    el.scrollIntoView({ behavior: "smooth" });
+                  }
+                }}
                 className="inline-flex items-center gap-2 rounded-full border border-black/12 bg-white hover:bg-black/[0.03] px-6 py-3 text-sm font-bold text-[#1a1a1a] shadow-sm transition-all hover:border-black/25 hover:scale-[1.02] active:scale-[0.98]"
               >
-                <span>See pricing</span>
-              </Link>
+                <span>See our service</span>
+              </a>
             </div>
 
             {/* Smooth Expanding Social Links Bar */}
