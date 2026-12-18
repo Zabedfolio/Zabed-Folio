@@ -48,13 +48,16 @@ export default function ServicesSection({ standalone = false }) {
                 <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#12A36B]/12 text-[#12A36B]">
                   <HiOutlineCodeBracket className="text-xl" />
                 </span>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#1a1a1a] text-white text-[10px] font-mono font-bold uppercase tracking-wider">
+                  BUILD
+                </span>
                 <span className="px-2.5 py-0.5 rounded-full bg-[#12A36B]/10 text-[#0F8A5A] text-[11px] font-mono font-bold">
                   Featured · From $149
                 </span>
               </div>
 
               <h3 className="font-bricolage text-2xl sm:text-3xl font-extrabold text-[#1a1a1a] tracking-tight">
-                Build
+                Websites, E-Commerce Stores &amp; Web Apps
               </h3>
               <p className="text-sm sm:text-base text-black/65 leading-relaxed">
                 Websites, online stores and web apps built for founders and growing businesses, fixed scope, fixed price.
@@ -81,17 +84,22 @@ export default function ServicesSection({ standalone = false }) {
             className="rounded-3xl border border-black/10 bg-white p-6 shadow-md shadow-black/5 flex flex-col justify-between gap-5"
           >
             <div className="space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-black/5 text-[#1a1a1a]">
-                  <HiOutlineWrenchScrewdriver className="text-xl" />
-                </span>
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div className="flex items-center gap-2">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-black/5 text-[#1a1a1a]">
+                    <HiOutlineWrenchScrewdriver className="text-xl" />
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-black/5 text-[#1a1a1a] text-[10px] font-mono font-bold uppercase tracking-wider">
+                    FIX &amp; OPTIMIZE
+                  </span>
+                </div>
                 <span className="font-mono text-xs font-bold text-[#12A36B]">
                   From $49 · Health Check $99–$149
                 </span>
               </div>
 
               <h3 className="font-bricolage text-xl font-extrabold text-[#1a1a1a] tracking-tight">
-                Fix &amp; Optimize
+                Speed Tuning, Bug Fixes &amp; Stripe Repair
               </h3>
               <p className="text-xs sm:text-sm text-black/65 leading-relaxed">
                 Slow site? Checkout failing? AI-built app breaking in production? I find the cause and fix it.
@@ -118,17 +126,22 @@ export default function ServicesSection({ standalone = false }) {
             className="rounded-3xl border border-black/10 bg-white p-6 shadow-md shadow-black/5 flex flex-col justify-between gap-5"
           >
             <div className="space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-black/5 text-[#1a1a1a]">
-                  <HiOutlineShieldCheck className="text-xl" />
-                </span>
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div className="flex items-center gap-2">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-black/5 text-[#1a1a1a]">
+                    <HiOutlineShieldCheck className="text-xl" />
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-black/5 text-[#1a1a1a] text-[10px] font-mono font-bold uppercase tracking-wider">
+                    CARE PLANS
+                  </span>
+                </div>
                 <span className="font-mono text-xs font-bold text-[#12A36B]">
                   From $49/mo
                 </span>
               </div>
 
               <h3 className="font-bricolage text-xl font-extrabold text-[#1a1a1a] tracking-tight">
-                Care Plans
+                Monthly Uptime, Updates &amp; Priority Fixes
               </h3>
               <p className="text-xs sm:text-sm text-black/65 leading-relaxed">
                 Monitoring, updates and fixes every month, so your product stays fast and reliable.
