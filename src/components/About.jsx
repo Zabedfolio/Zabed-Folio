@@ -135,7 +135,7 @@ export default function About() {
               </span>
             </h1>
 
-            <p className="font-bricolage text-lg sm:text-2xl font-bold tracking-tight text-black/75 max-w-2xl leading-snug">
+            <p className="font-bricolage text-base sm:text-[1.28rem] font-bold tracking-tight text-black/75 lg:whitespace-nowrap leading-snug">
               I build, fix and scale websites and web apps for founders and businesses.
             </p>
 
