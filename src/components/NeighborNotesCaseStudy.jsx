@@ -586,7 +586,7 @@ export default function NeighborNotesCaseStudy({ study, variant = "full", slug }
             className="group relative overflow-hidden rounded-3xl border border-black/8 transition-all duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5 min-h-[360px]"
           >
             <img
-              src="https://i.ibb.co/qFrZzrhP/Chat-GPT-Image-Jul-13-2026-10-33-22-PM.png"
+              src="https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797614145/zabed-folio/bkxba6chdmdypeynjfyb.png"
               alt="NeighborNotes case study visual"
               className="absolute inset-0 w-full h-full object-cover object-center"
             />

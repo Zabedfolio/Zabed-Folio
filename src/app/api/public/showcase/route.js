@@ -19,7 +19,7 @@ export async function GET() {
 
         if (doc.id === "jerseyx") {
           if (!image || image.includes("unsplash")) {
-            image = "https://i.ibb.co.com/WvF8GrDS/SCR-20261013-sufk.jpg";
+            image = "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797614064/zabed-folio/qbsoqrajikawjocplgb6.jpg";
           }
           if (!logo || logo === "jerseyx") {
             logo = "/jerseyX-light.png";

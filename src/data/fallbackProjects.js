@@ -25,7 +25,7 @@ export const fallbackProjects = [
       { label: "Stripe Escrow", highlight: true },
       { label: "Multi-Role Dashboards", highlight: false },
     ],
-    image: "https://i.ibb.co.com/twYQYgb0/Mockup-Views-2x-PNG-20260629-926.png",
+    image: "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797614075/zabed-folio/t7egdkgfuxpnaywfafwv.png",
     liveUrl: "https://taskly-client-zabedfolio.vercel.app/",
     githubUrl: "https://github.com/Zabedfolio/Taskly-Client",
     tags: ["Next.js", "React", "Tailwind CSS", "MongoDB", "Better Auth", "Stripe"]
@@ -40,7 +40,7 @@ export const fallbackProjects = [
     metrics: [
       { label: "Real-Time Booking", highlight: false },
     ],
-    image: "https://i.ibb.co.com/PvBJ98M9/Mockup-Views-2x-PNG-20260522-558.png",
+    image: "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797614086/zabed-folio/tt3a9pwhed0wlf5s7pqf.png",
     liveUrl: "https://sport-nest-zabedfolio.vercel.app/",
     githubUrl: "https://github.com/Zabedfolio/SportNest-Client",
     tags: ["Next.js", "React", "Tailwind", "MongoDB", "Better Auth"]
@@ -55,7 +55,7 @@ export const fallbackProjects = [
     metrics: [
       { label: "AI Generative", highlight: true },
     ],
-    image: "https://i.ibb.co.com/pjQ7jv3X/pixgen.png",
+    image: "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797614109/zabed-folio/lybnsfjpfv0jt9tshca6.png",
     liveUrl: "https://pixgen-ai-zabedfolio.vercel.app/",
     githubUrl: "https://github.com/Zabedfolio/Pixgen-AI",
     tags: ["Next.js", "React", "AI", "Tailwind CSS", "MongoDB"]
@@ -70,7 +70,7 @@ export const fallbackProjects = [
     metrics: [
       { label: "Dynamic Filter Engine", highlight: false },
     ],
-    image: "https://i.ibb.co.com/RpxtygvX/tilenest.png",
+    image: "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797614111/zabed-folio/a9ai068jybg7fyd4hqii.png",
     liveUrl: "https://tiles-gallery-zabedfolio.vercel.app/",
     githubUrl: "https://github.com/Zabedfolio/Tiles-Gallery",
     tags: ["React", "Next.js", "Tailwind", "Framer Motion"]

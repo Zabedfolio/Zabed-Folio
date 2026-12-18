@@ -18,7 +18,7 @@ export const defaultShowcase = [
     liveUrl: "https://jerseyxsports.com",
     githubUrl: "",
     caseStudyUrl: "",
-    image: "https://i.ibb.co.com/WvF8GrDS/SCR-20261013-sufk.jpg",
+    image: "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797614064/zabed-folio/qbsoqrajikawjocplgb6.jpg",
     logo: "/jerseyX-light.png",
     active: true,
     order: 0,
@@ -43,7 +43,7 @@ export const defaultShowcase = [
     githubUrl: "",
     caseStudyUrl: "",
     // TODO: Add local Hatkhola Bazar screenshot in /public
-    image: "https://i.ibb.co.com/ccbP8KBw/Mockup-Views-2x-WEBP-20261031-348.webp",
+    image: "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797614069/zabed-folio/mrd7sbop2vr4syulzmie.webp",
     logo: "/hatkhola.png",
     active: true,
     order: 1,
@@ -95,7 +95,7 @@ export const defaultShowcase = [
     githubUrl: "",
     caseStudyUrl: "/case-study/neighbornotes",
     // TODO: Add local NeighborNotes screenshot in /public
-    image: "https://i.ibb.co.com/xtYHqmCj/Mockup-Views-1x-PNG-20260727-210.png",
+    image: "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797614071/zabed-folio/t3ncilxo7paey7kayto2.png",
     logo: "/neighbornotes-bell.png",
     active: true,
     order: 3,
@@ -120,7 +120,7 @@ export const defaultShowcase = [
     githubUrl: "https://github.com/Zabedfolio/Intelligent-Collaborative-Academic-Workspace",
     caseStudyUrl: "/case-study/icaw",
     // TODO: Add local ICAW screenshot in /public
-    image: "https://i.ibb.co.com/7Jnk8CkF/Mockup-Views-2x-PNG-20261107-135.png",
+    image: "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797614073/zabed-folio/allmufzwaeilam5xxj8a.png",
     logo: "/ICAW.png",
     active: true,
     order: 4,

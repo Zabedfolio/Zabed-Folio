@@ -10,7 +10,7 @@ export const icawCaseStudyContent = {
   liveUrl: "",
   category: "AI & SaaS · Systems Architecture",
   year: "2026",
-  image: "https://i.ibb.co.com/7Jnk8CkF/Mockup-Views-2x-PNG-20261107-135.png",
+  image: "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797614073/zabed-folio/allmufzwaeilam5xxj8a.png",
   tags: ["Next.js 16", "Redis", "RAG", "MongoDB", "Express", "Yjs CRDT"],
   introduction: {
     heading: "Why This Case Study · Executive Summary",
