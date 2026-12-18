@@ -5,7 +5,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useSession } from "@/lib/auth-client";
 import ExperienceModal from "@/components/ExperienceModal";
 import EducationModal from "@/components/EducationModal";
 import {
@@ -13,7 +12,6 @@ import {
   HiOutlineFolder,
   HiOutlineBriefcase,
   HiOutlineAcademicCap,
-  HiOutlineShieldCheck,
   HiOutlineMenuAlt4,
   HiOutlineX,
   HiOutlineDocumentText,
@@ -23,18 +21,10 @@ import { LuBadgeDollarSign } from "react-icons/lu";
 
 export default function Navbar() {
   const pathname = usePathname();
-  const { data: session } = useSession();
   const [open, setOpen] = useState(false);
   const [experienceOpen, setExperienceOpen] = useState(false);
   const [educationOpen, setEducationOpen] = useState(false);
-  const [isAdminLocal, setIsAdminLocal] = useState(false);
   const [activeSection, setActiveSection] = useState("story");
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      setIsAdminLocal(localStorage.getItem("admin_logged_in") === "true");
-    }
-  }, [session]);
 
   useEffect(() => {
     if (pathname !== "/") return;
@@ -112,17 +102,17 @@ export default function Navbar() {
     },
     {
       type: "link",
-      href: "/pricing",
-      label: "Pricing",
+      href: "/service",
+      label: "Service",
       icon: LuBadgeDollarSign,
-      isActive: pathname === "/pricing",
-    },
-    {
-      type: "link",
-      href: "/admin",
-      label: "Admin",
-      icon: HiOutlineShieldCheck,
-      isActive: pathname.startsWith("/admin"),
+      isActive:
+        pathname === "/service" ||
+        pathname === "/pricing" ||
+        pathname === "/web-dev-services" ||
+        pathname === "/fix-maintain" ||
+        pathname === "/scale-maintain" ||
+        pathname === "/canva-design-service" ||
+        pathname === "/ghost-writting-service",
     },
   ];
 

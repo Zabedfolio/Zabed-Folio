@@ -1,24 +1,36 @@
 'use client';
 
 import { motion } from "framer-motion";
-import { HiOutlineLightningBolt, HiOutlineColorSwatch, HiOutlineGlobeAlt, HiOutlineShieldCheck } from "react-icons/hi";
-import { formatCurrency } from "@/data/pricing";
+import {
+  HiOutlineLightningBolt,
+  HiOutlineColorSwatch,
+  HiOutlineGlobeAlt,
+  HiOutlineShieldCheck,
+  HiOutlineDocumentAdd,
+  HiOutlineCreditCard,
+  HiOutlineCube,
+} from "react-icons/hi";
+import { formatCurrency, getAddonPercentage } from "@/data/pricing";
 
 const ADDON_ICONS = {
   zap: HiOutlineLightningBolt,
   palette: HiOutlineColorSwatch,
   globe: HiOutlineGlobeAlt,
   shield: HiOutlineShieldCheck,
+  document: HiOutlineDocumentAdd,
+  credit: HiOutlineCreditCard,
+  box: HiOutlineCube,
 };
 
-export default function AddonCard({ addon, isChecked, packageBasePrice, onToggle }) {
+export default function AddonCard({ addon, isChecked, packageBasePrice, selectedPackageId, onToggle }) {
   const Icon = ADDON_ICONS[addon.icon] || HiOutlineLightningBolt;
 
   // Calculate price label
   let priceLabel = "";
   if (addon.isPercentage) {
-    const calculatedAmount = Math.round(packageBasePrice * addon.percentage);
-    priceLabel = `+${formatCurrency(calculatedAmount)} (+40%)`;
+    const pct = getAddonPercentage(addon, selectedPackageId);
+    const calculatedAmount = Math.round(packageBasePrice * pct);
+    priceLabel = `+${formatCurrency(calculatedAmount)} (+${Math.round(pct * 100)}%)`;
   } else if (addon.isRecurring) {
     priceLabel = `+${formatCurrency(addon.price)}/mo`;
   } else {

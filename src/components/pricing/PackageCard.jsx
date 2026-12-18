@@ -12,7 +12,7 @@ const PACKAGE_ICONS = {
 
 export default function PackageCard({ pkg, isSelected, onSelect }) {
   const Icon = PACKAGE_ICONS[pkg.id] || HiOutlineCode;
-  const priceDisplay = formatCurrency(pkg.price);
+  const priceDisplay = pkg.priceLabel || formatCurrency(pkg.price);
 
   return (
     <div

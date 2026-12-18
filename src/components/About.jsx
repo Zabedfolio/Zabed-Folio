@@ -14,8 +14,9 @@ import {
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import mainPic from '@/assets/main-pic.jpg';
+import ServicesSection from "@/components/ServicesSection";
 import ProductionShowcase from "@/components/ProductionShowcase";
 import WorkProcess from "@/components/WorkProcess";
 import {
@@ -62,55 +63,6 @@ function TechBadge({ name, techKey }) {
   );
 }
 
-const JOURNEY_START = new Date("2026-01-01T00:00:00+06:00").getTime();
-
-function useJourneyMonths() {
-  const [months, setMonths] = useState(9);
-
-  useEffect(() => {
-    const now = new Date();
-    const start = new Date("2026-01-01T00:00:00+06:00");
-    const diffMonths = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth()) + 1;
-    setMonths(Math.max(1, diffMonths));
-  }, []);
-
-  return months;
-}
-
-function useJourneySeconds() {
-  const [mounted, setMounted] = useState(false);
-  const [seconds, setSeconds] = useState(0);
-
-  useEffect(() => {
-    setMounted(true);
-    setSeconds(Math.floor((Date.now() - JOURNEY_START) / 1000));
-    const id = setInterval(() => {
-      setSeconds(Math.floor((Date.now() - JOURNEY_START) / 1000));
-    }, 1000);
-    return () => clearInterval(id);
-  }, []);
-
-  return mounted ? seconds : null;
-}
-
-function formatSeconds(s) {
-  return s.toLocaleString("en-US");
-}
-
-function AnimatedDigit({ char }) {
-  const isDigit = /\d/.test(char);
-
-  if (!isDigit) {
-    return <span className="text-[#12A36B]/60 px-[0.5px]">{char}</span>;
-  }
-
-  return (
-    <span className="inline-block font-mono font-extrabold text-[#12A36B] tabular-nums">
-      {char}
-    </span>
-  );
-}
-
 // Social links bar
 const socialLinks = [
   {
@@ -151,80 +103,62 @@ const socialLinks = [
 ];
 
 export default function About() {
-  const months = useJourneyMonths();
-  const seconds = useJourneySeconds();
-
   return (
-    <section id="story" className="relative z-10 pt-28 pb-40 sm:pt-40 sm:pb-56 px-4 sm:px-6 lg:px-8">
+    <section id="story" className="relative z-10 pt-28 pb-40 sm:pt-36 sm:pb-52 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         <div className="space-y-10">
 
-          {/* Main Title Header */}
+          {/* Main Hero Hook & Subline */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="space-y-3"
+            className="space-y-5"
           >
-            {/* Title Line 1 */}
-            <h1 className="font-bricolage text-[clamp(1.85rem,5.2vw,4.5rem)] font-extrabold leading-[1.15] tracking-[-0.04em] text-[#1a1a1a] flex flex-wrap items-center gap-x-2.5 sm:gap-x-3.5 gap-y-2">
-              <span>Hey, I&apos;m</span>
-              
-              {/* Avatar Vector Badge */}
-              <span className="relative inline-block h-10 w-10 sm:h-16 sm:w-16 md:h-20 md:w-20 rounded-xl sm:rounded-2xl overflow-hidden shadow-md shadow-black/10 rotate-[-3deg] transition-all duration-300 ease-out hover:rotate-0 hover:scale-110 sm:hover:scale-135 hover:z-30 hover:shadow-2xl hover:shadow-[#12A36B]/30 shrink-0 align-middle">
-                <Image
-                  src={mainPic}
-                  alt="Zabed Mahmud"
-                  fill
-                  className="object-cover"
-                  priority
-                />
+            <h1 className="font-bricolage text-[clamp(2rem,4.8vw,3.9rem)] font-extrabold leading-[1.12] tracking-[-0.04em] text-[#1a1a1a]">
+              AI can build your website.{" "}
+              <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-2">
+                <span>But who makes sure it actually</span>
+                <span className="inline-flex items-center gap-3 whitespace-nowrap">
+                  <span className="text-[#12A36B]">works?</span>
+                  {/* Static Portrait Standing Still After "works?" */}
+                  <span className="relative inline-block h-11 w-11 sm:h-14 sm:w-14 md:h-16 md:w-16 rounded-2xl overflow-hidden shadow-md shadow-black/10 ring-2 ring-white shrink-0 align-middle">
+                    <Image
+                      src={mainPic}
+                      alt="Zabed Mahmud"
+                      fill
+                      className="object-cover"
+                      priority
+                    />
+                  </span>
+                </span>
               </span>
-
-              <span className="text-[#1a1a1a]">Zabed</span>
             </h1>
 
-            {/* Title Line 2 */}
-            <h2 className="font-bricolage font-extrabold tracking-[-0.035em] text-[#1a1a1a] space-y-2">
-              <span className="block text-[clamp(1.45rem,3.6vw,2.75rem)] leading-[1.15]">
-                Full-Stack Developer
-              </span>
+            <p className="font-bricolage text-lg sm:text-2xl font-bold tracking-tight text-black/75 max-w-2xl leading-snug">
+              I build, fix and scale websites and web apps for founders and businesses.
+            </p>
 
-              <span className="flex flex-wrap lg:flex-nowrap items-center gap-x-2.5 gap-y-2 text-[clamp(1.02rem,2.05vw,1.62rem)] leading-[1.25]">
-                {/* E-commerce & SaaS with Icon */}
-                <span className="inline-flex items-center gap-2 whitespace-nowrap">
-                  <span className="inline-flex items-center justify-center h-7 w-7 sm:h-9 sm:w-9 rounded-xl bg-[#1a1a1a] text-white shadow-md shadow-black/10 transition-transform hover:scale-105 duration-300 shrink-0">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#1FB57A]">
-                      <polyline points="16 18 22 12 16 6"></polyline>
-                      <polyline points="8 6 2 12 8 18"></polyline>
-                    </svg>
-                  </span>
-                  <span>Building high-performance E-commerce,</span>
-                </span>
+            {/* Primary Dual CTAs */}
+            <div className="pt-1 flex flex-wrap items-center gap-3">
+              <Link
+                href="/30-min"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#1FB57A] to-[#12A36B] hover:from-[#19A36D] hover:to-[#0E8A5A] px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-[#12A36B]/25 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              >
+                <span>Book a free call</span>
+                <HiOutlineArrowRight className="text-base" />
+              </Link>
 
-                {/* SaaS & AI-Powered Web Apps with Icon */}
-                <span className="inline-flex items-center gap-2 whitespace-nowrap">
-                  <span className="inline-flex items-center justify-center h-7 w-7 sm:h-9 sm:w-9 rounded-xl bg-[#1a1a1a] text-white shadow-md shadow-black/10 transition-transform hover:scale-105 duration-300 shrink-0">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#1FB57A]">
-                      <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
-                      <rect x="9" y="9" width="6" height="6"></rect>
-                      <line x1="9" y1="1" x2="9" y2="4"></line>
-                      <line x1="15" y1="1" x2="15" y2="4"></line>
-                      <line x1="9" y1="20" x2="9" y2="23"></line>
-                      <line x1="15" y1="20" x2="15" y2="23"></line>
-                      <line x1="20" y1="9" x2="23" y2="9"></line>
-                      <line x1="20" y1="15" x2="23" y2="15"></line>
-                      <line x1="1" y1="9" x2="4" y2="9"></line>
-                      <line x1="1" y1="15" x2="4" y2="15"></line>
-                    </svg>
-                  </span>
-                  <span>SaaS &amp; AI-powered web apps</span>
-                </span>
-              </span>
-            </h2>
+              <Link
+                href="/service"
+                className="inline-flex items-center gap-2 rounded-full border border-black/12 bg-white hover:bg-black/[0.03] px-6 py-3 text-sm font-bold text-[#1a1a1a] shadow-sm transition-all hover:border-black/25 hover:scale-[1.02] active:scale-[0.98]"
+              >
+                <span>See pricing</span>
+              </Link>
+            </div>
 
             {/* Smooth Expanding Social Links Bar */}
-            <div className="pt-3 flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <div className="pt-2 flex flex-wrap items-center gap-2.5 sm:gap-3">
               {socialLinks.map(({ name, icon: Icon, href }) => (
                 <a
                   key={name}
@@ -258,31 +192,19 @@ export default function About() {
             </p>
 
             {/* Proof Stats Row */}
-            <div className="pt-2 space-y-2">
+            <div className="pt-2">
               <div className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-2xl bg-white border border-black/10 px-4 py-2.5 shadow-sm text-xs sm:text-sm font-mono font-bold text-[#1a1a1a]">
-                <span className="text-[#12A36B]">2 live client stores</span>
+                <span className="text-[#12A36B]">Two live client stores</span>
                 <span className="text-black/25">·</span>
-                <span>70% faster mobile load</span>
+                <span>six-developer team led</span>
                 <span className="text-black/25">·</span>
-                <span>6-dev team led</span>
+                <span>currently contributing to a USA-based vendor project</span>
               </div>
-
-              <p className="text-xs sm:text-sm text-black/45 font-normal">
-                Building web apps for <span className="font-semibold text-black/65">{months}</span> months —{" "}
-                <span className="font-mono font-semibold text-xs text-[#12A36B]/85 tracking-tight tabular-nums inline-flex items-baseline">
-                  {seconds !== null ? (
-                    formatSeconds(seconds).split("").map((char, i, arr) => {
-                      const posFromRight = arr.length - 1 - i;
-                      return <AnimatedDigit key={posFromRight} char={char} />;
-                    })
-                  ) : (
-                    <span>...</span>
-                  )}
-                </span>{" "}
-                seconds and counting.
-              </p>
             </div>
           </motion.div>
+
+          {/* Services Section (Build, Fix & Optimize, Care Plans + Waitlist) */}
+          <ServicesSection />
 
           {/* Production Engineering Showcase (Flagship Works) */}
           <ProductionShowcase />

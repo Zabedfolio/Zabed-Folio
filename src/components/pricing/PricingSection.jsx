@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { HiOutlineArrowRight } from "react-icons/hi";
-import { PACKAGES, ADDONS, PRICING_COPY, formatCurrency } from "@/data/pricing";
+import { PACKAGES, ADDONS, PRICING_COPY, CUSTOM_SAAS, formatCurrency, getAddonPercentage } from "@/data/pricing";
 import PackageCard from "./PackageCard";
 import AddonCard from "./AddonCard";
 import SummaryCard from "./SummaryCard";
@@ -24,7 +24,9 @@ export default function PricingSection() {
   const basePrice = typeof selectedPkg.price === "number" ? selectedPkg.price : (selectedPkg.price?.USD || 0);
 
   const isFastTrack = selectedAddons.includes("fast");
-  const fastTrackPrice = isFastTrack ? Math.round(basePrice * 0.4) : 0;
+  const fastAddon = ADDONS.find((a) => a.id === "fast");
+  const fastTrackPct = getAddonPercentage(fastAddon, selectedPkg.id);
+  const fastTrackPrice = isFastTrack ? Math.round(basePrice * fastTrackPct) : 0;
 
   const otherAddonPrices = selectedAddons
     .filter((id) => id !== "fast" && id !== "maintenance")
@@ -116,10 +118,35 @@ export default function PricingSection() {
                   addon={addon}
                   isChecked={selectedAddons.includes(addon.id)}
                   packageBasePrice={basePrice}
+                  selectedPackageId={selectedPkg.id}
                   onToggle={() => handleToggleAddon(addon.id)}
                 />
               ))}
             </div>
+          </div>
+
+          {/* Custom SaaS / Web App Quote Banner */}
+          <div className="rounded-2xl border border-black/10 bg-white p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h4 className="font-bricolage text-base sm:text-lg font-extrabold text-[#1a1a1a]">
+                  {CUSTOM_SAAS.title}
+                </h4>
+                <span className="font-mono text-xs font-bold text-[#12A36B]">
+                  · {CUSTOM_SAAS.price}
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-black/60 leading-relaxed">
+                {CUSTOM_SAAS.note}
+              </p>
+            </div>
+            <Link
+              href="/30-min"
+              className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#1a1a1a] hover:bg-black px-4 py-2.5 text-xs font-bold text-white transition whitespace-nowrap"
+            >
+              <span>Request a quote</span>
+              <HiOutlineArrowRight className="text-sm" />
+            </Link>
           </div>
         </div>
 

@@ -107,6 +107,9 @@ export default function SummaryCard({
         <div className="py-6 sm:py-8 text-center" aria-live="polite">
           <h3 className="font-bricolage text-5xl sm:text-6xl font-extrabold tracking-tight text-[#1a1a1a]">
             {formatCurrency(displayPrice)}
+            {selectedPackage.id === "premium" && (
+              <span className="text-[#12A36B]">+</span>
+            )}
           </h3>
 
           {/* Separate recurring line if monthly maintenance is selected */}

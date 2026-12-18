@@ -18,9 +18,9 @@ const bricolage = Bricolage_Grotesque({
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://zabedmahmud.com"),
-  title: "Zabed Mahmud — Full Stack Developer | Building SaaS, E-Commerce & AI-Powered Web Apps",
+  title: "Zabed Mahmud — Build, Fix & Scale Websites and Web Apps",
   description:
-    "Portfolio of Zabed Mahmud, a full-stack developer engineering high-performance Next.js applications, custom e-commerce stores, SaaS architectures, and AI-powered web solutions.",
+    "AI can build your website. But who makes sure it actually works? I build, fix and scale websites and web apps for founders and businesses.",
   keywords: [
     "full stack developer",
     "nextjs",
@@ -29,14 +29,14 @@ export const metadata = {
     "mongodb",
     "saas",
     "ecommerce",
-    "bangladesh",
+    "website health check",
     "web developer",
     "zabed mahmud"
   ],
   openGraph: {
-    title: "Zabed Mahmud — Full Stack Developer | Building SaaS, E-Commerce & AI Web Apps",
+    title: "Zabed Mahmud — Build, Fix & Scale Websites and Web Apps",
     description:
-      "Full-stack developer building high-speed Next.js web apps, e-commerce platforms, and scalable digital solutions.",
+      "AI can build your website. But who makes sure it actually works? I build, fix and scale websites and web apps for founders and businesses.",
     images: [
       {
         url: "/main-pic.jpg",
@@ -48,9 +48,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zabed Mahmud — Full Stack Developer | Building SaaS, E-Commerce & AI Web Apps",
+    title: "Zabed Mahmud — Build, Fix & Scale Websites and Web Apps",
     description:
-      "Full-stack developer building high-speed Next.js web apps, e-commerce platforms, and scalable digital solutions."
+      "AI can build your website. But who makes sure it actually works? I build, fix and scale websites and web apps for founders and businesses."
   },
   icons: {
     icon: "/favicon.ico",

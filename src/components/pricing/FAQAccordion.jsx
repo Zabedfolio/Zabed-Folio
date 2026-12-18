@@ -48,7 +48,7 @@ const FAQ_ITEMS = [
     id: "revisions",
     question: "What is your revision and handover policy?",
     answer:
-      "Each milestone includes dedicated iterative review rounds during staging to ensure the design, responsiveness, and functionality match your exact requirements before public launch. You also receive 14 days of complimentary post-launch bug-fix support.",
+      "Starter includes 2 consolidated revision rounds, Business includes 3, and Premium includes 4 (one round = one consolidated set of feedback). Delivered builds also include 14 / 30 / 60 days of bug-fix support covering delivered work only (not new features).",
   },
 ];
 

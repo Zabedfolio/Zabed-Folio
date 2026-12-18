@@ -19,6 +19,7 @@ import {
   HiOutlineMenu,
   HiOutlineX,
   HiOutlineSparkles,
+  HiOutlineClipboardList,
 } from "react-icons/hi";
 
 const PRIMARY_TABS = [
@@ -29,6 +30,7 @@ const PRIMARY_TABS = [
 ];
 
 const MORE_NAV_ITEMS = [
+  { href: "/admin/waitlist", label: "Waitlist", icon: HiOutlineClipboardList },
   { href: "/admin/showcase", label: "Showcase & Process", icon: HiOutlineSparkles },
   { href: "/admin/case-studies", label: "Case Studies", icon: HiOutlineLibrary },
   { href: "/admin/education", label: "Education", icon: HiOutlineAcademicCap },

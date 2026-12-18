@@ -22,11 +22,13 @@ import {
   HiOutlineLibrary,
   HiOutlineCalendar,
   HiOutlineSparkles,
+  HiOutlineClipboardList,
 } from "react-icons/hi";
 
 const sidebarItems = [
   { href: "/admin", label: "Overview", icon: HiOutlineChartBar },
   { href: "/admin/bookings", label: "Bookings", icon: HiOutlineCalendar },
+  { href: "/admin/waitlist", label: "Waitlist", icon: HiOutlineClipboardList },
   { href: "/admin/showcase", label: "Showcase & Process", icon: HiOutlineSparkles },
   { href: "/admin/projects", label: "Projects", icon: HiOutlineBriefcase },
   { href: "/admin/skills", label: "Skills", icon: HiOutlineCog },
