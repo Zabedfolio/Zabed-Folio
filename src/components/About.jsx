@@ -183,29 +183,25 @@ export default function About() {
             </div>
           </motion.div>
 
-          {/* Intro Paragraphs & Proof Stats */}
+          {/* Tightened Intro + Tech Stack & Proof Stats */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="space-y-4 text-[1.05rem] leading-[1.85] text-black/65 font-normal pt-2"
+            className="space-y-4 text-[1.02rem] leading-[2.1] text-black/65 font-normal pt-1"
           >
             <p>
-              I&apos;m a Full-Stack Developer from Chittagong, Bangladesh <span className="opacity-100 text-black font-normal inline-block select-none">🇧🇩</span>. I build fast e-commerce stores, SaaS products and AI-powered web apps. I&apos;ve shipped two live client stores, including one that cut mobile load times by 70%.
+              I&apos;m Zabed, a Full-Stack Developer from Chittagong, Bangladesh <span className="opacity-100 text-black font-normal inline-block select-none">🇧🇩</span> — shipping fast, reliable products with <TechBadge techKey="react" />, <TechBadge techKey="next" />, <TechBadge techKey="express" />, <TechBadge techKey="postgres" />, <TechBadge techKey="mongo" />, <TechBadge techKey="tailwind" />, and <TechBadge techKey="typescript" />.
             </p>
 
-            <p className="leading-[2.2]">
-              I use <TechBadge techKey="react" />, <TechBadge techKey="next" />, <TechBadge techKey="express" />, <TechBadge techKey="postgres" />, <TechBadge techKey="mongo" />, <TechBadge techKey="tailwind" />, and <TechBadge techKey="typescript" /> most of the time. My focus is on building clean, high-performance web products, scalable APIs, and intuitive user interfaces.
-            </p>
-
-            {/* Proof Stats Row */}
-            <div className="pt-2">
-              <div className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-2xl bg-white border border-black/10 px-4 py-2.5 shadow-sm text-xs sm:text-sm font-mono font-bold text-[#1a1a1a]">
-                <span className="text-[#12A36B]">Two live client stores</span>
+            {/* Proof Stats Row (Single line on desktop) */}
+            <div>
+              <div className="inline-flex flex-wrap lg:flex-nowrap items-center gap-x-2.5 gap-y-1 rounded-2xl bg-white border border-black/10 px-4 py-2.5 shadow-sm text-xs font-mono font-bold text-[#1a1a1a]">
+                <span className="text-[#12A36B] whitespace-nowrap">Two live client stores</span>
                 <span className="text-black/25">·</span>
-                <span>six-developer team led</span>
+                <span className="whitespace-nowrap">six-developer team led</span>
                 <span className="text-black/25">·</span>
-                <span>currently contributing to a USA-based vendor project</span>
+                <span className="whitespace-nowrap">currently contributing to a USA-based vendor project</span>
               </div>
             </div>
           </motion.div>
@@ -215,50 +211,6 @@ export default function About() {
 
           {/* Production Engineering Showcase (Flagship Works) */}
           <ProductionShowcase />
-
-          {/* Section Heading: Little more about me.. */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="pt-10 border-t border-black/8"
-          >
-            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-black/35 font-bricolage">
-              Little more <span className="text-[#1a1a1a]">about me..</span>
-            </h3>
-          </motion.div>
-
-          {/* Condensed Story Narrative */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="space-y-3 text-[1.05rem] leading-[1.8] text-black/65 font-normal pb-6"
-          >
-            <p>
-              I started web development in <span className="font-semibold text-[#1a1a1a]">March 2024</span>, hooked by turning raw code into live interactive experiences.
-            </p>
-            <p>
-              In <span className="font-semibold text-[#1a1a1a]">January 2026</span>, I went all-in on the full-stack path—building with React, Next.js, Express.js, MongoDB, PostgreSQL, and REST APIs.
-            </p>
-            <p>
-              My{" "}
-              <a
-                href="https://zabedfolio.github.io/Knowledge_A01/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/link relative inline-flex items-baseline gap-1 font-semibold text-[#1a1a1a] underline decoration-[#1FB57A]/50 underline-offset-4 transition-all hover:decoration-[#12A36B]"
-              >
-                first project
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" fill="currentColor" className="mb-0.5 h-2.5 w-2.5 opacity-40 transition-opacity group-hover/link:opacity-100">
-                  <path d="M3.5 1.5a.5.5 0 0 0 0 1H8.29L1.65 9.15a.5.5 0 1 0 .7.7L9 3.21V8a.5.5 0 0 0 1 0V2a.5.5 0 0 0-.5-.5H3.5Z" />
-                </svg>
-              </a>
-              {" "}was a knowledge-base platform, and I&apos;m still building real-world apps every day.
-            </p>
-          </motion.div>
 
           {/* 5-Step Work Process (From Meeting to Launch) */}
           <WorkProcess />
