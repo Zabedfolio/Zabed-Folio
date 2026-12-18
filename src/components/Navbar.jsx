@@ -19,6 +19,36 @@ import {
 } from "react-icons/hi";
 import { LuBadgeDollarSign } from "react-icons/lu";
 
+function BrandZLogo({ className = "h-11 w-11 sm:h-12 sm:w-12" }) {
+  return (
+    <svg
+      viewBox="0 0 100 100"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-label="Zabed Mahmud Logo"
+    >
+      <defs>
+        <linearGradient id="zabedZGrad" x1="10" y1="10" x2="90" y2="90" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#22C58B" />
+          <stop offset="50%" stopColor="#12A36B" />
+          <stop offset="100%" stopColor="#096B45" />
+        </linearGradient>
+      </defs>
+      {/* Top stylized stroke of Z */}
+      <path
+        d="M14 20 C24 22 58 22 76 14 C79 13 82 16 79 20 L55 48 C53 50 49 50 47 48 L39 40 C37 38 40 34 43 34 L54 34 L28 34 C20 34 14 28 14 20 Z"
+        fill="url(#zabedZGrad)"
+      />
+      {/* Bottom stylized stroke of Z */}
+      <path
+        d="M86 80 C76 78 42 78 24 86 C21 87 18 84 21 80 L45 52 C47 50 51 50 53 52 L61 60 C63 62 60 66 57 66 L46 66 L72 66 C80 66 86 72 86 80 Z"
+        fill="url(#zabedZGrad)"
+      />
+    </svg>
+  );
+}
+
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -162,8 +192,17 @@ export default function Navbar() {
         })}
       </aside>
 
-      {/* Mobile Menu Trigger & Modal */}
-      <div className="md:hidden fixed top-4 left-4 z-50">
+      {/* Top Left Brand "Z" Logo (Same level as Book a free call) */}
+      <Link
+        href="/"
+        aria-label="Zabed Mahmud Home"
+        className="hidden md:inline-flex fixed top-3.5 sm:top-4 left-5 sm:left-8 z-50 items-center justify-center transition-transform duration-300 hover:scale-105 active:scale-95"
+      >
+        <BrandZLogo className="h-12 w-12 drop-shadow-sm" />
+      </Link>
+
+      {/* Mobile Menu Trigger & Logo */}
+      <div className="md:hidden fixed top-4 left-4 z-50 flex items-center gap-2.5">
         <Dialog.Root open={open} onOpenChange={setOpen}>
           <Dialog.Trigger asChild>
             <button className="flex h-11 w-11 items-center justify-center rounded-2xl border border-black/10 bg-white/90 text-[#1a1a1a] shadow-lg backdrop-blur-md">
@@ -255,6 +294,13 @@ export default function Navbar() {
             )}
           </AnimatePresence>
         </Dialog.Root>
+        <Link
+          href="/"
+          aria-label="Zabed Mahmud Home"
+          className="inline-flex items-center justify-center transition-transform duration-300 active:scale-95"
+        >
+          <BrandZLogo className="h-10 w-10 drop-shadow-sm" />
+        </Link>
       </div>
 
       {/* Top Right Fixed Action Buttons */}
