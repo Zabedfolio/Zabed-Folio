@@ -11,9 +11,16 @@ import {
   HiOutlineArrowRight,
 } from "react-icons/hi2";
 
-export default function ServicesSection() {
+export default function ServicesSection({ standalone = false }) {
   return (
-    <section id="services" className="relative z-10 pt-14 pb-10 sm:pt-20 sm:pb-14 border-t border-black/8">
+    <section
+      id="services"
+      className={
+        standalone
+          ? "relative z-10 max-w-4xl mx-auto pt-24 pb-28 sm:pt-32 sm:pb-36 px-4 sm:px-6 lg:px-8"
+          : "relative z-10 pt-14 pb-10 sm:pt-20 sm:pb-14 border-t border-black/8"
+      }
+    >
       <div className="space-y-8">
         {/* Section Header */}
         <div className="space-y-2.5">
