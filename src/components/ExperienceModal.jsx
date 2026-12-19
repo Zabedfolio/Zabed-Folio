@@ -65,7 +65,16 @@ export default function ExperienceModal({ open, onOpenChange }) {
                       </span>
                     </div>
                     <p className="text-xs sm:text-sm text-black/75 leading-relaxed pt-1">
-                      Building and testing product features with Next.js, React and Node.js. Collaborating through Git branches and code reviews.
+                      Contributing as a Frontend Developer to improve UI and responsive design on{" "}
+                      <a
+                        href="https://rapidservices.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-[#12A36B] underline decoration-[#12A36B]/40 underline-offset-2 hover:text-[#0F8A5A]"
+                      >
+                        rapidservices.com
+                      </a>{" "}
+                      using Next.js and React, collaborating with the Arcscape team through Git branches and code reviews.
                     </p>
                   </div>
 
