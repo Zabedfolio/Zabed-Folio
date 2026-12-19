@@ -17,6 +17,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import mainPic from '@/assets/main-pic.jpg';
 import ServicesSection from "@/components/ServicesSection";
+import ProjectMarquee from "@/components/ProjectMarquee";
 import ProductionShowcase from "@/components/ProductionShowcase";
 import WorkProcess from "@/components/WorkProcess";
 import {
@@ -199,17 +200,13 @@ export default function About() {
             </div>
           </motion.div>
 
-          {/* Tightened Intro + Tech Stack & Proof Stats */}
+          {/* Proof Stats Row + Visual Project Marquee */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="space-y-4 text-[1.02rem] leading-[2.1] text-black/65 font-normal pt-1"
+            className="space-y-6 pt-1"
           >
-            <p>
-              I&apos;m Zabed, a Full-Stack Developer from Chittagong, Bangladesh <span className="opacity-100 text-black font-normal inline-block select-none">🇧🇩</span> — shipping fast, reliable products with <TechBadge techKey="react" />, <TechBadge techKey="next" />, <TechBadge techKey="node" />, <TechBadge techKey="express" />, <TechBadge techKey="postgres" />, <TechBadge techKey="mongo" />, <TechBadge techKey="tailwind" />, <TechBadge techKey="typescript" />, <TechBadge techKey="socketio" />, <TechBadge techKey="docker" />, <TechBadge techKey="zod" />, <TechBadge techKey="reactquery" />, <TechBadge techKey="contextapi" />, <TechBadge techKey="jwt" />, and <TechBadge techKey="python" />.
-            </p>
-
             {/* Proof Stats Row (Single line on desktop) */}
             <div>
               <div className="inline-flex flex-wrap lg:flex-nowrap items-center gap-x-2.5 gap-y-1 rounded-2xl bg-white border border-black/10 px-4 py-2.5 shadow-sm text-xs font-mono font-bold text-[#1a1a1a]">
@@ -220,6 +217,9 @@ export default function About() {
                 <span className="whitespace-nowrap">currently contributing to a USA-based vendor project</span>
               </div>
             </div>
+
+            {/* Single-Row Visual Project Screenshot Marquee */}
+            <ProjectMarquee />
           </motion.div>
 
           {/* Services Section (Build, Fix & Optimize, Care Plans + Waitlist) */}
@@ -227,6 +227,16 @@ export default function About() {
 
           {/* Production Engineering Showcase (Flagship Works) */}
           <ProductionShowcase />
+
+          {/* Core Tech Stack */}
+          <div className="rounded-3xl border border-black/8 bg-white p-6 sm:p-8 shadow-sm">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#12A36B] mb-3">
+              Tech Stack
+            </p>
+            <p className="text-[1.02rem] leading-[2.1] text-black/65 font-normal">
+              I&apos;m Zabed, a Full-Stack Developer from Chittagong, Bangladesh <span className="opacity-100 text-black font-normal inline-block select-none">🇧🇩</span> — shipping fast, reliable products with <TechBadge techKey="react" />, <TechBadge techKey="next" />, <TechBadge techKey="node" />, <TechBadge techKey="express" />, <TechBadge techKey="postgres" />, <TechBadge techKey="mongo" />, <TechBadge techKey="tailwind" />, <TechBadge techKey="typescript" />, <TechBadge techKey="socketio" />, <TechBadge techKey="docker" />, <TechBadge techKey="zod" />, <TechBadge techKey="reactquery" />, <TechBadge techKey="contextapi" />, <TechBadge techKey="jwt" />, and <TechBadge techKey="python" />.
+            </p>
+          </div>
 
           {/* 5-Step Work Process (From Meeting to Launch) */}
           <WorkProcess />

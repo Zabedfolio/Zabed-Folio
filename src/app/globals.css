@@ -175,3 +175,15 @@ body::selection {
   animation: marquee-right 30s linear infinite;
 }
 
+.animate-marquee-showcase {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 42s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-showcase {
+    animation: none;
+  }
+}
+
