@@ -178,7 +178,7 @@ body::selection {
 .animate-marquee-showcase {
   display: flex;
   width: max-content;
-  animation: marquee-left 42s linear infinite;
+  animation: marquee-left 60s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

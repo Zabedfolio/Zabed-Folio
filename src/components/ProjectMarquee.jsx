@@ -2,106 +2,65 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { HiOutlineArrowUpRight } from "react-icons/hi2";
+import { fetchProjects } from "@/utils/projectApi";
+import { fallbackProjects } from "@/data/fallbackProjects";
 
-const showcaseItems = [
-  {
-    id: "jerseyx",
-    title: "JerseyXSports",
-    outcome: "E-Commerce · -70% Mobile Load",
-    domain: "jerseyxsports.com",
-    href: "https://jerseyxsports.com",
-    external: true,
-    image:
-      "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797614064/zabed-folio/qbsoqrajikawjocplgb6.jpg",
-  },
-  {
-    id: "hatkhola-bazar",
-    title: "Hatkhola Bazar",
-    outcome: "Store & ERP · 1,000+ Customers",
-    domain: "hatkhola-bazar.zabedmahmud.com",
-    href: "https://hatkhola-bazar.zabedmahmud.com",
-    external: true,
-    image:
-      "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797614069/zabed-folio/mrd7sbop2vr4syulzmie.webp",
-  },
-  {
-    id: "neighbornotes",
-    title: "NeighborNotes",
-    outcome: "Civic SaaS · 2-Step Verified",
-    domain: "neighbor-notes-client-eta.vercel.app",
-    href: "https://neighbor-notes-client-eta.vercel.app/",
-    external: true,
-    image:
-      "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797614071/zabed-folio/t3ncilxo7paey7kayto2.png",
-  },
-  {
-    id: "icaw",
-    title: "ICAW",
-    outcome: "AI Workspace · Grounded Tutor",
-    domain: "zabedmahmud.com/case-study/icaw",
-    href: "/case-study/icaw",
-    external: false,
-    image:
-      "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797614073/zabed-folio/allmufzwaeilam5xxj8a.png",
-  },
-  {
-    id: "taskly",
-    title: "Taskly",
-    outcome: "Marketplace · Stripe Escrow",
-    domain: "taskly-client-zabedfolio.vercel.app",
-    href: "https://taskly-client-zabedfolio.vercel.app/",
-    external: true,
-    image:
-      "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797614075/zabed-folio/t7egdkgfuxpnaywfafwv.png",
-  },
-  {
-    id: "sportnest",
-    title: "SportNest",
-    outcome: "Booking Platform · Real-Time Slots",
-    domain: "sport-nest-zabedfolio.vercel.app",
-    href: "https://sport-nest-zabedfolio.vercel.app/",
-    external: true,
-    image:
-      "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797614086/zabed-folio/tt3a9pwhed0wlf5s7pqf.png",
-  },
-];
+function isExcludedProject(project) {
+  if (!project || !project.image) return true;
+  if (project.status === "upcoming") return true;
 
-function MarqueeCard({ item }) {
+  const id = String(project.id || project._id || "").toLowerCase();
+  const slug = String(project.slug || "").toLowerCase();
+  const title = String(project.title || "").toLowerCase();
+
+  if (
+    id.includes("payment-tracker") ||
+    slug.includes("payment-tracker") ||
+    title.includes("payment-tracker") ||
+    title.includes("payment tracker")
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
+function getCategoryLabel(project) {
+  if (Array.isArray(project.categories) && project.categories.length > 0) {
+    return project.categories[0];
+  }
+  if (typeof project.category === "string" && project.category.trim()) {
+    return project.category.split(",")[0].trim();
+  }
+  return "Full Stack";
+}
+
+function MarqueeCard({ project }) {
+  const detailsId = project.id || project._id;
+  const href = project.liveUrl || (detailsId ? `/projects/${detailsId}` : "/projects");
+  const isExternal = Boolean(project.liveUrl);
+
   const cardContent = (
-    <div className="group/card w-[280px] sm:w-[340px] shrink-0 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#1FB57A]/40 hover:shadow-xl hover:shadow-[#12A36B]/10">
-      {/* Minimal Browser Chrome */}
-      <div className="flex h-7 items-center justify-between border-b border-black/[0.06] bg-[#fafafa] px-3">
-        <div className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-black/15" />
-          <span className="h-2 w-2 rounded-full bg-black/15" />
-          <span className="h-2 w-2 rounded-full bg-black/15" />
-        </div>
-        <span className="max-w-[170px] truncate font-mono text-[10px] text-black/45">
-          {item.domain}
-        </span>
-        <span className="h-1.5 w-1.5 rounded-full bg-[#12A36B]" />
-      </div>
-
-      {/* 16:10 Project Screenshot */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#f4f4f4]">
+    <div className="group/card w-[280px] sm:w-[340px] shrink-0 rounded-2xl border border-black/10 bg-white p-2 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#1FB57A]/40 hover:shadow-xl hover:shadow-[#12A36B]/10">
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#f4f4f4]">
         <Image
-          src={item.image}
-          alt={item.title}
+          src={project.image}
+          alt={project.title || "Project"}
           fill
           sizes="(max-width: 640px) 280px, 340px"
           className="object-cover object-top transition-transform duration-500 ease-out group-hover/card:scale-[1.03]"
         />
       </div>
 
-      {/* Clean Outcome Footer */}
-      <div className="flex items-center justify-between gap-2 border-t border-black/[0.06] bg-white px-3.5 py-2.5">
+      <div className="flex items-center justify-between gap-2 px-2 pb-1 pt-2.5">
         <div className="min-w-0">
           <p className="truncate text-xs font-bold text-[#1a1a1a] transition-colors group-hover/card:text-[#12A36B]">
-            {item.title}
+            {project.title}
           </p>
           <p className="truncate font-mono text-[10px] text-black/50">
-            {item.outcome}
+            {getCategoryLabel(project)}
           </p>
         </div>
         <HiOutlineArrowUpRight className="h-3.5 w-3.5 shrink-0 text-black/30 transition-all duration-200 group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5 group-hover/card:text-[#12A36B]" />
@@ -109,10 +68,10 @@ function MarqueeCard({ item }) {
     </div>
   );
 
-  if (item.external) {
+  if (isExternal) {
     return (
       <a
-        href={item.href}
+        href={href}
         target="_blank"
         rel="noopener noreferrer"
         className="block focus:outline-none"
@@ -123,13 +82,39 @@ function MarqueeCard({ item }) {
   }
 
   return (
-    <Link href={item.href} className="block focus:outline-none">
+    <Link href={href} className="block focus:outline-none">
       {cardContent}
     </Link>
   );
 }
 
 export default function ProjectMarquee() {
+  const [projects, setProjects] = useState(() =>
+    fallbackProjects.filter((p) => !isExcludedProject(p))
+  );
+
+  useEffect(() => {
+    let active = true;
+
+    fetchProjects()
+      .then((data) => {
+        if (!active || !Array.isArray(data) || data.length === 0) return;
+        const filtered = data.filter((p) => !isExcludedProject(p));
+        if (filtered.length > 0) {
+          setProjects(filtered);
+        }
+      })
+      .catch(() => {
+        // Keep fallbackProjects on error
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (projects.length === 0) return null;
+
   return (
     <div className="group/marquee relative w-full overflow-hidden py-2">
       {/* Soft Edge Fade Masks */}
@@ -137,16 +122,23 @@ export default function ProjectMarquee() {
       <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-20 bg-gradient-to-l from-[#eeeeee] to-transparent" />
 
       <div className="animate-marquee-showcase gap-4 sm:gap-5 group-hover/marquee:[animation-play-state:paused]">
-        {/* First set */}
         <div className="flex shrink-0 items-center gap-4 sm:gap-5">
-          {showcaseItems.map((item) => (
-            <MarqueeCard key={item.id} item={item} />
+          {projects.map((project, index) => (
+            <MarqueeCard
+              key={project.id || project._id || `marquee-${index}`}
+              project={project}
+            />
           ))}
         </div>
-        {/* Seamless duplicate set */}
-        <div className="flex shrink-0 items-center gap-4 sm:gap-5" aria-hidden="true">
-          {showcaseItems.map((item) => (
-            <MarqueeCard key={`${item.id}-dup`} item={item} />
+        <div
+          className="flex shrink-0 items-center gap-4 sm:gap-5"
+          aria-hidden="true"
+        >
+          {projects.map((project, index) => (
+            <MarqueeCard
+              key={`${project.id || project._id || index}-dup`}
+              project={project}
+            />
           ))}
         </div>
       </div>
