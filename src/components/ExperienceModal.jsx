@@ -140,7 +140,7 @@ export default function ExperienceModal({ open, onOpenChange }) {
                               </div>
 
                               <p className="leading-relaxed text-black/70">
-                                Full-stack marketplace connecting customers with verified moving agencies, featuring live route tracking, role-based dashboards, and automated lead assignment.
+                                Owned frontend architecture, UI redesign, and authentication for Rapidservices—migrating the app to Next.js 16 and Tailwind CSS v4, building public, agency, and admin portals, and configuring Supabase/Vercel deployments.
                               </p>
 
                               <div className="space-y-1.5">
@@ -149,13 +149,16 @@ export default function ExperienceModal({ open, onOpenChange }) {
                                 </p>
                                 <ul className="space-y-1.5 list-disc pl-4 leading-relaxed text-black/70">
                                   <li>
-                                    <span className="font-semibold text-[#1a1a1a]">Customer Flow:</span> Multi-step quote request, verified agency matching, and a real-time SSE + Leaflet booking tracker.
+                                    <span className="font-semibold text-[#1a1a1a]">Frontend Migration &amp; UI Build:</span> Migrated the frontend to Next.js 16 (App Router) and Tailwind CSS v4 with Satoshi Variable typography; built and redesigned the Homepage, About Us, Be Our Partner, Blog, Legal pages, and the Admin &amp; Agency Dashboards.
                                   </li>
                                   <li>
-                                    <span className="font-semibold text-[#1a1a1a]">Agency &amp; Admin Portals:</span> Collapsible Motion sidebar navigation, job acceptance/decline workflows, earnings/fee tracking, and admin approval &amp; request-assignment controls.
+                                    <span className="font-semibold text-[#1a1a1a]">Booking Tracker &amp; Route Maps:</span> Redesigned Track My Booking (/bookings) with a live SSE + Leaflet route tracker map and updated the Request Quote map flow.
                                   </li>
                                   <li>
-                                    <span className="font-semibold text-[#1a1a1a]">Auth &amp; UI Polish:</span> Google OAuth 2.0 + Better Auth integration, custom skeleton loaders (DashboardLoader), smooth route/data-load transitions (LoadedView), and mobile-first responsiveness.
+                                    <span className="font-semibold text-[#1a1a1a]">Auth &amp; Role-Based Navigation:</span> Integrated Better Auth (dedicated better_auth PostgreSQL schema + Supabase SSL) and Google OAuth 2.0 sign-in/callback handling, redesigned /agency/login and /agency/register, moved admin login to /admin, and built a role-aware Navbar with a floating mobile menu.
+                                  </li>
+                                  <li>
+                                    <span className="font-semibold text-[#1a1a1a]">Database &amp; Deployment Setup:</span> Applied Prisma migrations on Supabase (PostgreSQL) (resolving PgBouncer vs. session-pooler locks) and configured Vercel production env vars and Google Cloud Console OAuth redirect URIs.
                                   </li>
                                 </ul>
                               </div>
