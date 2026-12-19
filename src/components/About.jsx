@@ -19,7 +19,10 @@ import mainPic from '@/assets/main-pic.jpg';
 import ServicesSection from "@/components/ServicesSection";
 import ProjectMarquee from "@/components/ProjectMarquee";
 import ProductionShowcase from "@/components/ProductionShowcase";
+import TestimonialsSection from "@/components/TestimonialsSection";
 import WorkProcess from "@/components/WorkProcess";
+import FaqSection from "@/components/FaqSection";
+import SiteFooter from "@/components/SiteFooter";
 import {
   SiReact,
   SiNextdotjs,
@@ -228,6 +231,9 @@ export default function About() {
           {/* Production Engineering Showcase (Flagship Works) */}
           <ProductionShowcase />
 
+          {/* Client Reviews & LinkedIn Recommendations */}
+          <TestimonialsSection />
+
           {/* Core Tech Stack */}
           <div className="rounded-3xl border border-black/8 bg-white p-6 sm:p-8 shadow-sm">
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#12A36B] mb-3">
@@ -240,6 +246,12 @@ export default function About() {
 
           {/* 5-Step Work Process (From Meeting to Launch) */}
           <WorkProcess />
+
+          {/* Common Questions (FAQ) */}
+          <FaqSection />
+
+          {/* Minimal Conversion Footer */}
+          <SiteFooter />
 
         </div>
       </div>
