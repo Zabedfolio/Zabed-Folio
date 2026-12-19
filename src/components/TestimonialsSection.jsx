@@ -10,11 +10,11 @@ const testimonials = [
     name: "Hasan Mahmud",
     role: "Founder, JerseyX",
     subline: "jerseyxsports.com",
-    badge: "Client Review · via Orrum Corp",
+    badge: "Client Review · JerseyX",
     badgeType: "client",
     avatar: "/testimonials/hasan-mahmud.jpg",
     quote:
-      "I’m really happy with my experience working with Orrum Corp on my website, jerseyxsports.com. What I appreciate most is their creative and innovative mindset. They don’t just focus on getting the work done; they also come up with new ideas, suggest improvements, and think about how to make the website more user-friendly and better for visitors. Their professionalism, communication, and willingness to understand my vision have made the whole experience great. Highly recommended!",
+      "I’m really happy with my experience working with Zabed on my website, jerseyxsports.com. What I appreciate most is his creative and innovative mindset. He doesn’t just focus on getting the work done; he also comes up with new ideas, suggests improvements, and thinks about how to make the website more user-friendly and better for visitors. His professionalism, communication, and willingness to understand my vision have made the whole experience great. Highly recommended!",
   },
   {
     id: "redwanul-haque",
