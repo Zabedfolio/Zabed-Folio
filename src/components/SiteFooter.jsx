@@ -71,9 +71,8 @@ export default function SiteFooter() {
         </div>
       </div>
 
-      <div className="mt-8 flex flex-col gap-2 border-t border-black/[0.06] pt-5 text-[11px] font-mono text-black/40 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-8 border-t border-black/[0.06] pt-5 text-[11px] font-mono text-black/40">
         <span>© {new Date().getFullYear()} Zabed Mahmud. All rights reserved.</span>
-        <span>Built with Next.js &amp; Tailwind CSS</span>
       </div>
     </footer>
   );
