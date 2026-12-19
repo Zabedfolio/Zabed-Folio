@@ -65,7 +65,7 @@ export default function ExperienceModal({ open, onOpenChange }) {
                       </span>
                     </div>
                     <p className="text-xs sm:text-sm text-black/75 leading-relaxed pt-1">
-                      Contributing as a Frontend Developer to improve UI and responsive design on{" "}
+                      Contributing to frontend engineering, UI refinements, and responsive design on{" "}
                       <a
                         href="https://rapidservices.com"
                         target="_blank"
@@ -74,7 +74,7 @@ export default function ExperienceModal({ open, onOpenChange }) {
                       >
                         rapidservices.com
                       </a>{" "}
-                      using Next.js and React, collaborating with the Arcscape team through Git branches and code reviews.
+                      using Next.js and React, collaborating with the team through Git branches and code reviews.
                     </p>
                   </div>
 
