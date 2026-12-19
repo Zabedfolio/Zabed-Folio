@@ -173,127 +173,25 @@ export default function Navbar() {
         })}
       </aside>
 
-      {/* Top Left Brand "Z" Logo (Same level as Book a free call) */}
+      {/* Top Left Brand "Z" Logo (Visible on both mobile & desktop, aligned with top action bar) */}
       <Link
         href="/"
         aria-label="Zabed Mahmud Home"
-        className="hidden md:inline-flex fixed top-3.5 sm:top-4 left-5 sm:left-8 z-50 items-center justify-center transition-transform duration-300 hover:scale-105 active:scale-95"
+        className="inline-flex fixed top-4 sm:top-4 left-4 sm:left-8 z-50 items-center justify-center transition-transform duration-300 hover:scale-105 active:scale-95"
       >
-        <BrandZLogo className="h-12 w-12 drop-shadow-sm" />
+        <BrandZLogo className="h-10 w-10 md:h-12 md:w-12 drop-shadow-sm" />
       </Link>
 
-      {/* Mobile Menu Trigger & Logo */}
-      <div className="md:hidden fixed top-4 left-4 z-50 flex items-center gap-2.5">
-        <Dialog.Root open={open} onOpenChange={setOpen}>
-          <Dialog.Trigger asChild>
-            <button className="flex h-11 w-11 items-center justify-center rounded-2xl border border-black/10 bg-white/90 text-[#1a1a1a] shadow-lg backdrop-blur-md">
-              <HiOutlineMenuAlt4 className="text-xl" />
-            </button>
-          </Dialog.Trigger>
-
-          <AnimatePresence>
-            {open && (
-              <Dialog.Portal forceMount>
-                <Dialog.Overlay asChild>
-                  <motion.div
-                    className="fixed inset-0 z-50 bg-black/40 backdrop-blur-md"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                  />
-                </Dialog.Overlay>
-
-                <Dialog.Content asChild>
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.95, y: -10 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.95, y: -10 }}
-                    className="fixed inset-x-4 top-4 z-[60] rounded-3xl border border-black/10 bg-white p-6 shadow-2xl"
-                  >
-                    <div className="flex items-center justify-between pb-4 border-b border-black/5">
-                      <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#1a1a1a]">
-                        Navigation
-                      </div>
-                      <Dialog.Close asChild>
-                        <button className="rounded-full border border-black/10 bg-black/5 p-2 text-[#1a1a1a]">
-                          <HiOutlineX className="text-lg" />
-                        </button>
-                      </Dialog.Close>
-                    </div>
-
-                    <div className="flex flex-col py-4 gap-2">
-                      {navItems.map((item) => {
-                        const Icon = item.icon;
-                        const isActive = item.type === "link" && (item.isActive !== undefined ? item.isActive : pathname === item.href);
-
-                        return item.type === "link" ? (
-                          <Link
-                            key={item.label}
-                            href={item.href}
-                            onClick={(e) => {
-                              setOpen(false);
-                              if (item.onClick) item.onClick(e);
-                            }}
-                            className={`flex items-center gap-3.5 rounded-2xl px-4 py-3.5 text-base font-bold transition-all ${
-                              isActive
-                                ? "bg-[#1a1a1a] text-white"
-                                : "text-black/70 hover:bg-black/5 hover:text-[#1a1a1a]"
-                            }`}
-                          >
-                            <Icon className="text-xl" />
-                            <span>{item.label}</span>
-                          </Link>
-                        ) : (
-                          <button
-                            key={item.label}
-                            onClick={() => {
-                              setOpen(false);
-                              item.onClick();
-                            }}
-                            className="flex items-center gap-3.5 rounded-2xl px-4 py-3.5 text-base font-bold text-black/70 hover:bg-black/5 hover:text-[#1a1a1a] transition-all w-full text-left"
-                          >
-                            <Icon className="text-xl" />
-                            <span>{item.label}</span>
-                          </button>
-                        );
-                      })}
-
-                      {/* Mobile Drawer Resume Link */}
-                      <a
-                        href="/Zabed_Mahmud_Resume.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-3.5 rounded-2xl px-4 py-3.5 text-base font-bold text-black/70 hover:bg-black/5 hover:text-[#1a1a1a] transition-all border border-black/8 mt-1 bg-black/[0.02]"
-                      >
-                        <HiOutlineDocumentText className="text-xl text-[#12A36B]" />
-                        <span>View Resume (PDF)</span>
-                      </a>
-                    </div>
-                  </motion.div>
-                </Dialog.Content>
-              </Dialog.Portal>
-            )}
-          </AnimatePresence>
-        </Dialog.Root>
-        <Link
-          href="/"
-          aria-label="Zabed Mahmud Home"
-          className="inline-flex items-center justify-center transition-transform duration-300 active:scale-95"
-        >
-          <BrandZLogo className="h-10 w-10 drop-shadow-sm" />
-        </Link>
-      </div>
-
-      {/* Top Right Fixed Action Buttons */}
-      <div className="fixed top-4 sm:top-5 right-4 sm:right-8 z-50 flex items-center gap-2 sm:gap-2.5">
+      {/* Top Right Fixed Action Buttons (+ Mobile Menu Trigger on far right) */}
+      <div className="fixed top-4 sm:top-5 right-3 sm:right-8 z-50 flex items-center gap-1.5 sm:gap-2.5">
         <a
           href="/Zabed_Mahmud_Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white/90 hover:bg-white border border-black/10 px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-[#1a1a1a] shadow-lg shadow-black/5 backdrop-blur-md transition-all duration-300 hover:scale-105 active:scale-95"
+          className="inline-flex items-center justify-center gap-1 sm:gap-1.5 rounded-full bg-white/90 hover:bg-white border border-black/10 px-2.5 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-sm font-bold text-[#1a1a1a] shadow-lg shadow-black/5 backdrop-blur-md transition-all duration-300 hover:scale-105 active:scale-95"
           title="View & Download Resume"
         >
-          <HiOutlineDocumentText className="text-base text-[#12A36B]" />
+          <HiOutlineDocumentText className="text-sm sm:text-base text-[#12A36B]" />
           <span>Resume</span>
         </a>
 
@@ -302,11 +200,109 @@ export default function Navbar() {
             href="https://zabedmahmud.com/30-min"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#1FB57A] to-[#12A36B] hover:from-[#19A36D] hover:to-[#0E8A5A] px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-xl shadow-[#12A36B]/25 transition-all duration-300 hover:scale-105 hover:shadow-[#12A36B]/40 active:scale-95 tracking-wide whitespace-nowrap"
+            className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#1FB57A] to-[#12A36B] hover:from-[#19A36D] hover:to-[#0E8A5A] px-3 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-sm font-extrabold text-white shadow-xl shadow-[#12A36B]/25 transition-all duration-300 hover:scale-105 hover:shadow-[#12A36B]/40 active:scale-95 tracking-wide whitespace-nowrap"
           >
             Book a free call
           </a>
         )}
+
+        {/* Mobile Menu Trigger (Far right on mobile) */}
+        <div className="md:hidden">
+          <Dialog.Root open={open} onOpenChange={setOpen}>
+            <Dialog.Trigger asChild>
+              <button
+                aria-label="Open navigation menu"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white/90 text-[#1a1a1a] shadow-lg backdrop-blur-md"
+              >
+                <HiOutlineMenuAlt4 className="text-lg" />
+              </button>
+            </Dialog.Trigger>
+
+            <AnimatePresence>
+              {open && (
+                <Dialog.Portal forceMount>
+                  <Dialog.Overlay asChild>
+                    <motion.div
+                      className="fixed inset-0 z-50 bg-black/40 backdrop-blur-md"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                    />
+                  </Dialog.Overlay>
+
+                  <Dialog.Content asChild>
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.95, y: -10 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.95, y: -10 }}
+                      className="fixed inset-x-4 top-4 z-[60] rounded-3xl border border-black/10 bg-white p-6 shadow-2xl"
+                    >
+                      <div className="flex items-center justify-between pb-4 border-b border-black/5">
+                        <div className="font-mono text-xs font-bold uppercase tracking-wider text-[#1a1a1a]">
+                          Navigation
+                        </div>
+                        <Dialog.Close asChild>
+                          <button className="rounded-full border border-black/10 bg-black/5 p-2 text-[#1a1a1a]">
+                            <HiOutlineX className="text-lg" />
+                          </button>
+                        </Dialog.Close>
+                      </div>
+
+                      <div className="flex flex-col py-4 gap-2">
+                        {navItems.map((item) => {
+                          const Icon = item.icon;
+                          const isActive = item.type === "link" && (item.isActive !== undefined ? item.isActive : pathname === item.href);
+
+                          return item.type === "link" ? (
+                            <Link
+                              key={item.label}
+                              href={item.href}
+                              onClick={(e) => {
+                                setOpen(false);
+                                if (item.onClick) item.onClick(e);
+                              }}
+                              className={`flex items-center gap-3.5 rounded-2xl px-4 py-3.5 text-base font-bold transition-all ${
+                                isActive
+                                  ? "bg-[#1a1a1a] text-white"
+                                  : "text-black/70 hover:bg-black/5 hover:text-[#1a1a1a]"
+                              }`}
+                            >
+                              <Icon className="text-xl" />
+                              <span>{item.label}</span>
+                            </Link>
+                          ) : (
+                            <button
+                              key={item.label}
+                              onClick={() => {
+                                setOpen(false);
+                                item.onClick();
+                              }}
+                              className="flex items-center gap-3.5 rounded-2xl px-4 py-3.5 text-base font-bold text-black/70 hover:bg-black/5 hover:text-[#1a1a1a] transition-all w-full text-left"
+                            >
+                              <Icon className="text-xl" />
+                              <span>{item.label}</span>
+                            </button>
+                          );
+                        })}
+
+                        {/* Mobile Drawer Resume Link */}
+                        <a
+                          href="/Zabed_Mahmud_Resume.pdf"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-3.5 rounded-2xl px-4 py-3.5 text-base font-bold text-black/70 hover:bg-black/5 hover:text-[#1a1a1a] transition-all border border-black/8 mt-1 bg-black/[0.02]"
+                        >
+                          <HiOutlineDocumentText className="text-xl text-[#12A36B]" />
+                          <span>View Resume (PDF)</span>
+                        </a>
+                      </div>
+                    </motion.div>
+                  </Dialog.Content>
+                </Dialog.Portal>
+              )}
+            </AnimatePresence>
+          </Dialog.Root>
+        </div>
       </div>
 
       {/* Experience & Education Modals */}
