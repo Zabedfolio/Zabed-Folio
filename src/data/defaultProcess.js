@@ -5,7 +5,7 @@ export const defaultProcess = [
     subtitle: "30-Min Strategy Session",
     icon: "video",
     description:
-      "We sit together on a 30-minute Google Meet or call to discuss your product vision, required features, timeline, and tech stack. No sales pressure—just clarity on whether we're a good fit.",
+      "We'll sit together on a 30-minute Google Meet or call to discuss your product vision, required features, timeline, and goals. No sales pressure—just clarity on whether I'm the right fit.",
     pinColor: "emerald",
     tag: "30-Min Strategy Call",
     order: 0,
@@ -29,7 +29,7 @@ export const defaultProcess = [
     subtitle: "UI/UX & User Flows",
     icon: "design",
     description:
-      "We craft high-fidelity, modern designs with clean typography, intuitive user flows, and brand-tailored aesthetics that your customers will actually love and remember.",
+      "I craft clean, modern interfaces with thoughtful typography, intuitive user flows, and brand-tailored aesthetics that your visitors will actually enjoy using.",
     pinColor: "purple",
     tag: "Customer-Centric UI",
     order: 2,
@@ -37,11 +37,11 @@ export const defaultProcess = [
   },
   {
     step: "04",
-    title: "Modern Tech Stack",
+    title: "Architecture & Build",
     subtitle: "Fast, Secure & Scalable",
     icon: "code",
     description:
-      "We choose the battle-tested technologies for your project (Next.js, Tailwind, PostgreSQL / MongoDB), making it Fast, Secure, and Scalable.",
+      "I build your product on battle-tested technologies (Next.js, Tailwind, PostgreSQL / MongoDB) with clean code, keeping it fast, secure, and scalable.",
     pinColor: "teal",
     tag: "Fast & Scalable Build",
     order: 3,
