@@ -30,6 +30,13 @@ import {
   SiJavascript,
   SiHtml5,
   SiCss,
+  SiNodedotjs,
+  SiSocketdotio,
+  SiDocker,
+  SiZod,
+  SiReactquery,
+  SiJsonwebtokens,
+  SiPython,
 } from 'react-icons/si';
 import { HiOutlineGlobeAlt, HiOutlineCode, HiOutlineArrowRight, HiOutlineDocumentText } from 'react-icons/hi';
 import { LuBadgeDollarSign } from 'react-icons/lu';
@@ -46,6 +53,14 @@ const TECH_MAP = {
   html: { name: "HTML", icon: SiHtml5, color: "#E34F26", bg: "rgba(227, 79, 38, 0.1)", border: "rgba(227, 79, 38, 0.25)" },
   css: { name: "CSS", icon: SiCss, color: "#1572B6", bg: "rgba(21, 114, 182, 0.1)", border: "rgba(21, 114, 182, 0.25)" },
   restapi: { name: "REST APIs", icon: HiOutlineGlobeAlt, color: "#12A36B", bg: "rgba(31, 181, 122, 0.1)", border: "rgba(18, 163, 107, 0.25)" },
+  node: { name: "Node.js", icon: SiNodedotjs, color: "#339933", bg: "rgba(51, 153, 51, 0.1)", border: "rgba(51, 153, 51, 0.25)" },
+  socketio: { name: "Socket.io", icon: SiSocketdotio, color: "#1a1a1a", bg: "rgba(0, 0, 0, 0.06)", border: "rgba(0, 0, 0, 0.15)" },
+  docker: { name: "Docker", icon: SiDocker, color: "#2496ED", bg: "rgba(36, 150, 237, 0.1)", border: "rgba(36, 150, 237, 0.25)" },
+  zod: { name: "Zod", icon: SiZod, color: "#3E67B1", bg: "rgba(62, 103, 177, 0.1)", border: "rgba(62, 103, 177, 0.25)" },
+  reactquery: { name: "React Query", icon: SiReactquery, color: "#FF4154", bg: "rgba(255, 65, 84, 0.1)", border: "rgba(255, 65, 84, 0.25)" },
+  contextapi: { name: "Context API", icon: SiReact, color: "#087EA4", bg: "rgba(8, 126, 164, 0.1)", border: "rgba(8, 126, 164, 0.25)" },
+  jwt: { name: "JWT", icon: SiJsonwebtokens, color: "#D63AFF", bg: "rgba(214, 58, 255, 0.1)", border: "rgba(214, 58, 255, 0.25)" },
+  python: { name: "Python", icon: SiPython, color: "#3776AB", bg: "rgba(55, 118, 171, 0.1)", border: "rgba(55, 118, 171, 0.25)" },
 };
 
 function TechBadge({ name, techKey }) {
@@ -191,7 +206,7 @@ export default function About() {
             className="space-y-4 text-[1.02rem] leading-[2.1] text-black/65 font-normal pt-1"
           >
             <p>
-              I&apos;m Zabed, a Full-Stack Developer from Chittagong, Bangladesh <span className="opacity-100 text-black font-normal inline-block select-none">🇧🇩</span> — shipping fast, reliable products with <TechBadge techKey="react" />, <TechBadge techKey="next" />, <TechBadge techKey="express" />, <TechBadge techKey="postgres" />, <TechBadge techKey="mongo" />, <TechBadge techKey="tailwind" />, and <TechBadge techKey="typescript" />.
+              I&apos;m Zabed, a Full-Stack Developer from Chittagong, Bangladesh <span className="opacity-100 text-black font-normal inline-block select-none">🇧🇩</span> — shipping fast, reliable products with <TechBadge techKey="react" />, <TechBadge techKey="next" />, <TechBadge techKey="node" />, <TechBadge techKey="express" />, <TechBadge techKey="postgres" />, <TechBadge techKey="mongo" />, <TechBadge techKey="tailwind" />, <TechBadge techKey="typescript" />, <TechBadge techKey="socketio" />, <TechBadge techKey="docker" />, <TechBadge techKey="zod" />, <TechBadge techKey="reactquery" />, <TechBadge techKey="contextapi" />, <TechBadge techKey="jwt" />, and <TechBadge techKey="python" />.
             </p>
 
             {/* Proof Stats Row (Single line on desktop) */}
