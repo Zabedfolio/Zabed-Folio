@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { HiOutlineArrowUpRight, HiOutlineMail } from "react-icons/hi";
+import { HiOutlineMail } from "react-icons/hi";
+import { HiOutlineArrowUpRight } from "react-icons/hi2";
 
 const footerLinks = [
   { label: "Services", href: "/service" },
