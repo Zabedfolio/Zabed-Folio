@@ -1,10 +1,30 @@
 'use client';
 
+import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "framer-motion";
-import { HiOutlineX } from "react-icons/hi";
+import { HiOutlineX, HiOutlineChevronDown } from "react-icons/hi";
+import { HiOutlineArrowUpRight } from "react-icons/hi2";
+
+const rapidServicesTech = [
+  "Next.js",
+  "React",
+  "Tailwind CSS",
+  "Motion",
+  "Better Auth",
+  "Node.js",
+  "Express.js",
+  "PostgreSQL",
+  "Prisma",
+  "Supabase",
+  "Stripe",
+  "Leaflet",
+  "Vercel",
+];
 
 export default function ExperienceModal({ open, onOpenChange }) {
+  const [showArcscapeDetails, setShowArcscapeDetails] = useState(false);
+
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <AnimatePresence>
@@ -76,6 +96,85 @@ export default function ExperienceModal({ open, onOpenChange }) {
                       </a>{" "}
                       using Next.js and React, collaborating with the team through Git branches and code reviews.
                     </p>
+
+                    <div className="pt-1">
+                      <button
+                        type="button"
+                        onClick={() => setShowArcscapeDetails((prev) => !prev)}
+                        aria-expanded={showArcscapeDetails}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs font-semibold text-[#1a1a1a] shadow-xs transition hover:border-[#1FB57A]/40 hover:text-[#12A36B]"
+                      >
+                        <span>
+                          {showArcscapeDetails ? "Hide" : "View"} Rapidservices details
+                        </span>
+                        <HiOutlineChevronDown
+                          className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                            showArcscapeDetails ? "rotate-180 text-[#12A36B]" : "text-black/50"
+                          }`}
+                        />
+                      </button>
+
+                      <AnimatePresence initial={false}>
+                        {showArcscapeDetails && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: "auto" }}
+                            exit={{ opacity: 0, height: 0 }}
+                            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                            className="overflow-hidden"
+                          >
+                            <div className="mt-3 rounded-xl border border-black/8 bg-white p-3.5 sm:p-4 space-y-3 text-xs text-black/75">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <p className="font-bold text-[#1a1a1a]">
+                                  Rapidservices — Moving &amp; Relocation Marketplace
+                                </p>
+                                <a
+                                  href="https://rapidservices.com"
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#12A36B] hover:underline"
+                                >
+                                  <span>rapidservices.com</span>
+                                  <HiOutlineArrowUpRight className="h-3 w-3" />
+                                </a>
+                              </div>
+
+                              <p className="leading-relaxed text-black/70">
+                                Full-stack marketplace connecting customers with verified moving agencies, featuring live route tracking, role-based dashboards, and automated lead assignment.
+                              </p>
+
+                              <div className="space-y-1.5">
+                                <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-black/45">
+                                  Key Highlights
+                                </p>
+                                <ul className="space-y-1.5 list-disc pl-4 leading-relaxed text-black/70">
+                                  <li>
+                                    <span className="font-semibold text-[#1a1a1a]">Customer Flow:</span> Multi-step quote request, verified agency matching, and a real-time SSE + Leaflet booking tracker.
+                                  </li>
+                                  <li>
+                                    <span className="font-semibold text-[#1a1a1a]">Agency &amp; Admin Portals:</span> Collapsible Motion sidebar navigation, job acceptance/decline workflows, earnings/fee tracking, and admin approval &amp; request-assignment controls.
+                                  </li>
+                                  <li>
+                                    <span className="font-semibold text-[#1a1a1a]">Auth &amp; UI Polish:</span> Google OAuth 2.0 + Better Auth integration, custom skeleton loaders (DashboardLoader), smooth route/data-load transitions (LoadedView), and mobile-first responsiveness.
+                                  </li>
+                                </ul>
+                              </div>
+
+                              <div className="flex flex-wrap gap-1.5 pt-1">
+                                {rapidServicesTech.map((tech) => (
+                                  <span
+                                    key={tech}
+                                    className="rounded-md border border-black/8 bg-[#f7f7f8] px-2 py-0.5 font-mono text-[10px] font-medium text-black/65"
+                                  >
+                                    {tech}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
                   </div>
 
                   {/* 2. FlyRank AI */}
