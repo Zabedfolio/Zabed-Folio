@@ -188,10 +188,10 @@ export default function Navbar() {
           href="/Zabed_Mahmud_Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-1 sm:gap-1.5 rounded-full bg-white/90 hover:bg-white border border-black/10 px-2.5 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-sm font-bold text-[#1a1a1a] shadow-lg shadow-black/5 backdrop-blur-md transition-all duration-300 hover:scale-105 active:scale-95"
+          className="hidden md:inline-flex items-center justify-center gap-1.5 rounded-full bg-white/90 hover:bg-white border border-black/10 px-4 py-2.5 text-sm font-bold text-[#1a1a1a] shadow-lg shadow-black/5 backdrop-blur-md transition-all duration-300 hover:scale-105 active:scale-95"
           title="View & Download Resume"
         >
-          <HiOutlineDocumentText className="text-sm sm:text-base text-[#12A36B]" />
+          <HiOutlineDocumentText className="text-base text-[#12A36B]" />
           <span>Resume</span>
         </a>
 
