@@ -2,39 +2,9 @@
 
 import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "framer-motion";
-import Link from "next/link";
-import { useEffect, useState } from "react";
-import { HiOutlineExternalLink, HiOutlineX } from "react-icons/hi";
-import { fetchProjects } from "@/utils/projectApi";
+import { HiOutlineX } from "react-icons/hi";
 
 export default function ExperienceModal({ open, onOpenChange }) {
-  const [projects, setProjects] = useState([]);
-
-  useEffect(() => {
-    if (open) {
-      fetchProjects()
-        .then((data) => {
-          if (Array.isArray(data)) {
-            setProjects(data);
-          }
-        })
-        .catch(() => {});
-    }
-  }, [open]);
-
-  const getProjectLink = (keyword) => {
-    if (!projects || projects.length === 0) return null;
-    const match = projects.find(
-      (p) =>
-        p.title?.toLowerCase().includes(keyword.toLowerCase()) ||
-        p.id?.toLowerCase().includes(keyword.toLowerCase()) ||
-        p._id?.toLowerCase().includes(keyword.toLowerCase())
-    );
-    return match ? `/projects/${match._id || match.id}` : null;
-  };
-
-  const flixoraHref = getProjectLink("flixora");
-
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <AnimatePresence>
@@ -99,48 +69,7 @@ export default function ExperienceModal({ open, onOpenChange }) {
                     </p>
                   </div>
 
-                  {/* 2. Programming Hero Endgame */}
-                  <div className="rounded-2xl border border-black/8 bg-black/[0.02] p-4 sm:p-5 space-y-2">
-                    <div className="flex items-center gap-2.5">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src="/endgame.webp"
-                        alt="Programming Hero Endgame"
-                        className="h-8 w-8 sm:h-9 sm:w-9 rounded-md object-contain shrink-0 bg-[#1a1a1a] p-1 shadow-sm transition-transform duration-300 hover:scale-110"
-                      />
-                      <div>
-                        <div className="font-extrabold text-[#931BFD] leading-tight">
-                          Team Lead &amp; Scrum Leader, Programming Hero Endgame
-                        </div>
-                      </div>
-                    </div>
-                    <p className="text-xs sm:text-sm text-black/75 leading-relaxed pt-1">
-                      Led a six-developer team as scrum leader and team lead. Delivered{" "}
-                      {flixoraHref ? (
-                        <Link
-                          href={flixoraHref}
-                          onClick={() => onOpenChange(false)}
-                          className="font-extrabold text-[#12A36B] underline decoration-[#1FB57A]/50 underline-offset-4 hover:decoration-[#12A36B] transition-all inline-flex items-baseline gap-1"
-                        >
-                          <span>Flixora</span>
-                          <HiOutlineExternalLink className="h-3.5 w-3.5 inline text-[#12A36B]" />
-                        </Link>
-                      ) : (
-                        <a
-                          href="https://flixora-client.vercel.app"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-extrabold text-[#12A36B] underline decoration-[#1FB57A]/50 underline-offset-4 hover:decoration-[#12A36B] transition-all inline-flex items-baseline gap-1"
-                        >
-                          <span>Flixora</span>
-                          <HiOutlineExternalLink className="h-3.5 w-3.5 inline text-[#12A36B]" />
-                        </a>
-                      )}
-                      , a streaming and cinema booking platform with seat holds, Stripe subscriptions and QR tickets.
-                    </p>
-                  </div>
-
-                  {/* 3. FlyRank AI */}
+                  {/* 2. FlyRank AI */}
                   <div className="rounded-2xl border border-black/8 bg-black/[0.02] p-4 sm:p-5 space-y-2">
                     <div className="flex items-center gap-2.5">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -161,20 +90,6 @@ export default function ExperienceModal({ open, onOpenChange }) {
                     </div>
                     <p className="text-xs sm:text-sm text-black/75 leading-relaxed pt-1">
                       Built reusable React components with hooks and props, styled with Tailwind CSS for responsive layouts.
-                    </p>
-                  </div>
-
-                  {/* MERN Stack Foundation */}
-                  <div className="pt-2 flex items-center gap-2.5 text-xs sm:text-sm text-black/70">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/programming-hero.png"
-                      alt="Programming Hero"
-                      className="h-7 w-7 rounded-md object-contain shrink-0 shadow-sm"
-                    />
-                    <p>
-                      Learned the MERN stack through{" "}
-                      <span className="font-extrabold text-[#AE2ED6]">Programming Hero</span> (Jan 2026).
                     </p>
                   </div>
                 </div>
