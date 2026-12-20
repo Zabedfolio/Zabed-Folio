@@ -181,8 +181,15 @@ body::selection {
   animation: marquee-left 60s linear infinite;
 }
 
+.animate-marquee-proof {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 26s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee-showcase {
+  .animate-marquee-showcase,
+  .animate-marquee-proof {
     animation: none;
   }
 }

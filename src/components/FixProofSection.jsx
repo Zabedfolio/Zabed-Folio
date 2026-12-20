@@ -12,7 +12,7 @@ import {
 import {
   LuArrowUpRight,
   LuChartBar,
-  LuChevronDown,
+  LuCheck,
   LuMonitor,
   LuServer,
   LuShieldCheck,
@@ -28,116 +28,62 @@ const PILL_ICONS = {
   shield: LuShieldCheck,
 };
 
-function ScoreRingGauge({ score, active, delaySec, prefersReducedMotion }) {
-  const [displayScore, setDisplayScore] = useState(
-    prefersReducedMotion ? score : 0
-  );
-
-  const radius = 26;
-  const circumference = 2 * Math.PI * radius;
-  const targetOffset = circumference * (1 - score / 100);
-
-  useEffect(() => {
-    if (prefersReducedMotion) {
-      setDisplayScore(score);
-      return;
-    }
-    if (!active) return;
-
-    let rafId = 0;
-    const timeoutId = setTimeout(() => {
-      const durationMs = 1200;
-      const start = performance.now();
-
-      const tick = (now) => {
-        const elapsed = now - start;
-        const progress = Math.min(elapsed / durationMs, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        setDisplayScore(Math.round(eased * score));
-        if (progress < 1) {
-          rafId = requestAnimationFrame(tick);
-        }
-      };
-
-      rafId = requestAnimationFrame(tick);
-    }, delaySec * 1000);
-
-    return () => {
-      clearTimeout(timeoutId);
-      if (rafId) cancelAnimationFrame(rafId);
-    };
-  }, [active, delaySec, prefersReducedMotion, score]);
-
+function ProofScreenshotCard({ src, label, projectName, onClick }) {
   return (
-    <div
-      className="flex items-center gap-3.5"
-      aria-label={`Mobile performance score ${score} out of 100`}
+    <button
+      type="button"
+      onClick={onClick}
+      className="group/shot w-[230px] sm:w-[260px] shrink-0 overflow-hidden rounded-2xl border border-black/10 bg-white p-2 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#02B980] hover:shadow-md cursor-pointer"
     >
-      <div className="relative h-16 w-16 shrink-0 flex items-center justify-center">
-        <svg
-          className="h-16 w-16 -rotate-90"
-          viewBox="0 0 64 64"
-          aria-hidden="true"
-        >
-          <circle
-            cx="32"
-            cy="32"
-            r={radius}
-            fill="none"
-            stroke="rgba(0,0,0,0.08)"
-            strokeWidth="5"
-          />
-          <motion.circle
-            cx="32"
-            cy="32"
-            r={radius}
-            fill="none"
-            stroke="#02B980"
-            strokeWidth="5"
-            strokeLinecap="round"
-            strokeDasharray={circumference}
-            initial={
-              prefersReducedMotion
-                ? { strokeDashoffset: targetOffset }
-                : { strokeDashoffset: circumference }
-            }
-            animate={
-              active || prefersReducedMotion
-                ? { strokeDashoffset: targetOffset }
-                : { strokeDashoffset: circumference }
-            }
-            transition={
-              prefersReducedMotion
-                ? { duration: 0 }
-                : {
-                    duration: 1.2,
-                    delay: delaySec,
-                    ease: [0.22, 1, 0.36, 1],
-                  }
-            }
-          />
-        </svg>
-        <span
-          aria-hidden="true"
-          className="absolute font-bricolage text-lg font-extrabold text-[#1a1a1a] tabular-nums w-[3ch] text-center"
-        >
-          {displayScore}
+      <div className="mb-1.5 flex items-center justify-between px-1">
+        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#02B980]">
+          {label === "Mobile" ? (
+            <LuSmartphone className="h-3 w-3" />
+          ) : (
+            <LuMonitor className="h-3 w-3" />
+          )}
+          <span>{label}</span>
+        </span>
+        <span className="font-mono text-[10px] text-black/40 group-hover/shot:text-[#02B980] transition-colors">
+          Click to zoom
         </span>
       </div>
 
-      <span className="text-xs font-medium text-black/60 leading-snug">
-        Mobile performance
-      </span>
-    </div>
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-black/[0.06] bg-[#fafafa]">
+        <Image
+          src={src}
+          alt={`${projectName} ${label} Google PageSpeed Insights report`}
+          fill
+          loading="lazy"
+          sizes="(max-width: 640px) 230px, 260px"
+          className="object-cover object-top transition-transform duration-300 group-hover/shot:scale-[1.02]"
+        />
+      </div>
+    </button>
   );
 }
 
-function ProofCard({ item, index, isVisible, prefersReducedMotion, onOpenModal }) {
-  const [expanded, setExpanded] = useState(false);
+function SplitProofCard({
+  item,
+  index,
+  isVisible,
+  prefersReducedMotion,
+  onOpenModal,
+}) {
   const Icon = PILL_ICONS[item.iconKey] || LuZap;
+  const summaryRight = index % 2 === 1;
+  const cardDelay = 0.85 + index * 0.14;
 
-  const cardDelay = 0.85 + index * 0.12;
-  const countUpDelay = cardDelay + 0.3;
+  const checklistRows = [
+    ...item.chips,
+    `Before: ${item.before}`,
+    `After: ${item.after}`,
+  ];
+
+  const shots = [
+    { label: "Mobile", src: item.mobileProof },
+    { label: "Desktop", src: item.desktopProof },
+  ];
 
   return (
     <motion.article
@@ -158,130 +104,126 @@ function ProofCard({ item, index, isVisible, prefersReducedMotion, onOpenModal }
               ease: [0.22, 1, 0.36, 1],
             }
       }
-      className="h-full rounded-[24px] border border-black/10 bg-white p-5 sm:p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#02B980] flex flex-col justify-between gap-5"
+      className="grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-[24px] border border-black/10 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#02B980]"
     >
-      <div className="space-y-4">
-        {/* Top Row: Category Pill (never clipped) */}
-        <div className="flex items-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-[#f7f7f8] px-2.5 py-1 text-[11px] font-sans font-semibold text-[#1a1a1a] whitespace-nowrap">
-            <Icon className="h-3.5 w-3.5 text-[#02B980] shrink-0" />
-            <span>{item.pill}</span>
-          </span>
-        </div>
-
-        {/* Title on one line */}
-        <h3 className="font-bricolage text-xl font-extrabold text-[#1a1a1a] whitespace-nowrap truncate">
-          {item.name}
-        </h3>
-
-        {/* PageSpeed Ring Gauge + Mobile performance label */}
-        <ScoreRingGauge
-          score={item.mobileScore}
-          active={isVisible}
-          delaySec={countUpDelay}
-          prefersReducedMotion={prefersReducedMotion}
-        />
-
-        {/* Chips Row (mono font only here) */}
-        <div className="flex flex-wrap gap-1.5">
-          {item.chips.map((chip) => (
-            <span
-              key={chip}
-              className="rounded-md border border-black/10 bg-[#f7f7f8] px-2 py-0.5 font-mono text-[10px] font-medium text-black/70 whitespace-nowrap"
-            >
-              {chip}
+      {/* Summary Side (Left on 1 & 3, Right on 2; always Top on mobile) */}
+      <div
+        className={`lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6 bg-white ${
+          summaryRight ? "lg:order-2 lg:border-l lg:border-black/8" : "lg:order-1 lg:border-r lg:border-black/8"
+        }`}
+      >
+        <div className="space-y-4">
+          {/* Category Pill */}
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-[#f7f7f8] px-2.5 py-1 text-[11px] font-sans font-semibold text-[#1a1a1a] whitespace-nowrap">
+              <Icon className="h-3.5 w-3.5 text-[#02B980] shrink-0" />
+              <span>{item.pill}</span>
             </span>
-          ))}
+          </div>
+
+          {/* Title + Score + Outcome */}
+          <div className="space-y-1.5">
+            <div className="flex items-baseline justify-between gap-3">
+              <h3 className="font-bricolage text-2xl sm:text-[1.75rem] font-extrabold text-[#1a1a1a] whitespace-nowrap truncate">
+                {item.name}
+              </h3>
+              <span
+                aria-label={`Mobile performance score ${item.mobileScore} out of 100`}
+                className="font-bricolage text-lg font-extrabold text-[#02B980] tabular-nums shrink-0"
+              >
+                {item.mobileScore}/100
+              </span>
+            </div>
+            <p className="text-sm font-medium text-black/65 leading-snug">
+              {item.outcome}
+            </p>
+          </div>
+
+          {/* Clean Checkmark Divider List */}
+          <ul className="divide-y divide-black/8 border-t border-black/8">
+            {checklistRows.map((row) => (
+              <li
+                key={row}
+                className="flex items-start gap-2.5 py-2.5 text-xs sm:text-[13px] text-black/75 leading-relaxed"
+              >
+                <LuCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#02B980]" />
+                <span>{row}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* One outcome line */}
-        <p className="text-sm font-medium text-[#1a1a1a] leading-snug">
-          {item.outcome}
-        </p>
-
-        {/* "What changed" collapsible Before/After */}
-        <div>
+        {/* Actions */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/8 pt-4">
           <button
             type="button"
-            onClick={() => setExpanded((prev) => !prev)}
-            aria-expanded={expanded}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-black/65 hover:text-[#02B980] transition cursor-pointer"
+            onClick={() => onOpenModal(item, "mobile")}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1a1a1a] hover:text-[#02B980] transition cursor-pointer"
           >
-            <span>What changed</span>
-            <LuChevronDown
-              className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                expanded ? "rotate-180 text-[#02B980]" : ""
-              }`}
-            />
+            <LuChartBar className="h-3.5 w-3.5 text-[#02B980]" />
+            <span>View PageSpeed report</span>
           </button>
 
-          <AnimatePresence initial={false}>
-            {expanded && (
-              <motion.div
-                initial={
-                  prefersReducedMotion
-                    ? { opacity: 1, height: "auto" }
-                    : { opacity: 0, height: 0 }
-                }
-                animate={{ opacity: 1, height: "auto" }}
-                exit={
-                  prefersReducedMotion
-                    ? { opacity: 0, height: 0 }
-                    : { opacity: 0, height: 0 }
-                }
-                transition={{ duration: prefersReducedMotion ? 0 : 0.22 }}
-                className="overflow-hidden"
-              >
-                <div className="mt-2.5 rounded-xl border border-black/8 bg-[#f7f7f8] p-3 space-y-1.5 text-xs leading-relaxed">
-                  <p className="text-black/60">
-                    <span className="font-semibold text-[#1a1a1a] mr-1">
-                      Before:
-                    </span>
-                    {item.before}
-                  </p>
-                  <p className="text-black/75">
-                    <span className="font-semibold text-[#02B980] mr-1">
-                      After:
-                    </span>
-                    {item.after}
-                  </p>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          {item.actionExternal ? (
+            <a
+              href={item.actionHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-black/65 hover:text-[#02B980] transition"
+            >
+              <span>{item.actionLabel}</span>
+              <LuArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          ) : (
+            <Link
+              href={item.actionHref}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-black/65 hover:text-[#02B980] transition"
+            >
+              <span>{item.actionLabel}</span>
+              <LuArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          )}
         </div>
       </div>
 
-      {/* Divider + Two Actions */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/8 pt-4">
-        <button
-          type="button"
-          onClick={() => onOpenModal(item)}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1a1a1a] hover:text-[#02B980] transition cursor-pointer"
-        >
-          <LuChartBar className="h-3.5 w-3.5 text-[#02B980]" />
-          <span>View PageSpeed report</span>
-        </button>
+      {/* Marquee Proof Side (Right on 1 & 3, Left on 2) */}
+      <div
+        className={`lg:col-span-7 group/marquee relative flex items-center overflow-hidden bg-[#f1f6f3] py-6 sm:py-8 ${
+          summaryRight ? "lg:order-1" : "lg:order-2"
+        }`}
+      >
+        {/* Edge Fade Masks */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 sm:w-12 bg-gradient-to-r from-[#f1f6f3] to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 sm:w-12 bg-gradient-to-l from-[#f1f6f3] to-transparent" />
 
-        {item.actionExternal ? (
-          <a
-            href={item.actionHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-black/65 hover:text-[#02B980] transition"
-          >
-            <span>{item.actionLabel}</span>
-            <LuArrowUpRight className="h-3.5 w-3.5" />
-          </a>
-        ) : (
-          <Link
-            href={item.actionHref}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-black/65 hover:text-[#02B980] transition"
-          >
-            <span>{item.actionLabel}</span>
-            <LuArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
-        )}
+        <div className="animate-marquee-proof gap-4 group-hover/marquee:[animation-play-state:paused]">
+          <div className="flex shrink-0 items-center gap-4 pl-4">
+            {shots.map((shot) => (
+              <ProofScreenshotCard
+                key={`${item.id}-${shot.label}-1`}
+                src={shot.src}
+                label={shot.label}
+                projectName={item.name}
+                onClick={() =>
+                  onOpenModal(item, shot.label.toLowerCase())
+                }
+              />
+            ))}
+          </div>
+          <div className="flex shrink-0 items-center gap-4" aria-hidden="true">
+            {shots.map((shot) => (
+              <ProofScreenshotCard
+                key={`${item.id}-${shot.label}-2`}
+                src={shot.src}
+                label={shot.label}
+                projectName={item.name}
+                onClick={() =>
+                  onOpenModal(item, shot.label.toLowerCase())
+                }
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </motion.article>
   );
@@ -289,7 +231,7 @@ function ProofCard({ item, index, isVisible, prefersReducedMotion, onOpenModal }
 
 export default function FixProofSection() {
   const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, amount: 0.3 });
+  const isInView = useInView(sectionRef, { once: true, amount: 0.25 });
   const prefersReducedMotion = useReducedMotion();
 
   const [activeProof, setActiveProof] = useState(null);
@@ -304,8 +246,8 @@ export default function FixProofSection() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [activeProof]);
 
-  const openModal = (item) => {
-    setViewportTab("mobile");
+  const openModal = (item, tab = "mobile") => {
+    setViewportTab(tab);
     setActiveProof(item);
   };
 
@@ -370,10 +312,10 @@ export default function FixProofSection() {
         </div>
       </div>
 
-      {/* Step 2 & 3: Staggered Equal-Height Proof Cards + Ring Count-Up */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-stretch">
+      {/* 3 Separate Alternating Split Cards */}
+      <div className="space-y-6">
         {FIX_PROOF_ITEMS.map((item, idx) => (
-          <ProofCard
+          <SplitProofCard
             key={item.id}
             item={item}
             index={idx}
