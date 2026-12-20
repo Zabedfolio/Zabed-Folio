@@ -67,6 +67,22 @@ export default function FixMaintainPage() {
             ))}
           </div>
 
+          <p className="text-xs sm:text-sm text-black/55 leading-relaxed">
+            Need a full redesign or migration to a modern stack?{" "}
+            <Link
+              href="/web-dev-services"
+              className="group inline-flex items-center gap-1 font-semibold text-[#02B980] hover:underline underline-offset-2"
+            >
+              <span>See Build packages</span>
+              <span
+                aria-hidden="true"
+                className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
+              >
+                →
+              </span>
+            </Link>
+          </p>
+
           {/* Proven in Production (Animated Reveal + PageSpeed Lightbox) */}
           <FixProofSection />
 
