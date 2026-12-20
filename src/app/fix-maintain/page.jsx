@@ -1,8 +1,9 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import ServiceHero from "@/components/ServiceHero";
 import FixProofSection from "@/components/FixProofSection";
 import { FIX_SERVICES } from "@/data/pricing";
-import { HiOutlineArrowRight, HiOutlineWrenchScrewdriver } from "react-icons/hi2";
+import { HiOutlineArrowRight } from "react-icons/hi2";
 
 export const metadata = {
   title: "Fix & Optimize Services — Zabed Mahmud",
@@ -16,19 +17,16 @@ export default function FixMaintainPage() {
       <Navbar />
       <main className="relative z-10 pt-24 pb-28 sm:pt-32 sm:pb-36 px-4 sm:px-6 lg:px-8 md:pl-24">
         <div className="max-w-4xl mx-auto space-y-12">
-          {/* Header */}
-          <div className="space-y-4 border-b border-black/8 pb-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/8 shadow-xs text-xs font-mono font-bold text-[#12A36B] uppercase tracking-wider">
-              <HiOutlineWrenchScrewdriver className="text-sm" />
-              <span>Fix &amp; Optimize</span>
-            </div>
-            <h1 className="font-bricolage text-[clamp(2rem,4.5vw,3.4rem)] font-extrabold tracking-tight text-[#1a1a1a] leading-[1.1]">
-              I find what&apos;s broken in production <span className="text-[#12A36B]">and fix it.</span>
-            </h1>
-            <p className="text-sm sm:text-base text-black/65 max-w-2xl leading-relaxed">
-              Slow site? Checkout failing? AI-built app breaking in production? Pick a fixed-scope diagnostic or targeted engineering fix below.
-            </p>
-          </div>
+          {/* Reusable Service Hero */}
+          <ServiceHero
+            badge="Fix · Optimize · Monitor"
+            titleBefore="Fix what's broken"
+            icon="wrench"
+            titleAfter="before it costs you customers"
+            subline="Slow pages, failing checkouts, AI-built apps that break in production. I find the cause, fix it, and keep it running."
+            ctaLabel="Book a 30-min call →"
+            ctaHref="/30-min"
+          />
 
           {/* Services Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">

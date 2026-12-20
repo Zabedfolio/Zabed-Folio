@@ -1,0 +1,77 @@
+export const FIX_PROOF_META = {
+  badge: "Proven in Production",
+  heading: "Here is what “actually works” looks like in production.",
+  footnote:
+    "Scores are Google PageSpeed Insights (Lighthouse) results for the live sites. The ~70% mobile load improvement is my reported result for JerseyX.",
+};
+
+export const FIX_PROOF_ITEMS = [
+  {
+    id: "jerseyx",
+    name: "JerseyXSports",
+    pill: "Speed & E-Commerce",
+    iconKey: "zap",
+    mobileScore: 100,
+    chips: ["Desktop 100", "Mobile LCP 1.1s", "CLS 0 (mobile)"],
+    outcome: "Reported ~70% faster mobile load.",
+    before: "Heavy mobile product payloads and slow checkout transitions.",
+    after:
+      "Edge-rendered Next.js catalog, WebP/AVIF pipeline and zero-CLS checkout.",
+    actionLabel: "Visit live site",
+    actionHref: "https://jerseyxsports.com",
+    actionExternal: true,
+    mobileProof:
+      "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797779262/zabed-folio/pagespeed/jerseyx_mobile.jpg",
+    desktopProof:
+      "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797779262/zabed-folio/pagespeed/jerseyx_desktop.jpg",
+  },
+  {
+    id: "hatkhola-bazar",
+    name: "Hatkhola Bazar",
+    pill: "API & Live Operations",
+    iconKey: "server",
+    mobileScore: 100,
+    chips: [
+      "Desktop 100",
+      "Mobile LCP 1.1s",
+      "Desktop LCP 0.3s",
+      // TODO: Verify 1,000+ customers figure before launch; remove this chip if unverified
+      "1,000+ customers",
+    ],
+    outcome: "Pathao courier dispatch is now automated.",
+    before: "Manual courier dispatch and fragmented pre-order tracking.",
+    after:
+      "Automated Pathao courier API, live parcel tracking and a gross-profit engine.",
+    actionLabel: "Visit live site",
+    actionHref: "https://hatkhola-bazar.zabedmahmud.com",
+    actionExternal: true,
+    mobileProof:
+      "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797778917/zabed-folio/pagespeed/hatkhola_mobile.jpg",
+    desktopProof:
+      "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797778915/zabed-folio/pagespeed/hatkhola_desktop.jpg",
+  },
+  {
+    id: "neighbornotes",
+    name: "NeighborNotes",
+    pill: "SaaS & Auth Flows",
+    iconKey: "shield",
+    mobileScore: 98,
+    chips: [
+      "Desktop 100",
+      "Mobile FCP 0.9s",
+      "CLS 0 (mobile)",
+      "2-step verified",
+    ],
+    outcome: "Role-based access with 2-step resident entry.",
+    before: "Unstructured WhatsApp threads and unverified resident access.",
+    after:
+      "Role-based access, 2-step resident entry and timestamped notice workflows.",
+    actionLabel: "Read case study",
+    actionHref: "/case-study/neighbornotes",
+    actionExternal: false,
+    mobileProof:
+      "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797778915/zabed-folio/pagespeed/neighbornotes_mobile.jpg",
+    desktopProof:
+      "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797778915/zabed-folio/pagespeed/neighbornotes_desktop.jpg",
+  },
+];
