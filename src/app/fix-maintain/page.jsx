@@ -6,7 +6,7 @@ import { HiOutlineArrowRight, HiOutlineWrenchScrewdriver } from "react-icons/hi2
 export const metadata = {
   title: "Fix & Optimize Services — Zabed Mahmud",
   description:
-    "Slow site? Checkout failing? AI-built app breaking in production? Paid Production Health Checks ($99-$149), bug fixes, Stripe troubleshooting, and Next.js performance tuning.",
+    "Slow site? Checkout failing? AI-built app breaking in production? Paid Production Health Check ($129), bug fixes ($69), Stripe troubleshooting ($199), and Next.js performance tuning.",
 };
 
 export default function FixMaintainPage() {
@@ -75,7 +75,7 @@ export default function FixMaintainPage() {
                 Need a Production Health Check first?
               </h3>
               <p className="text-xs sm:text-sm text-white/85 max-w-xl">
-                Get a written diagnostic report + prioritized fix list ($99–$149), credited 100% toward your fix if you hire me.
+                Get a written diagnostic report + prioritized fix list ($129), delivered in 3 business days and credited 100% if you hire me.
               </p>
             </div>
             <Link

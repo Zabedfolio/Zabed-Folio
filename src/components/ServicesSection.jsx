@@ -94,7 +94,7 @@ export default function ServicesSection({ standalone = false }) {
                   </span>
                 </div>
                 <span className="font-mono text-xs font-bold text-[#12A36B]">
-                  From $49 · Health Check $99–$149
+                  From $69 · Health Check $129
                 </span>
               </div>
 

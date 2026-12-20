@@ -155,46 +155,63 @@ export const ADDONS = [
 export const FIX_SERVICES = [
   {
     id: "health-check",
-    name: "Production Health Check (Paid Audit)",
-    price: "$99–$149",
+    name: "Production Health Check",
+    price: "$129",
     badge: "Fee credited if hired",
     notes:
-      "Fixed scope: written diagnostic report plus a prioritized fix list. 100% of the fee is credited if you hire me to implement the fixes. (I also occasionally offer a limited free 15-min screen-recorded review.)",
+      "Written diagnostic report and a prioritized fix list, delivered in 3 business days. Fully credited if hired.",
   },
   {
     id: "bug-fix",
     name: "Small Bug Fix",
-    price: "$49–$99 / issue",
+    price: "$69",
     badge: null,
-    notes: "One clearly defined UI, API, or state bug diagnosed and patched cleanly.",
+    notes:
+      "One clearly defined bug, up to 2 hours, one re-test. Extra time at the hourly rate.",
   },
   {
     id: "checkout",
     name: "Checkout / Payment Troubleshooting",
-    price: "$149–$299",
+    price: "$199",
     badge: "High Impact",
-    notes: "Fixing broken Stripe checkouts, orders not arriving, webhook failures, or cart race conditions.",
+    notes:
+      "One checkout flow, one payment gateway, up to 6 hours. If the cause is bigger, it’s quoted after diagnosis.",
   },
   {
-    id: "performance",
-    name: "Performance Optimization (1 Site or Store)",
-    price: "$249–$499",
+    id: "performance-single",
+    name: "Performance Optimization: Single Page",
+    price: "$249",
+    badge: null,
+    notes: "One page or template. Before/after measurements included.",
+  },
+  {
+    id: "performance-full",
+    name: "Performance Optimization: Full Site or Store",
+    price: "$449",
     badge: "JerseyX 70% Proof",
-    notes: "Images, rendering, lazy loading, bundle & Next.js tuning to slash mobile load times.",
+    notes: "Up to 10 key pages. Before/after measurements included.",
   },
   {
     id: "api-integration",
     name: "API / Third-Party Integration",
-    price: "$99–$299 each",
+    price: "$149 / integration",
     badge: null,
-    notes: "Integrating payment gateways, courier/logistics APIs, CRMs, auth, or AI endpoints (varies by API).",
+    notes:
+      "One standard API, one workflow. Two-way or complex APIs are quoted separately.",
   },
   {
-    id: "feature-dev",
-    name: "Feature Development",
-    price: "$25/hr (3-hr min: $75) or Quote",
+    id: "feature-small",
+    name: "Feature Development: Small",
+    price: "$99",
     badge: null,
-    notes: "Scoped feature additions billed at $25/hr with a minimum 3-hour block ($75), or fixed-quote per feature.",
+    notes: "One small feature, up to 3 hours.",
+  },
+  {
+    id: "feature-medium",
+    name: "Feature Development: Medium",
+    price: "$249",
+    badge: null,
+    notes: "One feature, up to 8 hours. Anything bigger is quoted.",
   },
 ];
 
@@ -205,10 +222,10 @@ export const CARE_PLANS = [
     price: "$49/mo",
     badge: "1st mo free w/ Business & Premium",
     includes: [
-      "24/7 uptime monitoring",
-      "Dependency & security updates",
-      "Regular backup verification",
-      "1 hr of small fixes per month",
+      "Uptime monitoring",
+      "Dependency updates",
+      "Backup checks",
+      "1 hour of small fixes",
     ],
   },
   {
@@ -218,8 +235,8 @@ export const CARE_PLANS = [
     badge: "Most Popular",
     includes: [
       "Everything in Care Basic",
-      "4 hrs of fixes or improvements per month",
-      "Monthly performance & Core Web Vitals check",
+      "4 hours of fixes or improvements",
+      "Monthly performance check",
     ],
   },
   {
@@ -228,9 +245,9 @@ export const CARE_PLANS = [
     price: "$249/mo",
     badge: null,
     includes: [
-      "8 hrs of fixes or improvements per month",
-      "Priority response (within 24 hours)",
-      "Monthly health, uptime & performance report",
+      "8 hours of fixes or improvements",
+      "Priority response within 24 hours",
+      "Monthly report",
     ],
   },
 ];
