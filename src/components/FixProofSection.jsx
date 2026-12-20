@@ -33,30 +33,17 @@ function ProofScreenshotCard({ src, label, projectName, onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className="group/shot w-[230px] sm:w-[260px] shrink-0 overflow-hidden rounded-2xl border border-black/10 bg-white p-2 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#02B980] hover:shadow-md cursor-pointer"
+      aria-label={`View ${projectName} ${label} PageSpeed report`}
+      className="group/shot relative w-[290px] sm:w-[350px] lg:w-[380px] shrink-0 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#02B980] hover:shadow-md cursor-pointer"
     >
-      <div className="mb-1.5 flex items-center justify-between px-1">
-        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#02B980]">
-          {label === "Mobile" ? (
-            <LuSmartphone className="h-3 w-3" />
-          ) : (
-            <LuMonitor className="h-3 w-3" />
-          )}
-          <span>{label}</span>
-        </span>
-        <span className="font-mono text-[10px] text-black/40 group-hover/shot:text-[#02B980] transition-colors">
-          Click to zoom
-        </span>
-      </div>
-
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-black/[0.06] bg-[#fafafa]">
+      <div className="relative aspect-[14/13] w-full overflow-hidden bg-white">
         <Image
           src={src}
           alt={`${projectName} ${label} Google PageSpeed Insights report`}
           fill
           loading="lazy"
-          sizes="(max-width: 640px) 230px, 260px"
-          className="object-cover object-top transition-transform duration-300 group-hover/shot:scale-[1.02]"
+          sizes="(max-width: 640px) 290px, (max-width: 1024px) 350px, 380px"
+          className="object-cover object-top transition-transform duration-300 group-hover/shot:scale-[1.015]"
         />
       </div>
     </button>
@@ -188,7 +175,7 @@ function SplitProofCard({
 
       {/* Marquee Proof Side (Right on 1 & 3, Left on 2) */}
       <div
-        className={`lg:col-span-7 group/marquee relative flex items-center overflow-hidden bg-[#f1f6f3] py-6 sm:py-8 ${
+        className={`lg:col-span-7 group/marquee relative flex items-center overflow-hidden bg-[#f1f6f3] py-4 sm:py-5 ${
           summaryRight ? "lg:order-1" : "lg:order-2"
         }`}
       >
