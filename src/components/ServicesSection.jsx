@@ -60,7 +60,7 @@ export default function ServicesSection({ standalone = false }) {
                 Websites, E-Commerce Stores &amp; Web Apps
               </h3>
               <p className="text-sm sm:text-base text-black/65 leading-relaxed">
-                Websites, online stores and web apps built for founders and growing businesses, fixed scope, fixed price.
+                Websites, online stores, redesigns &amp; migrations to modern stacks — built for founders and growing businesses, fixed scope, fixed price.
               </p>
             </div>
 

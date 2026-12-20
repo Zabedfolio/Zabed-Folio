@@ -89,8 +89,6 @@ export const CUSTOM_SAAS = {
   note: "Realistic MVPs usually land at $2,500+, so every build is scoped and quoted around your exact requirements.",
 };
 
-export const REDESIGN_MIGRATION_PRICE = 99;
-
 export const ADDONS = [
   {
     id: "fast",
@@ -152,17 +150,6 @@ export const ADDONS = [
     isRecurring: true, // Not added to one-time total
     icon: "shield",
     featureText: "Care Basic monthly monitoring, updates & 1 hr fixes",
-  },
-  {
-    id: "redesign-migration",
-    name: "Redesign & migration",
-    subtitle:
-      "Have a site already? I move your content and set up redirects to protect your rankings.",
-    isPercentage: false,
-    price: REDESIGN_MIGRATION_PRICE,
-    isRecurring: false,
-    icon: "refresh",
-    featureText: "Content migration from up to 8 existing pages + redirects",
   },
 ];
 
