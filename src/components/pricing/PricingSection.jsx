@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { HiOutlineArrowRight } from "react-icons/hi";
 import { PACKAGES, ADDONS, PRICING_COPY, CUSTOM_SAAS, formatCurrency, getAddonPercentage } from "@/data/pricing";
@@ -12,6 +12,25 @@ import FAQAccordion from "./FAQAccordion";
 export default function PricingSection() {
   const [selectedPackage, setSelectedPackage] = useState("business"); // default: Business
   const [selectedAddons, setSelectedAddons] = useState([]);
+  const radioRefs = useRef([]);
+
+  const handlePackageKeyNavigate = (index, e) => {
+    const keysNext = ["ArrowDown", "ArrowRight"];
+    const keysPrev = ["ArrowUp", "ArrowLeft"];
+    if (!keysNext.includes(e.key) && !keysPrev.includes(e.key)) return;
+
+    e.preventDefault();
+    const total = PACKAGES.length;
+    const nextIndex = keysNext.includes(e.key)
+      ? (index + 1) % total
+      : (index - 1 + total) % total;
+
+    const nextPkg = PACKAGES[nextIndex];
+    if (nextPkg) {
+      setSelectedPackage(nextPkg.id);
+      radioRefs.current[nextIndex]?.focus();
+    }
+  };
 
   const handleToggleAddon = (addonId) => {
     setSelectedAddons((prev) =>
@@ -91,15 +110,35 @@ export default function PricingSection() {
               aria-label="Select web development package"
               className="space-y-3"
             >
-              {PACKAGES.map((pkg) => (
+              {PACKAGES.map((pkg, index) => (
                 <PackageCard
                   key={pkg.id}
                   pkg={pkg}
                   isSelected={selectedPackage === pkg.id}
                   onSelect={() => setSelectedPackage(pkg.id)}
+                  onKeyNavigate={(e) => handlePackageKeyNavigate(index, e)}
+                  radioRef={(el) => {
+                    radioRefs.current[index] = el;
+                  }}
                 />
               ))}
             </div>
+
+            <p className="pt-1 text-xs sm:text-sm text-black/55 leading-relaxed">
+              Already have a site? You may not need a new build.{" "}
+              <Link
+                href="/fix-maintain"
+                className="group inline-flex items-center gap-1 font-semibold text-[#02B980] hover:underline underline-offset-2"
+              >
+                <span>See Fix &amp; Optimize services</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
+                >
+                  →
+                </span>
+              </Link>
+            </p>
           </div>
 
           {/* Add-ons Selection Group */}

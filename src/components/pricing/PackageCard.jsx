@@ -10,20 +10,29 @@ const PACKAGE_ICONS = {
   premium: HiOutlineSparkles,
 };
 
-export default function PackageCard({ pkg, isSelected, onSelect }) {
+export default function PackageCard({
+  pkg,
+  isSelected,
+  onSelect,
+  onKeyNavigate,
+  radioRef,
+}) {
   const Icon = PACKAGE_ICONS[pkg.id] || HiOutlineCode;
   const priceDisplay = pkg.priceLabel || formatCurrency(pkg.price);
 
   return (
     <div
+      ref={radioRef}
       role="radio"
       aria-checked={isSelected}
-      tabIndex={0}
+      tabIndex={isSelected ? 0 : -1}
       onClick={onSelect}
       onKeyDown={(e) => {
         if (e.key === " " || e.key === "Enter") {
           e.preventDefault();
           onSelect();
+        } else if (onKeyNavigate) {
+          onKeyNavigate(e);
         }
       }}
       className={`group relative flex items-center justify-between p-4 sm:p-5 rounded-2xl border transition-all duration-300 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#12A36B] focus-visible:ring-offset-2 ${
@@ -63,6 +72,11 @@ export default function PackageCard({ pkg, isSelected, onSelect }) {
           <p className="text-xs sm:text-sm text-black/55 truncate mt-0.5">
             {pkg.tagline}
           </p>
+          {pkg.subNote && (
+            <p className="text-[11px] sm:text-xs text-black/45 mt-1 leading-snug">
+              {pkg.subNote}
+            </p>
+          )}
         </div>
       </div>
 

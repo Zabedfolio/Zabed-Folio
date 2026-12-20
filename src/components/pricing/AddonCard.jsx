@@ -9,6 +9,7 @@ import {
   HiOutlineDocumentAdd,
   HiOutlineCreditCard,
   HiOutlineCube,
+  HiOutlineRefresh,
 } from "react-icons/hi";
 import { formatCurrency, getAddonPercentage } from "@/data/pricing";
 
@@ -20,6 +21,7 @@ const ADDON_ICONS = {
   document: HiOutlineDocumentAdd,
   credit: HiOutlineCreditCard,
   box: HiOutlineCube,
+  refresh: HiOutlineRefresh,
 };
 
 export default function AddonCard({ addon, isChecked, packageBasePrice, selectedPackageId, onToggle }) {
