@@ -6,6 +6,7 @@ import { HiOutlineArrowRight } from "react-icons/hi";
 import { PACKAGES, ADDONS, CUSTOM_SAAS, formatCurrency, getAddonPercentage } from "@/data/pricing";
 import ServiceHero from "@/components/ServiceHero";
 import BuildProofSection from "@/components/BuildProofSection";
+import TestimonialsSection from "@/components/TestimonialsSection";
 import PackageCard from "./PackageCard";
 import AddonCard from "./AddonCard";
 import SummaryCard from "./SummaryCard";
@@ -195,6 +196,9 @@ export default function PricingSection() {
       <div className="mt-16 sm:mt-20">
         <BuildProofSection heading="Built, shipped and running in production." />
       </div>
+
+      {/* Client Reviews & LinkedIn Recommendations */}
+      <TestimonialsSection />
 
       {/* Client FAQs Accordion */}
       <FAQAccordion />
