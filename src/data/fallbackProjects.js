@@ -87,6 +87,23 @@ export const fallbackProjects = [
     tags: ["React", "Node.js", "MongoDB", "Express", "OAuth"]
   },
   {
+    id: "civicpulse",
+    _id: "civicpulse",
+    title: "CivicPulse – Smart City Infrastructure Platform",
+    description: "A GovTech platform enabling citizens to report public infrastructure issues with GPS geocoding and photo evidence, while municipal teams triage and verify repairs through an audit-tracked workflow.",
+    category: "SaaS & Web Apps",
+    categories: ["SaaS & Web Apps", "Full Stack"],
+    year: "2026",
+    metrics: [
+      { label: "Geospatial GIS", highlight: true },
+      { label: "6-State Workflow", highlight: false },
+    ],
+    image: "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797788432/zabed-folio/builds/civicpulse_home.png",
+    liveUrl: "",
+    isPrivateRepo: true,
+    tags: ["Next.js", "Express.js", "MongoDB", "Leaflet", "Tailwind CSS", "Cloudinary"]
+  },
+  {
     id: "neighbor-notes",
     _id: "neighbor-notes",
     title: "NeighborNotes – Hyperlocal Community Hub",

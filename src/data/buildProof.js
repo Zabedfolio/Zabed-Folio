@@ -89,4 +89,30 @@ export const BUILD_PROOF_ITEMS = [
       },
     ],
   },
+  {
+    id: "civicpulse-build",
+    name: "CivicPulse",
+    pill: "GovTech SaaS",
+    iconKey: "layers",
+    outcome: "Smart city infrastructure reporting with live GIS map & audit workflow.",
+    deliverables: [
+      "Interactive Leaflet GIS map & GPS-tagged issue reporting",
+      "6-state municipal triage workflow with immutable audit history",
+      "MongoDB 2dsphere geospatial indexing & Nominatim geocoding",
+      "Role-based portals for citizens, staff & municipal admins",
+    ],
+    actionLabel: "View project details",
+    actionHref: "/projects/civicpulse",
+    actionExternal: false,
+    shots: [
+      {
+        label: "Issue Reporting UI",
+        src: "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797788432/zabed-folio/builds/civicpulse_home.png",
+      },
+      {
+        label: "City GIS Map",
+        src: "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797788433/zabed-folio/builds/civicpulse_map.png",
+      },
+    ],
+  },
 ];
