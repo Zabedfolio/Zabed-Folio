@@ -216,7 +216,7 @@ function SplitProofCard({
   );
 }
 
-export default function FixProofSection() {
+export default function FixProofSection({ heading = FIX_PROOF_META.heading }) {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.25 });
   const prefersReducedMotion = useReducedMotion();
@@ -238,7 +238,7 @@ export default function FixProofSection() {
     setActiveProof(item);
   };
 
-  const headingWords = FIX_PROOF_META.heading.split(" ");
+  const headingWords = heading.split(" ");
   const activeState = isInView || prefersReducedMotion;
 
   return (

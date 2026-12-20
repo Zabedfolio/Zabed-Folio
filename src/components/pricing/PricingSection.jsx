@@ -3,7 +3,9 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { HiOutlineArrowRight } from "react-icons/hi";
-import { PACKAGES, ADDONS, PRICING_COPY, CUSTOM_SAAS, formatCurrency, getAddonPercentage } from "@/data/pricing";
+import { PACKAGES, ADDONS, CUSTOM_SAAS, formatCurrency, getAddonPercentage } from "@/data/pricing";
+import ServiceHero from "@/components/ServiceHero";
+import FixProofSection from "@/components/FixProofSection";
 import PackageCard from "./PackageCard";
 import AddonCard from "./AddonCard";
 import SummaryCard from "./SummaryCard";
@@ -69,28 +71,17 @@ export default function PricingSection() {
   }&currency=USD`;
 
   return (
-    <section id="pricing" className="section-shell scroll-mt-24 pt-20 pb-28 sm:pt-28 sm:pb-36">
-      {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-12 sm:pb-16 border-b border-black/8">
-        <div className="space-y-3 max-w-2xl">
-          {/* Section label */}
-          <div className="inline-flex items-center gap-2">
-            <span className="font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.24em] text-[#12A36B]">
-              {PRICING_COPY.sectionLabel}
-            </span>
-          </div>
-
-          {/* Subheading */}
-          <h2 className="text-[clamp(2.1rem,4.5vw,3.6rem)] font-extrabold text-[#1a1a1a] tracking-tight leading-[1.1]">
-            {PRICING_COPY.heading}
-          </h2>
-
-          {/* Muted subtext */}
-          <p className="text-sm sm:text-base text-black/60 leading-relaxed font-sans pt-1">
-            {PRICING_COPY.subtext}
-          </p>
-        </div>
-      </div>
+    <section id="pricing" className="section-shell scroll-mt-24 pt-24 pb-28 sm:pt-32 sm:pb-36">
+      {/* Reusable Service Hero */}
+      <ServiceHero
+        badge="Build · Fixed scope · Fixed price"
+        titleBefore="Launch a site"
+        icon="rocket"
+        titleAfter="that's ready for real customers"
+        subline="Websites, online stores and web apps for founders and growing businesses. Pick a package, add what you need, and see your price instantly."
+        ctaLabel="Book a 30-min call →"
+        ctaHref="/30-min"
+      />
 
       {/* Main Two-Column Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-10 sm:pt-14 items-start">
@@ -198,6 +189,11 @@ export default function PricingSection() {
             recurringMonthly={recurringMonthly}
           />
         </div>
+      </div>
+
+      {/* Proven in Production */}
+      <div className="mt-16 sm:mt-20">
+        <FixProofSection heading="Built, shipped and running in production." />
       </div>
 
       {/* Client FAQs Accordion */}

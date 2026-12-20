@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { LuWrench, LuZap, LuServer, LuShieldCheck } from "react-icons/lu";
+import { LuRocket, LuWrench, LuZap, LuServer, LuShieldCheck } from "react-icons/lu";
 
 const HERO_ICONS = {
   wrench: LuWrench,
+  rocket: LuRocket,
   zap: LuZap,
   server: LuServer,
   shield: LuShieldCheck,

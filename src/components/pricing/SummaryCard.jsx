@@ -170,13 +170,23 @@ export default function SummaryCard({
               transition={{ duration: 0.2 }}
               className="space-y-2.5 text-xs sm:text-sm text-black/75"
             >
-              {/* Package features */}
-              {selectedPackage.features.map((feature, i) => (
-                <li key={i} className="flex items-start gap-2.5">
-                  <HiOutlineCheck className="text-[#12A36B] text-base shrink-0 mt-0.5" />
-                  <span>{feature}</span>
-                </li>
-              ))}
+              {/* Package features (avoid duplicating Care Basic free line already shown in support row) */}
+              {selectedPackage.features
+                .filter(
+                  (feature) =>
+                    !(
+                      selectedPackage.support
+                        ?.toLowerCase()
+                        .includes("care basic") &&
+                      feature.toLowerCase().includes("care basic")
+                    )
+                )
+                .map((feature, i) => (
+                  <li key={i} className="flex items-start gap-2.5">
+                    <HiOutlineCheck className="text-[#12A36B] text-base shrink-0 mt-0.5" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
 
               {/* Addon features */}
               {addonFeatureItems.map((addonFeature, i) => (

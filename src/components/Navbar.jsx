@@ -183,7 +183,7 @@ export default function Navbar() {
       </Link>
 
       {/* Top Right Fixed Action Buttons (+ Mobile Menu Trigger on far right) */}
-      <div className="fixed top-4 sm:top-5 right-3 sm:right-8 z-50 flex items-center gap-1.5 sm:gap-2.5">
+      <div className="fixed top-4 sm:top-5 right-3 sm:right-8 z-50 flex items-center gap-1.5 sm:gap-2 rounded-full bg-white/80 backdrop-blur-md p-1 border border-black/8 shadow-sm">
         <a
           href="/Zabed_Mahmud_Resume.pdf"
           target="_blank"
