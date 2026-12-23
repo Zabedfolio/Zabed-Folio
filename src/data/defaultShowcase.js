@@ -49,29 +49,26 @@ export const defaultShowcase = [
     order: 1,
   },
   {
-    id: "vestra",
-    title: "Vestra",
-    category: "AI & E-COMMERCE · LIVE",
-    tagline: "AI-Powered Fashion E-Commerce Store",
+    id: "civicpulse",
+    title: "CivicPulse",
+    category: "GovTech SaaS · Smart City",
+    tagline: "Smart City Infrastructure Reporting & Dispatch Platform",
     story:
-      "A minimalist fashion storefront with a Gemini-powered AI stylist chatbot that hands off to an admin when needed, plus Gemini Vision product tagging and an admin dashboard.",
+      "A GovTech platform empowering citizens to report public infrastructure issues with GPS geocoding and photo evidence, while municipal teams triage, assign, and verify repairs through a 6-state audit-tracked workflow.",
     highlights: [
-      "Gemini AI stylist chatbot with admin takeover",
-      "Gemini Vision auto-tagging replaces manual product cataloging",
-      "Product search, filters, cart and wishlist with an admin dashboard for orders",
+      "Interactive Leaflet GIS map with Chattogram live incident pins & filters",
+      "6-state municipal triage workflow with immutable audit history",
+      "MongoDB 2dsphere geospatial indexing & Nominatim geocoding",
     ],
     metrics: [
-      { label: "AI Stylist", value: "Gemini" },
-      { label: "Product Tagging", value: "Vision" },
+      { label: "Geospatial Map", value: "Leaflet GIS" },
+      { label: "Triage Flow", value: "6-State Audit" },
     ],
-    // TODO: Add Vestra live URL
     liveUrl: "",
     githubUrl: "",
-    caseStudyUrl: "",
-    // TODO: Add Vestra screenshot in /public
-    image: "",
-    // TODO: Add Vestra logo in /public
-    logo: "",
+    caseStudyUrl: "/projects/civicpulse",
+    image: "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797788432/zabed-folio/builds/civicpulse_home.png",
+    logo: "/civicpulse.png",
     active: true,
     order: 2,
   },

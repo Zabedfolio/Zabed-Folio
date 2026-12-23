@@ -26,6 +26,8 @@ function ProjectLogo({ logo, title }) {
     src = "/neighbornotes-bell.png";
   } else if (l.includes("icaw") || t.includes("icaw") || t.includes("academic")) {
     src = "/ICAW.png";
+  } else if (l.includes("civic") || t.includes("civic")) {
+    src = "/civicpulse.png";
   } else if (logo && (logo.startsWith("http") || logo.startsWith("/"))) {
     src = logo;
   }
