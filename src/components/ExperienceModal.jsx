@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from "react";
+import Link from "next/link";
 import * as Dialog from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "framer-motion";
 import { HiOutlineX, HiOutlineChevronDown } from "react-icons/hi";
@@ -24,6 +25,7 @@ const rapidServicesTech = [
 
 export default function ExperienceModal({ open, onOpenChange }) {
   const [showArcscapeDetails, setShowArcscapeDetails] = useState(false);
+  const [showZabedfolioDetails, setShowZabedfolioDetails] = useState(false);
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -180,7 +182,117 @@ export default function ExperienceModal({ open, onOpenChange }) {
                     </div>
                   </div>
 
-                  {/* 2. FlyRank AI */}
+                  {/* 2. Zabedfolio */}
+                  <div className="rounded-2xl border border-black/8 bg-black/[0.02] p-4 sm:p-5 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src="/linkedin-company-logo.png"
+                          alt="Zabedfolio"
+                          className="h-8 w-8 sm:h-9 sm:w-9 rounded-md object-cover shrink-0 shadow-sm transition-transform duration-300 hover:scale-110"
+                        />
+                        <div>
+                          <div className="font-extrabold text-[#1a1a1a] leading-tight">
+                            Founder, <span className="text-[#12A36B]">Zabedfolio</span>{" "}
+                            <span className="font-normal text-black/50">· Freelance</span>
+                          </div>
+                          <div className="text-xs font-mono text-black/50">
+                            Remote · Dec 2026 - Present
+                          </div>
+                        </div>
+                      </div>
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#12A36B]/10 text-[#0F8A5A] text-[11px] font-mono font-bold">
+                        Present
+                      </span>
+                    </div>
+
+                    <p className="text-xs sm:text-sm text-black/75 leading-relaxed pt-1">
+                      Building a website is easy. Building one that actually works for your business is what matters. I help founders, startups, and businesses build, improve, and scale high-performance websites and web applications.
+                    </p>
+
+                    <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => setShowZabedfolioDetails((prev) => !prev)}
+                        aria-expanded={showZabedfolioDetails}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs font-semibold text-[#1a1a1a] shadow-xs transition hover:border-[#1FB57A]/40 hover:text-[#12A36B]"
+                      >
+                        <span>
+                          {showZabedfolioDetails ? "Hide" : "View"} services &amp; process
+                        </span>
+                        <HiOutlineChevronDown
+                          className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                            showZabedfolioDetails ? "rotate-180 text-[#12A36B]" : "text-black/50"
+                          }`}
+                        />
+                      </button>
+
+                      <Link
+                        href="/free-audit"
+                        onClick={() => onOpenChange(false)}
+                        className="inline-flex items-center gap-1 rounded-full bg-[#12A36B]/10 px-3 py-1.5 text-xs font-bold text-[#0F8A5A] hover:bg-[#12A36B]/20 transition"
+                      >
+                        <span>Get a Free 15-Min Audit</span>
+                        <HiOutlineArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+
+                    <AnimatePresence initial={false}>
+                      {showZabedfolioDetails && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <div className="mt-2 rounded-xl border border-black/8 bg-white p-3.5 sm:p-4 space-y-3 text-xs text-black/75">
+                            <p className="leading-relaxed text-black/70">
+                              From launching a new e-commerce store to fixing performance issues on an existing application, I focus on building practical, scalable solutions.
+                            </p>
+
+                            <div className="space-y-1.5">
+                              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-black/45">
+                                What I help businesses with
+                              </p>
+                              <ul className="space-y-1.5 list-disc pl-4 leading-relaxed text-black/70">
+                                <li>
+                                  <span className="font-semibold text-[#1a1a1a]">Website Development:</span> Business websites, agency portfolios, and personal websites.
+                                </li>
+                                <li>
+                                  <span className="font-semibold text-[#1a1a1a]">E-commerce Development:</span> Custom online stores, payment integrations, checkout systems, and order management.
+                                </li>
+                                <li>
+                                  <span className="font-semibold text-[#1a1a1a]">SaaS &amp; Web Applications:</span> Custom platforms, dashboards, business tools, and MVP development.
+                                </li>
+                                <li>
+                                  <span className="font-semibold text-[#1a1a1a]">Performance Optimization:</span> Improve loading speed, Core Web Vitals, and overall user experience.
+                                </li>
+                                <li>
+                                  <span className="font-semibold text-[#1a1a1a]">Technical Improvements:</span> Fix bugs, resolve technical issues, improve existing codebases, and optimize applications built with traditional or AI-powered tools.
+                                </li>
+                              </ul>
+                            </div>
+
+                            <div className="space-y-1.5">
+                              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-black/45">
+                                How I Work
+                              </p>
+                              <ul className="space-y-1 list-disc pl-4 leading-relaxed text-black/70">
+                                <li>Understand your business, goals, and technical requirements.</li>
+                                <li>Plan the right solution and development approach.</li>
+                                <li>Build, improve, or optimize your website or application.</li>
+                                <li>Test, deploy, and help you move forward with confidence.</li>
+                              </ul>
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+
+                  {/* 3. FlyRank AI */}
                   <div className="rounded-2xl border border-black/8 bg-black/[0.02] p-4 sm:p-5 space-y-2">
                     <div className="flex items-center gap-2.5">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
