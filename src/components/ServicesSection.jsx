@@ -9,9 +9,13 @@ import {
   HiOutlinePencilSquare,
   HiOutlineSwatch,
   HiOutlineArrowRight,
+  HiOutlineVideoCamera,
 } from "react-icons/hi2";
 
-export default function ServicesSection({ standalone = false }) {
+export default function ServicesSection({
+  standalone = false,
+  showComingSoon = standalone,
+}) {
   return (
     <section
       id="services"
@@ -160,7 +164,38 @@ export default function ServicesSection({ standalone = false }) {
           </motion.div>
         </div>
 
-        {/* Coming Soon / Waitlist Cards (Visually smaller, no prices, no launch dates) */}
+        {/* Free 15-Min Video Audit Banner (Web Dev Lead Magnet) */}
+        <div className="rounded-2xl border border-black/10 bg-white p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="flex items-start gap-3.5">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#12A36B]/10 text-[#12A36B]">
+              <HiOutlineVideoCamera className="text-xl" />
+            </span>
+            <div className="space-y-0.5">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h4 className="font-bricolage text-base sm:text-lg font-extrabold text-[#1a1a1a]">
+                  Not sure what&apos;s slowing your site down?
+                </h4>
+                <span className="px-2 py-0.5 rounded-full bg-[#12A36B]/10 text-[#0F8A5A] text-[10px] font-mono font-bold">
+                  Free · 48h delivery
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-black/60 leading-relaxed">
+                Send your URL and get a free 15-minute video audit covering mobile speed, UX friction, and top 3 priority fixes.
+              </p>
+            </div>
+          </div>
+
+          <Link
+            href="/free-audit"
+            className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#1a1a1a] hover:bg-black px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition whitespace-nowrap"
+          >
+            <span>Get a Free Audit</span>
+            <HiOutlineArrowRight className="text-sm" />
+          </Link>
+        </div>
+
+        {/* Coming Soon / Waitlist Cards (Shown on /service only, keeping Home 100% Web Dev) */}
+        {showComingSoon && (
         <div className="space-y-3 pt-2">
           <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-black/45">
             Coming Soon · Join Waitlist
@@ -232,6 +267,7 @@ export default function ServicesSection({ standalone = false }) {
             </div>
           </div>
         </div>
+        )}
       </div>
     </section>
   );
