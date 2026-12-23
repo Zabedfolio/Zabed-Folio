@@ -25,14 +25,12 @@ import {
 
 const PRIMARY_TABS = [
   { href: "/admin", label: "Overview", icon: HiOutlineChartBar, exact: true },
-  { href: "/admin/bookings", label: "Bookings", icon: HiOutlineCalendar },
+  { href: "/admin/bookings", label: "Leads", icon: HiOutlineCalendar },
   { href: "/admin/projects", label: "Projects", icon: HiOutlineBriefcase },
   { href: "/admin/skills", label: "Skills", icon: HiOutlineCog },
 ];
 
 const MORE_NAV_ITEMS = [
-  { href: "/admin/free-audit", label: "Free Audits", icon: HiOutlineSearchCircle },
-  { href: "/admin/waitlist", label: "Waitlist", icon: HiOutlineClipboardList },
   { href: "/admin/showcase", label: "Showcase & Process", icon: HiOutlineSparkles },
   { href: "/admin/case-studies", label: "Case Studies", icon: HiOutlineLibrary },
   { href: "/admin/education", label: "Education", icon: HiOutlineAcademicCap },

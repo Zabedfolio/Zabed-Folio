@@ -3,6 +3,8 @@
 import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "@/lib/auth-client";
+import AdminFreeAuditPage from "@/app/admin/free-audit/page";
+import AdminWaitlistPage from "@/app/admin/waitlist/page";
 import {
   HiOutlineCalendar,
   HiOutlineClock,
@@ -61,6 +63,7 @@ export default function AdminBookingsPage() {
   const { data: session, isPending: sessionPending } = useSession();
 
   // State
+  const [activeSection, setActiveSection] = useState("bookings");
   const [stats, setStats] = useState({ upcoming: 0, today: 0, total: 0, cancelled: 0 });
   const [bookings, setBookings] = useState([]);
   const [pagination, setPagination] = useState({ page: 1, limit: 15, total: 0, totalPages: 1 });
@@ -236,6 +239,34 @@ export default function AdminBookingsPage() {
 
   return (
     <div className="space-y-8 pb-12">
+      {/* Unified Section Tabs (Bookings / Free Audits / Waitlist) */}
+      <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-white border border-black/8 shadow-sm w-fit">
+        {[
+          { key: "bookings", label: "Bookings" },
+          { key: "free-audit", label: "Free Audits" },
+          { key: "waitlist", label: "Waitlist" },
+        ].map((tab) => (
+          <button
+            key={tab.key}
+            type="button"
+            onClick={() => setActiveSection(tab.key)}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
+              activeSection === tab.key
+                ? "bg-[#1a1a1a] text-white shadow-sm"
+                : "text-black/60 hover:text-[#1a1a1a] hover:bg-black/5"
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {activeSection === "free-audit" ? (
+        <AdminFreeAuditPage />
+      ) : activeSection === "waitlist" ? (
+        <AdminWaitlistPage />
+      ) : (
+        <>
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
@@ -785,6 +816,8 @@ export default function AdminBookingsPage() {
             </div>
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );
