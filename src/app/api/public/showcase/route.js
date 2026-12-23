@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { getDb } from "@/lib/mongodb";
 import { defaultShowcase } from "@/data/defaultShowcase";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   try {
     const db = await getDb();
@@ -19,7 +21,7 @@ export async function GET() {
 
         if (doc.id === "jerseyx") {
           if (!image || image.includes("unsplash")) {
-            image = "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797614064/zabed-folio/qbsoqrajikawjocplgb6.jpg";
+            image = "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797787493/zabed-folio/builds/jerseyx_home.png";
           }
           if (!logo || logo === "jerseyx") {
             logo = "/jerseyX-light.png";
