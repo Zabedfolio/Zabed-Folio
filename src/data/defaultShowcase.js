@@ -18,7 +18,7 @@ export const defaultShowcase = [
     liveUrl: "https://jerseyxsports.com",
     githubUrl: "",
     caseStudyUrl: "",
-    image: "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797614064/zabed-folio/qbsoqrajikawjocplgb6.jpg",
+    image: "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797787493/zabed-folio/builds/jerseyx_home.png",
     logo: "/jerseyX-light.png",
     active: true,
     order: 0,
@@ -35,6 +35,7 @@ export const defaultShowcase = [
       "Automated real-time Pathao logistics dispatch and live courier tracking",
       "Dynamic financial gross-profit calculation and seasonal pre-order engine",
     ],
+    // TODO: Verify 1,000+ customers figure before launch
     metrics: [
       { label: "Live Customers", value: "1,000+" },
       { label: "Logistics Dispatch", value: "Pathao API" },
@@ -42,8 +43,7 @@ export const defaultShowcase = [
     liveUrl: "https://hatkhola-bazar.zabedmahmud.com",
     githubUrl: "",
     caseStudyUrl: "",
-    // TODO: Add local Hatkhola Bazar screenshot in /public
-    image: "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797614069/zabed-folio/mrd7sbop2vr4syulzmie.webp",
+    image: "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797787492/zabed-folio/builds/hatkhola_home.png",
     logo: "/hatkhola.png",
     active: true,
     order: 1,
