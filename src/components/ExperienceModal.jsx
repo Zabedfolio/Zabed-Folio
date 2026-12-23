@@ -203,7 +203,7 @@ export default function ExperienceModal({ open, onOpenChange }) {
                         </div>
                       </div>
                       <span className="px-2.5 py-0.5 rounded-full bg-[#12A36B]/10 text-[#0F8A5A] text-[11px] font-mono font-bold">
-                        Present
+                        Current
                       </span>
                     </div>
 
@@ -219,7 +219,7 @@ export default function ExperienceModal({ open, onOpenChange }) {
                         className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs font-semibold text-[#1a1a1a] shadow-xs transition hover:border-[#1FB57A]/40 hover:text-[#12A36B]"
                       >
                         <span>
-                          {showZabedfolioDetails ? "Hide" : "View"} services &amp; process
+                          {showZabedfolioDetails ? "Hide" : "View"}{" "}services &amp; process
                         </span>
                         <HiOutlineChevronDown
                           className={`h-3.5 w-3.5 transition-transform duration-200 ${
