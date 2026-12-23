@@ -20,6 +20,7 @@ import {
   HiOutlineX,
   HiOutlineSparkles,
   HiOutlineClipboardList,
+  HiOutlineSearchCircle,
 } from "react-icons/hi";
 
 const PRIMARY_TABS = [
@@ -30,6 +31,7 @@ const PRIMARY_TABS = [
 ];
 
 const MORE_NAV_ITEMS = [
+  { href: "/admin/free-audit", label: "Free Audits", icon: HiOutlineSearchCircle },
   { href: "/admin/waitlist", label: "Waitlist", icon: HiOutlineClipboardList },
   { href: "/admin/showcase", label: "Showcase & Process", icon: HiOutlineSparkles },
   { href: "/admin/case-studies", label: "Case Studies", icon: HiOutlineLibrary },
