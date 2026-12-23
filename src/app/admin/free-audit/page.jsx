@@ -78,29 +78,33 @@ export default function AdminFreeAuditPage() {
 
   return (
     <div className="space-y-6">
+      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-white tracking-tight flex items-center gap-2.5">
-            <HiOutlineSearchCircle className="text-emerald-400" />
-            <span>Free Audit Requests</span>
-          </h1>
-          <p className="text-xs text-white/50 mt-1">
-            Submissions from /free-audit ({items.length} total · {newCount} new ·{" "}
-            {sentCount} sent)
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#1a1a1a]">
+              Free Audit Requests
+            </h1>
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#12A36B]/10 px-2.5 py-0.5 text-xs font-mono font-bold text-[#12A36B]">
+              {items.length} Total
+            </span>
+          </div>
+          <p className="mt-1 text-xs sm:text-sm font-medium text-black/50">
+            Submissions from /free-audit ({newCount} new · {sentCount} sent)
           </p>
         </div>
 
         <button
           onClick={fetchItems}
-          className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white/80 hover:bg-white/10 transition self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-black/10 bg-white hover:bg-black/5 text-xs font-bold text-[#1a1a1a] transition self-start sm:self-auto"
         >
-          <HiOutlineRefresh className={loading ? "animate-spin" : ""} />
+          <HiOutlineRefresh className={`text-sm ${loading ? "animate-spin" : ""}`} />
           <span>Refresh</span>
         </button>
       </div>
 
-      {/* Filter Pills */}
-      <div className="flex flex-wrap gap-2">
+      {/* Filter Tabs */}
+      <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-white border border-black/8 shadow-sm w-fit">
         {[
           { key: "all", label: `All (${items.length})` },
           { key: "new", label: `New (${newCount})` },
@@ -109,10 +113,10 @@ export default function AdminFreeAuditPage() {
           <button
             key={tab.key}
             onClick={() => setFilter(tab.key)}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-bold transition ${
               filter === tab.key
-                ? "bg-emerald-500 text-white"
-                : "bg-white/5 text-white/60 hover:bg-white/10 hover:text-white"
+                ? "bg-[#12A36B] text-white shadow-sm"
+                : "text-black/60 hover:text-[#1a1a1a] hover:bg-black/5"
             }`}
           >
             {tab.label}
@@ -122,35 +126,38 @@ export default function AdminFreeAuditPage() {
 
       {/* List */}
       {loading ? (
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-8 text-center text-sm text-white/50">
+        <div className="py-16 text-center text-xs font-mono text-black/40">
           Loading free audit requests...
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-10 text-center text-sm text-white/50">
-          No free audit requests found for this filter.
+        <div className="rounded-2xl border border-black/8 bg-white p-12 text-center space-y-2 shadow-sm">
+          <HiOutlineSearchCircle className="mx-auto text-3xl text-black/25" />
+          <p className="text-sm font-semibold text-black/60">
+            No free audit requests found for this filter.
+          </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4">
+        <div className="space-y-3">
           {filtered.map((item) => (
             <div
               key={item._id}
-              className="rounded-2xl border border-white/10 bg-[#121215] p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
+              className="rounded-2xl border border-black/8 bg-white p-5 shadow-sm flex flex-col sm:flex-row sm:items-start justify-between gap-4"
             >
               <div className="space-y-2 min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#12A36B]/10 text-[#0F8A5A] text-[11px] font-mono font-bold">
+                    {item.biggestIssue}
+                  </span>
                   <span
-                    className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase ${
+                    className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase ${
                       item.status === "sent"
-                        ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
-                        : "bg-amber-500/20 text-amber-300 border border-amber-500/30"
+                        ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                        : "bg-amber-50 text-amber-700 border border-amber-200"
                     }`}
                   >
                     {item.status || "new"}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 text-[11px] font-mono">
-                    {item.biggestIssue}
-                  </span>
-                  <span className="text-[11px] text-white/40 font-mono">
+                  <span className="text-[11px] text-black/40 font-mono">
                     {item.createdAt
                       ? new Date(item.createdAt).toLocaleString()
                       : ""}
@@ -158,12 +165,12 @@ export default function AdminFreeAuditPage() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                  <h3 className="text-base font-bold text-white">
+                  <h3 className="text-base font-bold text-[#1a1a1a]">
                     {item.name}
                   </h3>
                   <a
                     href={`mailto:${item.email}`}
-                    className="inline-flex items-center gap-1 text-xs text-emerald-400 hover:underline font-mono"
+                    className="inline-flex items-center gap-1 text-xs text-[#12A36B] hover:underline font-mono font-semibold"
                   >
                     <HiOutlineMail />
                     <span>{item.email}</span>
@@ -172,7 +179,7 @@ export default function AdminFreeAuditPage() {
                     href={item.websiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-sky-400 hover:underline font-mono"
+                    className="inline-flex items-center gap-1 text-xs text-sky-600 hover:underline font-mono font-semibold"
                   >
                     <span>{item.websiteUrl}</span>
                     <HiOutlineExternalLink />
@@ -180,7 +187,7 @@ export default function AdminFreeAuditPage() {
                 </div>
 
                 {item.notes && (
-                  <p className="text-xs sm:text-sm text-white/75 leading-relaxed bg-white/[0.03] border border-white/5 rounded-xl p-3">
+                  <p className="text-xs sm:text-sm text-black/70 leading-relaxed bg-black/[0.03] border border-black/5 rounded-xl p-3">
                     {item.notes}
                   </p>
                 )}
@@ -191,8 +198,8 @@ export default function AdminFreeAuditPage() {
                   onClick={() => toggleStatus(item)}
                   className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                     item.status === "sent"
-                      ? "bg-white/5 text-white/70 hover:bg-white/10"
-                      : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30"
+                      ? "bg-black/5 text-black/70 hover:bg-black/10"
+                      : "bg-[#12A36B]/10 text-[#0F8A5A] border border-[#12A36B]/25 hover:bg-[#12A36B]/20"
                   }`}
                 >
                   <HiOutlineCheck />
@@ -202,7 +209,7 @@ export default function AdminFreeAuditPage() {
                 </button>
                 <button
                   onClick={() => handleDelete(item._id)}
-                  className="inline-flex items-center justify-center rounded-xl border border-red-500/25 bg-red-500/10 p-2 text-red-400 hover:bg-red-500/20 transition"
+                  className="inline-flex items-center justify-center rounded-xl border border-red-200 bg-red-50 p-2 text-red-600 hover:bg-red-100 transition"
                   title="Delete entry"
                 >
                   <HiOutlineTrash />
