@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { getDb } from "@/lib/mongodb";
 import { fallbackProjects } from "@/data/fallbackProjects";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   try {
     const db = await getDb();
