@@ -26,6 +26,31 @@ export const FIX_PROOF_ITEMS = [
       "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797779262/zabed-folio/pagespeed/jerseyx_desktop.jpg",
   },
   {
+    id: "rapidservices",
+    name: "RapidService",
+    pill: "Health Check & Speed",
+    iconKey: "zap",
+    mobileScore: 99,
+    chips: [
+      "Desktop 100",
+      "Mobile LCP 3.5s → 2.0s",
+      "SEO 100 (mobile & desktop)",
+      "Images 11.6MB → 6.3MB",
+    ],
+    outcome: "Mobile 99 & Desktop 100 after fixing auth routing, Stripe & images.",
+    before:
+      "3.5s Mobile LCP from 11.6 MB unoptimized images, Vercel rewrite blocking Better Auth, and missing production Stripe guard.",
+    after:
+      "Next/Image WebP pipeline (11.6 MB → 6.3 MB), scoped Vercel auth rewrites, React 19 alignment, and fail-closed Stripe checks.",
+    actionLabel: "Visit live site",
+    actionHref: "https://rapidservices.com",
+    actionExternal: true,
+    mobileProof:
+      "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1798299468/zabed-folio/pagespeed/rapidservices_mobile.png",
+    desktopProof:
+      "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1798299468/zabed-folio/pagespeed/rapidservices_desktop.png",
+  },
+  {
     id: "hatkhola-bazar",
     name: "Hatkhola Bazar",
     pill: "API & Live Operations",
@@ -73,30 +98,5 @@ export const FIX_PROOF_ITEMS = [
       "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797778915/zabed-folio/pagespeed/neighbornotes_mobile.jpg",
     desktopProof:
       "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1797778915/zabed-folio/pagespeed/neighbornotes_desktop.jpg",
-  },
-  {
-    id: "rapidservices",
-    name: "RapidService",
-    pill: "Health Check & Speed",
-    iconKey: "zap",
-    mobileScore: 99,
-    chips: [
-      "Desktop 100",
-      "Mobile LCP 3.5s → 2.0s",
-      "SEO 100 (mobile & desktop)",
-      "Images 11.6MB → 6.3MB",
-    ],
-    outcome: "Mobile 99 & Desktop 100 after fixing auth routing, Stripe & images.",
-    before:
-      "3.5s Mobile LCP from 11.6 MB unoptimized images, Vercel rewrite blocking Better Auth, and missing production Stripe guard.",
-    after:
-      "Next/Image WebP pipeline (11.6 MB → 6.3 MB), scoped Vercel auth rewrites, React 19 alignment, and fail-closed Stripe checks.",
-    actionLabel: "Visit live site",
-    actionHref: "https://rapidservices.com",
-    actionExternal: true,
-    mobileProof:
-      "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1798299468/zabed-folio/pagespeed/rapidservices_mobile.png",
-    desktopProof:
-      "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1798299468/zabed-folio/pagespeed/rapidservices_desktop.png",
   },
 ];
