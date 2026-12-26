@@ -40,3 +40,6 @@ next-env.d.ts
 
 # Vercel
 .vercel
+
+# Local audit report assets (hosted on Cloudinary)
+Rapid Service Report/
