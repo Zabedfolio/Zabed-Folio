@@ -1,4 +1,5 @@
 import NeighborNotesCaseStudy from "@/components/NeighborNotesCaseStudy";
+import CaseStudyStickyBooking from "@/components/CaseStudyStickyBooking";
 import { getDb } from "@/lib/mongodb";
 import { neighborNotesCaseStudyFallback } from "@/data/neighborNotesCaseStudy";
 import { icawCaseStudyFallback } from "@/data/icawCaseStudy";
@@ -28,6 +29,7 @@ export default async function CaseStudyDetailPage({ params }) {
   return (
     <main className="min-h-screen bg-white pt-16 md:pt-0 md:pl-20">
       <NeighborNotesCaseStudy variant="full" study={study} slug={slug} />
+      <CaseStudyStickyBooking />
     </main>
   );
 }

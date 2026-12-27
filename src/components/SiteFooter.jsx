@@ -2,14 +2,60 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { HiOutlineMail } from "react-icons/hi";
+import { HiOutlineMail, HiOutlineDocumentText } from "react-icons/hi";
 import { HiOutlineArrowUpRight } from "react-icons/hi2";
+import {
+  FaFacebookF,
+  FaWhatsapp,
+  FaTelegramPlane,
+  FaLinkedinIn,
+  FaInstagram,
+  FaGithub,
+} from "react-icons/fa";
 
 const footerLinks = [
   { label: "Services", href: "/service" },
   { label: "Projects", href: "/projects" },
   { label: "Case Studies", href: "/case-study" },
   { label: "Book a Call", href: "/30-min" },
+];
+
+const socialLinks = [
+  {
+    name: "LinkedIn",
+    icon: FaLinkedinIn,
+    href: "https://linkedin.com/in/zabedfolio",
+  },
+  {
+    name: "GitHub",
+    icon: FaGithub,
+    href: "https://github.com/Zabedfolio",
+  },
+  {
+    name: "WhatsApp",
+    icon: FaWhatsapp,
+    href: "https://wa.me/8801979333880",
+  },
+  {
+    name: "Telegram",
+    icon: FaTelegramPlane,
+    href: "https://t.me/Zabed_Mahmud",
+  },
+  {
+    name: "Instagram",
+    icon: FaInstagram,
+    href: "https://www.instagram.com/zaabed_maahmud/",
+  },
+  {
+    name: "Facebook",
+    icon: FaFacebookF,
+    href: "https://www.facebook.com/profile.php?id=61585623848571",
+  },
+  {
+    name: "Resume",
+    icon: HiOutlineDocumentText,
+    href: "/Zabed_Mahmud_Resume.pdf",
+  },
 ];
 
 export default function SiteFooter() {
@@ -71,8 +117,26 @@ export default function SiteFooter() {
         </div>
       </div>
 
-      <div className="mt-8 border-t border-black/[0.06] pt-5 text-[11px] font-mono text-black/40">
-        <span>© {new Date().getFullYear()} Zabed Mahmud. All rights reserved.</span>
+      <div className="mt-8 border-t border-black/[0.06] pt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <span className="text-[11px] font-mono text-black/40">
+          © {new Date().getFullYear()} Zabed Mahmud. All rights reserved.
+        </span>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {socialLinks.map(({ name, icon: Icon, href }) => (
+            <a
+              key={name}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={name}
+              title={name}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-black/10 bg-white text-black/65 shadow-xs transition hover:border-[#02B980] hover:text-[#02B980]"
+            >
+              <Icon className="h-3.5 w-3.5" />
+            </a>
+          ))}
+        </div>
       </div>
     </footer>
   );

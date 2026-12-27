@@ -2,6 +2,8 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import ServiceHero from "@/components/ServiceHero";
 import FixProofSection from "@/components/FixProofSection";
+import ServiceFitFilter from "@/components/ServiceFitFilter";
+import AfterYouBookStrip from "@/components/AfterYouBookStrip";
 import { FIX_SERVICES } from "@/data/pricing";
 import { HiOutlineArrowRight } from "react-icons/hi2";
 
@@ -85,6 +87,12 @@ export default function FixMaintainPage() {
 
           {/* Proven in Production (Animated Reveal + PageSpeed Lightbox) */}
           <FixProofSection />
+
+          {/* Is This For You? Fit Filter */}
+          <ServiceFitFilter />
+
+          {/* What Happens After You Book */}
+          <AfterYouBookStrip />
 
           {/* Bottom CTA */}
           <div className="rounded-3xl bg-gradient-to-r from-[#1FB57A] to-[#12A36B] text-white p-6 sm:p-8 shadow-xl shadow-[#12A36B]/25 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">

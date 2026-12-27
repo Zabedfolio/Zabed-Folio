@@ -7,6 +7,7 @@ import { PACKAGES, ADDONS, CUSTOM_SAAS, formatCurrency, getAddonPercentage } fro
 import ServiceHero from "@/components/ServiceHero";
 import BuildProofSection from "@/components/BuildProofSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import AfterYouBookStrip from "@/components/AfterYouBookStrip";
 import PackageCard from "./PackageCard";
 import AddonCard from "./AddonCard";
 import SummaryCard from "./SummaryCard";
@@ -199,6 +200,11 @@ export default function PricingSection() {
 
       {/* Client Reviews & LinkedIn Recommendations */}
       <TestimonialsSection />
+
+      {/* What Happens After You Book */}
+      <div className="mt-14 sm:mt-16">
+        <AfterYouBookStrip />
+      </div>
 
       {/* Client FAQs Accordion */}
       <FAQAccordion />

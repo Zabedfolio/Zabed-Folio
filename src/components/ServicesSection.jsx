@@ -11,6 +11,7 @@ import {
   HiOutlineArrowRight,
   HiOutlineVideoCamera,
 } from "react-icons/hi2";
+import ServiceFitFilter from "@/components/ServiceFitFilter";
 
 export default function ServicesSection({
   standalone = false,
@@ -263,6 +264,12 @@ export default function ServicesSection({
             </div>
           </div>
         </div>
+        )}
+
+        {standalone && (
+          <div className="pt-4">
+            <ServiceFitFilter />
+          </div>
         )}
       </div>
     </section>
