@@ -215,30 +215,30 @@ export default function About() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="space-y-6 pt-1"
           >
-            {/* Client-First Outcome Stats Strip */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="rounded-2xl border border-black/10 bg-white px-4 py-3 shadow-sm flex items-center justify-between sm:block">
-                <p className="font-bricolage text-lg sm:text-xl font-extrabold text-[#02B980] tabular-nums">
-                  99–100 / 100
+            {/* Client-First Outcome Stats Bar (Unified Divided Card) */}
+            <div className="rounded-3xl border border-black/10 bg-white shadow-sm grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-black/10">
+              <div className="px-6 py-5 sm:py-6 text-center space-y-1">
+                <p className="font-bricolage text-3xl sm:text-4xl font-medium tracking-tight text-[#0F8A5A] tabular-nums">
+                  99–100
                 </p>
-                <p className="text-xs font-medium text-black/65">
-                  Live Google PageSpeed Scores
-                </p>
-              </div>
-              <div className="rounded-2xl border border-black/10 bg-white px-4 py-3 shadow-sm flex items-center justify-between sm:block">
-                <p className="font-bricolage text-lg sm:text-xl font-extrabold text-[#1a1a1a] tabular-nums">
-                  1.75x Faster
-                </p>
-                <p className="text-xs font-medium text-black/65">
-                  Verified Main-Content Load (LCP)
+                <p className="text-xs sm:text-sm font-normal text-black/60">
+                  Google PageSpeed scores
                 </p>
               </div>
-              <div className="rounded-2xl border border-black/10 bg-white px-4 py-3 shadow-sm flex items-center justify-between sm:block">
-                <p className="font-bricolage text-lg sm:text-xl font-extrabold text-[#1a1a1a]">
-                  Live Stores &amp; US SaaS
+              <div className="px-6 py-5 sm:py-6 text-center space-y-1">
+                <p className="font-bricolage text-3xl sm:text-4xl font-medium tracking-tight text-[#0F8A5A] tabular-nums">
+                  1.75x
                 </p>
-                <p className="text-xs font-medium text-black/65">
-                  Shipped &amp; Maintained in Production
+                <p className="text-xs sm:text-sm font-normal text-black/60">
+                  faster mobile load (LCP)
+                </p>
+              </div>
+              <div className="px-6 py-5 sm:py-6 text-center space-y-1">
+                <p className="font-bricolage text-3xl sm:text-4xl font-medium tracking-tight text-[#0F8A5A] tabular-nums">
+                  5+
+                </p>
+                <p className="text-xs sm:text-sm font-normal text-black/60">
+                  live production builds
                 </p>
               </div>
             </div>
