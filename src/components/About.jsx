@@ -146,10 +146,10 @@ export default function About() {
 
                 <div className="space-y-4 text-base sm:text-[1.125rem] leading-[1.7] text-black/75">
                   <p>
-                    Before writing code for clients, I spent three years running my own store, handling inventory, packing, and accounts myself. That taught me an order button is only the front; the business lives with everything after the click.
+                    I started working with clients in 2021 on contract visual design and video editing, then spent three years running my own store—handling inventory, packing, and accounts myself. Those 5+ years of client deadlines and store operations taught me an order button is only the front; the business lives with everything after the click.
                   </p>
                   <p>
-                    Now I build and fix stores and web apps for founders. Fast mobile pages, reliable checkouts, and code that holds up when real customers show up.
+                    Now I bring that same reliability to full-stack web development—building and fixing stores and web apps for founders with fast mobile pages, dependable checkouts, and code that holds up when real customers show up.
                   </p>
                 </div>
 
@@ -157,18 +157,18 @@ export default function About() {
                 <div className="grid grid-cols-2 gap-x-6 border-t border-black/10 pt-5">
                   <div className="space-y-0.5">
                     <p className="font-bricolage text-2xl sm:text-3xl font-medium tracking-tight text-[#0F8A5A] tabular-nums">
-                      99–100
+                      1-on-1
                     </p>
                     <p className="text-xs text-black/55">
-                      Live Google PageSpeed scores
+                      Direct work with me, no middlemen
                     </p>
                   </div>
                   <div className="space-y-0.5">
                     <p className="font-bricolage text-2xl sm:text-3xl font-medium tracking-tight text-[#0F8A5A] tabular-nums">
-                      1.75x
+                      3 days
                     </p>
                     <p className="text-xs text-black/55">
-                      Faster mobile load (LCP)
+                      Health Check report turnaround
                     </p>
                   </div>
                 </div>
