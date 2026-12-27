@@ -153,27 +153,74 @@ export default function About() {
           {/* Client Reviews & LinkedIn Recommendations */}
           <TestimonialsSection />
 
-          {/* Human Story Card ("Hi, I'm Zabed") + Core Buyer Stack */}
-          <div className="rounded-3xl border border-black/10 bg-white p-6 sm:p-8 shadow-sm">
-            <div className="flex flex-col sm:flex-row sm:items-start gap-5 sm:gap-6">
-              <div className="relative h-16 w-16 sm:h-20 sm:w-20 shrink-0 overflow-hidden rounded-2xl border border-black/10 shadow-sm">
-                <Image
-                  src={mainPic}
-                  alt="Zabed Mahmud"
-                  fill
-                  sizes="80px"
-                  className="object-cover object-top"
-                />
+          {/* Human Story Section ("Hi, I'm Zabed.") */}
+          <section className="pt-8 sm:pt-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              {/* Large Editorial Portrait */}
+              <div className="lg:col-span-5">
+                <div className="relative aspect-[4/4.2] w-full max-w-sm mx-auto lg:max-w-none overflow-hidden rounded-3xl border border-black/10 bg-white shadow-md">
+                  <Image
+                    src={mainPic}
+                    alt="Zabed Mahmud"
+                    fill
+                    sizes="(max-width: 1024px) 384px, 360px"
+                    className="object-cover object-top"
+                  />
+                </div>
               </div>
 
-              <div className="space-y-3">
-                <h2 className="font-bricolage text-xl sm:text-2xl font-extrabold tracking-tight text-[#1a1a1a]">
-                  Hi, I&apos;m Zabed.
+              {/* Story + Big Light-Weight Stats + Core Stack */}
+              <div className="lg:col-span-7 space-y-6">
+                <h2 className="font-bricolage text-3xl sm:text-4xl lg:text-[2.65rem] font-medium tracking-tight text-[#1a1a1a] leading-[1.12]">
+                  Hi, I&apos;m <span className="text-[#0F8A5A]">Zabed.</span>
                 </h2>
-                <p className="text-sm sm:text-[0.98rem] leading-[1.75] text-black/70">
-                  I ran my own e-commerce business (Hatkhola Bazar) for ~3 years, led a 6-developer team on Flixora, and now ship and optimize live client platforms like JerseyX and RapidService. I build for real customers and real revenue—not just pretty demos.
-                </p>
 
+                <div className="space-y-3 text-sm sm:text-[0.98rem] leading-[1.75] text-black/70">
+                  <p>
+                    I ran my own e-commerce business (Hatkhola Bazar) for ~3 years and led a 6-developer team on Flixora before focusing on helping founders ship and fix production web apps.
+                  </p>
+                  <p>
+                    Today I build and optimize live client platforms like JerseyX and RapidService—focusing on speed, reliable checkouts, and real revenue rather than pretty demos.
+                  </p>
+                </div>
+
+                {/* 2x2 Hairline-Divided Highlights (Big & Light-Weight) */}
+                <div className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-black/10 pt-5">
+                  <div className="space-y-0.5">
+                    <p className="font-bricolage text-2xl sm:text-3xl font-medium tracking-tight text-[#1a1a1a]">
+                      ~3 years
+                    </p>
+                    <p className="text-xs text-black/55">
+                      Running Hatkhola Bazar e-commerce
+                    </p>
+                  </div>
+                  <div className="space-y-0.5">
+                    <p className="font-bricolage text-2xl sm:text-3xl font-medium tracking-tight text-[#1a1a1a]">
+                      6 devs
+                    </p>
+                    <p className="text-xs text-black/55">
+                      Engineering team led on Flixora
+                    </p>
+                  </div>
+                  <div className="space-y-0.5 border-t border-black/8 pt-3.5">
+                    <p className="font-bricolage text-2xl sm:text-3xl font-medium tracking-tight text-[#0F8A5A] tabular-nums">
+                      99–100
+                    </p>
+                    <p className="text-xs text-black/55">
+                      Live Google PageSpeed scores
+                    </p>
+                  </div>
+                  <div className="space-y-0.5 border-t border-black/8 pt-3.5">
+                    <p className="font-bricolage text-2xl sm:text-3xl font-medium tracking-tight text-[#0F8A5A] tabular-nums">
+                      1.75x
+                    </p>
+                    <p className="text-xs text-black/55">
+                      Faster mobile load (LCP)
+                    </p>
+                  </div>
+                </div>
+
+                {/* 5 Core Buyer Tools + Full Background Link */}
                 <div className="pt-1 flex flex-wrap items-center gap-2">
                   <TechBadge techKey="next" />
                   <TechBadge techKey="react" />
@@ -190,7 +237,7 @@ export default function About() {
                 </div>
               </div>
             </div>
-          </div>
+          </section>
 
           {/* 5-Step Work Process (From Meeting to Launch) */}
           <WorkProcess />
