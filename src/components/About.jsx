@@ -172,16 +172,6 @@ export default function About() {
                     </p>
                   </div>
                 </div>
-
-                <div className="pt-1">
-                  <Link
-                    href="/more-about-page"
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0F8A5A] hover:underline underline-offset-2"
-                  >
-                    <span>Full background</span>
-                    <HiOutlineArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
               </div>
             </div>
           </section>
