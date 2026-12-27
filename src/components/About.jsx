@@ -133,7 +133,7 @@ export default function About() {
                     alt="Zabed Mahmud"
                     fill
                     sizes="(max-width: 1024px) 384px, 360px"
-                    className="object-cover object-top"
+                    className="object-cover object-[50%_30%] scale-[1.28]"
                   />
                 </div>
               </div>
@@ -144,7 +144,7 @@ export default function About() {
                   Hi, I&apos;m <span className="text-[#0F8A5A]">Zabed.</span>
                 </h2>
 
-                <div className="space-y-3 text-sm sm:text-[0.98rem] leading-[1.75] text-black/70">
+                <div className="space-y-4 text-base sm:text-[1.125rem] leading-[1.7] text-black/75">
                   <p>
                     Before writing code for clients, I spent three years running my own store, handling inventory, packing, and accounts myself. That taught me an order button is only the front; the business lives with everything after the click.
                   </p>
