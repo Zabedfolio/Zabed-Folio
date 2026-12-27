@@ -17,6 +17,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import mainPic from '@/assets/main-pic.jpg';
 import ServicesSection from "@/components/ServicesSection";
+import WhoIHelpStrip from "@/components/WhoIHelpStrip";
 import ProjectMarquee from "@/components/ProjectMarquee";
 import ProductionShowcase from "@/components/ProductionShowcase";
 import TestimonialsSection from "@/components/TestimonialsSection";
@@ -183,6 +184,10 @@ export default function About() {
               </a>
             </div>
 
+            <p className="text-xs font-medium text-black/55">
+              Fixed-scope pricing · Replies within 24h · No obligation
+            </p>
+
             {/* Smooth Expanding Social Links Bar (expands on desktop hover only) */}
             <div className="pt-2 flex flex-wrap items-center gap-2.5 sm:gap-3">
               {socialLinks.map(({ name, icon: Icon, href }) => (
@@ -210,14 +215,31 @@ export default function About() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="space-y-6 pt-1"
           >
-            {/* Proof Stats Row (Single line on desktop) */}
-            <div>
-              <div className="inline-flex flex-wrap lg:flex-nowrap items-center gap-x-2.5 gap-y-1 rounded-2xl bg-white border border-black/10 px-4 py-2.5 shadow-sm text-xs font-mono font-bold text-[#1a1a1a]">
-                <span className="text-[#12A36B] whitespace-nowrap">Two live client stores</span>
-                <span className="text-black/25">·</span>
-                <span className="whitespace-nowrap">six-developer team led</span>
-                <span className="text-black/25">·</span>
-                <span className="whitespace-nowrap">currently contributing to a USA-based vendor project</span>
+            {/* Client-First Outcome Stats Strip */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="rounded-2xl border border-black/10 bg-white px-4 py-3 shadow-sm flex items-center justify-between sm:block">
+                <p className="font-bricolage text-lg sm:text-xl font-extrabold text-[#02B980] tabular-nums">
+                  99–100 / 100
+                </p>
+                <p className="text-xs font-medium text-black/65">
+                  Live Google PageSpeed Scores
+                </p>
+              </div>
+              <div className="rounded-2xl border border-black/10 bg-white px-4 py-3 shadow-sm flex items-center justify-between sm:block">
+                <p className="font-bricolage text-lg sm:text-xl font-extrabold text-[#1a1a1a] tabular-nums">
+                  1.75x Faster
+                </p>
+                <p className="text-xs font-medium text-black/65">
+                  Verified Main-Content Load (LCP)
+                </p>
+              </div>
+              <div className="rounded-2xl border border-black/10 bg-white px-4 py-3 shadow-sm flex items-center justify-between sm:block">
+                <p className="font-bricolage text-lg sm:text-xl font-extrabold text-[#1a1a1a]">
+                  Live Stores &amp; US SaaS
+                </p>
+                <p className="text-xs font-medium text-black/65">
+                  Shipped &amp; Maintained in Production
+                </p>
               </div>
             </div>
 
@@ -225,7 +247,10 @@ export default function About() {
             <ProjectMarquee />
           </motion.div>
 
-          {/* Services Section (Build, Fix & Optimize, Care Plans + Waitlist) */}
+          {/* 3-Card Pain-Point Self-Selection Strip */}
+          <WhoIHelpStrip />
+
+          {/* Services Section (Build, Fix & Optimize, Care Plans + Free Audit) */}
           <ServicesSection />
 
           {/* Production Engineering Showcase (Flagship Works) */}
