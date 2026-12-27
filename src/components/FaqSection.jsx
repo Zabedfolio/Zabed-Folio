@@ -32,10 +32,6 @@ export default function FaqSection() {
   return (
     <section id="faq" className="pt-16 sm:pt-20 scroll-mt-20">
       <div className="space-y-3 mb-8 sm:mb-10">
-        <div className="inline-flex items-center gap-2 rounded-full border border-black/8 bg-white px-3.5 py-1.5 text-xs font-mono font-semibold text-black/60 shadow-sm">
-          <span className="h-2 w-2 rounded-full bg-[#12A36B]" />
-          <span>Questions</span>
-        </div>
         <h2 className="font-bricolage text-[clamp(2rem,4vw,3.1rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[#1a1a1a]">
           Common <span className="text-[#12A36B]">Questions.</span>
         </h2>

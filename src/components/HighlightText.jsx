@@ -44,7 +44,7 @@ function splitByHighlights(text, highlights) {
 export function HighlightText({
   text,
   highlights = [],
-  gradient = "linear-gradient(120deg, rgba(31, 181, 122, 0.28) 0%, rgba(18, 163, 107, 0.22) 100%)",
+  gradient = "linear-gradient(90deg, #1FB57A 0%, #12A36B 100%)",
   className = "",
   as: Component = "span",
 }) {
@@ -62,29 +62,36 @@ export function HighlightText({
           return <span key={idx}>{seg.text}</span>;
         }
 
-        const duration = 0.45;
-        const delay = seg.order * 0.42;
+        const duration = 0.48;
+        const delay = seg.order * 0.44;
 
         return (
           <motion.span
             key={idx}
             initial={
               prefersReducedMotion
-                ? { backgroundSize: "100% 85%" }
-                : { backgroundSize: "0% 85%" }
+                ? { backgroundSize: "100% 92%", color: "#ffffff" }
+                : { backgroundSize: "0% 92%", color: "#1a1a1a" }
             }
             animate={
               active
-                ? { backgroundSize: "100% 85%" }
-                : { backgroundSize: "0% 85%" }
+                ? { backgroundSize: "100% 92%", color: "#ffffff" }
+                : { backgroundSize: "0% 92%", color: "#1a1a1a" }
             }
             transition={
               prefersReducedMotion
                 ? { duration: 0 }
                 : {
-                    duration,
-                    delay,
-                    ease: [0.22, 1, 0.36, 1],
+                    backgroundSize: {
+                      duration,
+                      delay,
+                      ease: [0.22, 1, 0.36, 1],
+                    },
+                    color: {
+                      duration: 0.3,
+                      delay: delay + 0.08,
+                      ease: "easeOut",
+                    },
                   }
             }
             style={{
@@ -94,7 +101,7 @@ export function HighlightText({
               WebkitBoxDecorationBreak: "clone",
               boxDecorationBreak: "clone",
             }}
-            className="inline rounded-[4px] px-1 py-[1px] text-[#1a1a1a]"
+            className="inline rounded-[5px] px-1.5 py-[1px] font-medium"
           >
             {seg.text}
           </motion.span>

@@ -102,14 +102,6 @@ export default function WorkProcess() {
         
         {/* Section Header */}
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/8 shadow-xs text-xs font-mono font-medium text-black/70">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#12A36B] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#12A36B]"></span>
-            </span>
-            <span className="whitespace-nowrap">How We Work Together · The {steps.length}-Step Process</span>
-          </div>
-
           <h2 className="font-bricolage text-[clamp(2rem,5vw,3.6rem)] font-extrabold tracking-[-0.035em] text-[#1a1a1a] leading-[1.15]">
             From First Conversation to{" "}
             <span className="text-[#12A36B]">Production Launch.</span>

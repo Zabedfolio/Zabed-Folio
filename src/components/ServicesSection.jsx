@@ -28,10 +28,6 @@ export default function ServicesSection({
       <div className="space-y-8">
         {/* Section Header */}
         <div className="space-y-2.5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/8 shadow-xs text-xs font-mono font-medium text-black/70">
-            <span className="h-2 w-2 rounded-full bg-[#12A36B]" />
-            <span>Services · Fixed Scope &amp; Retainers</span>
-          </div>
           <h2 className="font-bricolage text-[clamp(1.85rem,4.5vw,3.1rem)] font-extrabold tracking-[-0.035em] text-[#1a1a1a] leading-[1.12]">
             How I Can Help <span className="text-[#12A36B]">Your Business.</span>
           </h2>

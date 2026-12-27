@@ -6,7 +6,6 @@ import { motion } from "framer-motion";
 import {
   HiOutlineArrowUpRight,
   HiOutlineArrowRight,
-  HiOutlineSparkles,
 } from "react-icons/hi2";
 import { HighlightText } from "@/components/HighlightText";
 
@@ -59,10 +58,6 @@ export default function ProductionShowcase() {
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-2.5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/8 shadow-xs text-xs font-mono font-medium text-black/70">
-              <HiOutlineSparkles className="text-[#12A36B] h-3.5 w-3.5" />
-              <span>Proven in Production</span>
-            </div>
             <h2 className="font-bricolage text-[clamp(1.85rem,4.5vw,3.1rem)] font-extrabold tracking-[-0.035em] text-[#1a1a1a] leading-[1.12]">
               Built, Fixed &amp; <span className="text-[#12A36B]">Measured.</span>
             </h2>
