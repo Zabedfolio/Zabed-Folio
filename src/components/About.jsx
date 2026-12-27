@@ -184,25 +184,9 @@ export default function About() {
                   </p>
                 </div>
 
-                {/* 2x2 Hairline-Divided Highlights (Big & Light-Weight) */}
-                <div className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-black/10 pt-5">
+                {/* 2-Column Hairline Highlights (Big & Light-Weight) */}
+                <div className="grid grid-cols-2 gap-x-6 border-t border-black/10 pt-5">
                   <div className="space-y-0.5">
-                    <p className="font-bricolage text-2xl sm:text-3xl font-medium tracking-tight text-[#1a1a1a]">
-                      ~3 years
-                    </p>
-                    <p className="text-xs text-black/55">
-                      Running Hatkhola Bazar e-commerce
-                    </p>
-                  </div>
-                  <div className="space-y-0.5">
-                    <p className="font-bricolage text-2xl sm:text-3xl font-medium tracking-tight text-[#1a1a1a]">
-                      6 devs
-                    </p>
-                    <p className="text-xs text-black/55">
-                      Engineering team led on Flixora
-                    </p>
-                  </div>
-                  <div className="space-y-0.5 border-t border-black/8 pt-3.5">
                     <p className="font-bricolage text-2xl sm:text-3xl font-medium tracking-tight text-[#0F8A5A] tabular-nums">
                       99–100
                     </p>
@@ -210,7 +194,7 @@ export default function About() {
                       Live Google PageSpeed scores
                     </p>
                   </div>
-                  <div className="space-y-0.5 border-t border-black/8 pt-3.5">
+                  <div className="space-y-0.5">
                     <p className="font-bricolage text-2xl sm:text-3xl font-medium tracking-tight text-[#0F8A5A] tabular-nums">
                       1.75x
                     </p>
