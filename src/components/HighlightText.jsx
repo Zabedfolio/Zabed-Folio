@@ -12,7 +12,9 @@ function splitByHighlights(text, highlights) {
     return [{ text, highlighted: false, order: -1 }];
   }
 
-  const valid = highlights.filter((h) => typeof h === "string" && h.trim().length > 0);
+  const valid = highlights.filter(
+    (h) => typeof h === "string" && h.trim().length > 0
+  );
   if (valid.length === 0) {
     return [{ text, highlighted: false, order: -1 }];
   }
@@ -30,8 +32,7 @@ function splitByHighlights(text, highlights) {
     .split(pattern)
     .filter(Boolean)
     .map((segment) => {
-      const isMatch = valid.includes(segment);
-      if (isMatch) {
+      if (valid.includes(segment)) {
         const order = matchIndex;
         matchIndex += 1;
         return { text: segment, highlighted: true, order };
@@ -43,7 +44,7 @@ function splitByHighlights(text, highlights) {
 export function HighlightText({
   text,
   highlights = [],
-  color = "rgba(2, 185, 128, 0.16)",
+  gradient = "linear-gradient(120deg, rgba(31, 181, 122, 0.28) 0%, rgba(18, 163, 107, 0.22) 100%)",
   className = "",
   as: Component = "span",
 }) {
@@ -65,30 +66,38 @@ export function HighlightText({
         const delay = seg.order * 0.42;
 
         return (
-          <span
+          <motion.span
             key={idx}
-            className="relative inline box-decoration-clone px-1 -mx-0.5"
+            initial={
+              prefersReducedMotion
+                ? { backgroundSize: "100% 85%" }
+                : { backgroundSize: "0% 85%" }
+            }
+            animate={
+              active
+                ? { backgroundSize: "100% 85%" }
+                : { backgroundSize: "0% 85%" }
+            }
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : {
+                    duration,
+                    delay,
+                    ease: [0.22, 1, 0.36, 1],
+                  }
+            }
+            style={{
+              backgroundImage: gradient,
+              backgroundRepeat: "no-repeat",
+              backgroundPosition: "left center",
+              WebkitBoxDecorationBreak: "clone",
+              boxDecorationBreak: "clone",
+            }}
+            className="inline rounded-[4px] px-1 py-[1px] text-[#1a1a1a]"
           >
-            <motion.span
-              aria-hidden="true"
-              initial={prefersReducedMotion ? { scaleX: 1 } : { scaleX: 0 }}
-              animate={active ? { scaleX: 1 } : { scaleX: 0 }}
-              transition={
-                prefersReducedMotion
-                  ? { duration: 0 }
-                  : {
-                      duration,
-                      delay,
-                      ease: [0.22, 1, 0.36, 1],
-                    }
-              }
-              style={{ backgroundColor: color, originX: 0 }}
-              className="pointer-events-none absolute inset-x-0 bottom-[1px] top-[2px] -skew-x-6 rounded-[4px]"
-            />
-            <span className="relative z-10 text-[#1a1a1a] font-medium">
-              {seg.text}
-            </span>
-          </span>
+            {seg.text}
+          </motion.span>
         );
       })}
     </Component>
