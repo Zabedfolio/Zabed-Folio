@@ -177,10 +177,10 @@ export default function About() {
 
                 <div className="space-y-3 text-sm sm:text-[0.98rem] leading-[1.75] text-black/70">
                   <p>
-                    I ran my own e-commerce business (Hatkhola Bazar) for ~3 years and led a 6-developer team on Flixora before focusing on helping founders ship and fix production web apps.
+                    Before writing code for clients, I spent three years running my own store, handling inventory, packing, and accounts myself. That taught me an order button is only the front; the business lives with everything after the click.
                   </p>
                   <p>
-                    Today I build and optimize live client platforms like JerseyX and RapidService—focusing on speed, reliable checkouts, and real revenue rather than pretty demos.
+                    Now I build and fix stores and web apps for founders. Fast mobile pages, reliable checkouts, and code that holds up when real customers show up.
                   </p>
                 </div>
 
