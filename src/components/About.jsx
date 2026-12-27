@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import mainPic from '@/assets/main-pic.jpg';
+import zabedStoryPic from '@/assets/zabed-story.jpg';
 import ServicesSection from "@/components/ServicesSection";
 import WhoIHelpStrip from "@/components/WhoIHelpStrip";
 import ProjectMarquee from "@/components/ProjectMarquee";
@@ -123,12 +124,12 @@ export default function About() {
 
           {/* Human Story Section ("Hi, I'm Zabed.") */}
           <section className="pt-8 sm:pt-12">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              {/* Large Editorial Portrait */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+              {/* Large Editorial Portrait matching text column height */}
               <div className="lg:col-span-5">
-                <div className="relative aspect-[4/4.2] w-full max-w-sm mx-auto lg:max-w-none overflow-hidden rounded-3xl border border-black/10 bg-white shadow-md">
+                <div className="relative h-[360px] sm:h-[420px] lg:h-full w-full max-w-sm mx-auto lg:max-w-none overflow-hidden rounded-3xl border border-black/10 bg-white shadow-md">
                   <Image
-                    src={mainPic}
+                    src={zabedStoryPic}
                     alt="Zabed Mahmud"
                     fill
                     sizes="(max-width: 1024px) 384px, 360px"
