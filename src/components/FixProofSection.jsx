@@ -130,6 +130,42 @@ function SplitProofCard({
             </p>
           </div>
 
+          {item.speedSummary && (
+            <div className="rounded-2xl border border-[#02B980]/25 bg-[#f4fbf8] p-3.5 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-baseline gap-2">
+                  <span className="font-bricolage text-3xl font-extrabold tracking-tight text-[#02B980] tabular-nums leading-none">
+                    {item.speedSummary.headline}
+                  </span>
+                  <span className="text-xs font-semibold text-[#1a1a1a]">
+                    {item.speedSummary.label}
+                  </span>
+                </div>
+                {item.speedSummary.scoreDelta && (
+                  <span className="rounded-full bg-[#02B980]/12 px-2.5 py-0.5 text-[11px] font-bold text-[#0F8A5A] tabular-nums">
+                    {item.speedSummary.scoreDelta}
+                  </span>
+                )}
+              </div>
+
+              <div className="grid grid-cols-3 gap-2 border-t border-[#02B980]/15 pt-2.5">
+                {item.speedSummary.metrics.map((m) => (
+                  <div key={m.label} className="min-w-0">
+                    <div className="text-[10px] font-semibold uppercase tracking-wide text-black/50 truncate">
+                      {m.label}
+                    </div>
+                    <div className="mt-0.5 font-mono text-[11px] sm:text-xs font-semibold text-[#1a1a1a] tabular-nums">
+                      <span className="text-black/40 line-through mr-1">
+                        {m.before}
+                      </span>
+                      <span>{m.after}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Clean Checkmark Divider List */}
           <ul className="divide-y divide-black/8 border-t border-black/8">
             {checklistRows.map((row) => (

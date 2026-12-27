@@ -31,11 +31,19 @@ export const FIX_PROOF_ITEMS = [
     pill: "Health Check & Speed",
     iconKey: "zap",
     mobileScore: 99,
+    speedSummary: {
+      headline: "1.75x",
+      label: "faster main-content load (LCP)",
+      scoreDelta: "Mobile 91 → 99",
+      metrics: [
+        { label: "Mobile LCP", before: "3.5s", after: "2.0s" },
+        { label: "Desktop LCP", before: "0.7s", after: "0.4s" },
+        { label: "Images", before: "11.6MB", after: "6.3MB" },
+      ],
+    },
     chips: [
-      "Desktop 100",
-      "Mobile LCP 3.5s → 2.0s",
-      "SEO 100 (mobile & desktop)",
-      "Images 11.6MB → 6.3MB",
+      "Desktop 100 · SEO 100 (mobile & desktop)",
+      "1.84x smaller image payload (-5.3 MB)",
     ],
     outcome: "Mobile 99 & Desktop 100 after fixing auth routing, Stripe & images.",
     before:
