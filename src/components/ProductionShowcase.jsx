@@ -17,7 +17,7 @@ const FLAGSHIP_PROOF_CARDS = [
     summary:
       "Fixed Better Auth routing, Stripe checks & image bloat — cutting mobile LCP from 3.5s → 2.0s.",
     image:
-      "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1798299468/zabed-folio/pagespeed/rapidservices_mobile.png",
+      "https://res.cloudinary.com/wnucqwf6/image/upload/f_auto,q_auto/v1798372381/zabed-folio/builds/rapidservices_home.jpg",
     liveUrl: "https://rapidservices.com",
     secondaryLabel: "See Fix proof",
     secondaryHref: "/fix-maintain",
