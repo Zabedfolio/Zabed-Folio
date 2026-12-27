@@ -115,10 +115,14 @@ function SplitProofCard({
                 {item.name}
               </h3>
               <span
-                aria-label={`Mobile performance score ${item.mobileScore} out of 100`}
+                aria-label={
+                  item.scoreBadge
+                    ? item.scoreBadge
+                    : `Mobile performance score ${item.mobileScore} out of 100`
+                }
                 className="font-bricolage text-lg font-extrabold text-[#02B980] tabular-nums shrink-0"
               >
-                {item.mobileScore}/100
+                {item.scoreBadge || `${item.mobileScore}/100`}
               </span>
             </div>
             <p className="text-sm font-medium text-black/65 leading-snug">
@@ -173,45 +177,91 @@ function SplitProofCard({
         </div>
       </div>
 
-      {/* Marquee Proof Side (Right on 1 & 3, Left on 2) */}
-      <div
-        className={`lg:col-span-7 group/marquee relative flex items-center overflow-hidden bg-[#f1f6f3] py-4 sm:py-5 ${
-          summaryRight ? "lg:order-1" : "lg:order-2"
-        }`}
-      >
-        {/* Edge Fade Masks */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 sm:w-12 bg-gradient-to-r from-[#f1f6f3] to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 sm:w-12 bg-gradient-to-l from-[#f1f6f3] to-transparent" />
+      {/* Visual Proof Side: Metric Spotlight (when highlightStat is set) or Marquee Screenshots */}
+      {item.highlightStat ? (
+        <div
+          className={`lg:col-span-7 flex flex-col justify-center bg-[#f1f6f3] p-6 sm:p-8 ${
+            summaryRight ? "lg:order-1" : "lg:order-2"
+          }`}
+        >
+          <div className="rounded-2xl border border-black/10 bg-white p-6 sm:p-7 shadow-sm space-y-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-black/8 pb-5">
+              <div>
+                <span className="font-bricolage text-5xl sm:text-6xl font-extrabold tracking-tight text-[#02B980] tabular-nums">
+                  {item.highlightStat.headline}
+                </span>
+                <p className="mt-1 font-bricolage text-base sm:text-lg font-bold text-[#1a1a1a]">
+                  {item.highlightStat.label}
+                </p>
+              </div>
+              <span className="rounded-full border border-[#02B980]/25 bg-[#02B980]/10 px-3 py-1 text-[11px] font-semibold text-[#0F8A5A]">
+                {item.highlightStat.subline}
+              </span>
+            </div>
 
-        <div className="animate-marquee-proof gap-4 group-hover/marquee:[animation-play-state:paused]">
-          <div className="flex shrink-0 items-center gap-4 pl-4">
-            {shots.map((shot) => (
-              <ProofScreenshotCard
-                key={`${item.id}-${shot.label}-1`}
-                src={shot.src}
-                label={shot.label}
-                projectName={item.name}
-                onClick={() =>
-                  onOpenModal(item, shot.label.toLowerCase())
-                }
-              />
-            ))}
-          </div>
-          <div className="flex shrink-0 items-center gap-4" aria-hidden="true">
-            {shots.map((shot) => (
-              <ProofScreenshotCard
-                key={`${item.id}-${shot.label}-2`}
-                src={shot.src}
-                label={shot.label}
-                projectName={item.name}
-                onClick={() =>
-                  onOpenModal(item, shot.label.toLowerCase())
-                }
-              />
-            ))}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {item.highlightStat.rows.map((r) => (
+                <div
+                  key={r.metric}
+                  className="rounded-xl border border-black/8 bg-[#f8faf9] px-4 py-3 flex items-center justify-between gap-3"
+                >
+                  <div>
+                    <div className="text-[11px] font-semibold uppercase tracking-wide text-black/50">
+                      {r.metric}
+                    </div>
+                    <div className="mt-0.5 font-mono text-sm font-bold text-[#1a1a1a] tabular-nums">
+                      <span className="text-black/45 line-through mr-1.5">{r.before}</span>
+                      <span>→ {r.after}</span>
+                    </div>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-[#02B980]/12 px-2.5 py-0.5 text-[11px] font-bold text-[#0F8A5A] tabular-nums">
+                    {r.delta}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
+      ) : (
+        <div
+          className={`lg:col-span-7 group/marquee relative flex items-center overflow-hidden bg-[#f1f6f3] py-4 sm:py-5 ${
+            summaryRight ? "lg:order-1" : "lg:order-2"
+          }`}
+        >
+          {/* Edge Fade Masks */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 sm:w-12 bg-gradient-to-r from-[#f1f6f3] to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 sm:w-12 bg-gradient-to-l from-[#f1f6f3] to-transparent" />
+
+          <div className="animate-marquee-proof gap-4 group-hover/marquee:[animation-play-state:paused]">
+            <div className="flex shrink-0 items-center gap-4 pl-4">
+              {shots.map((shot) => (
+                <ProofScreenshotCard
+                  key={`${item.id}-${shot.label}-1`}
+                  src={shot.src}
+                  label={shot.label}
+                  projectName={item.name}
+                  onClick={() =>
+                    onOpenModal(item, shot.label.toLowerCase())
+                  }
+                />
+              ))}
+            </div>
+            <div className="flex shrink-0 items-center gap-4" aria-hidden="true">
+              {shots.map((shot) => (
+                <ProofScreenshotCard
+                  key={`${item.id}-${shot.label}-2`}
+                  src={shot.src}
+                  label={shot.label}
+                  projectName={item.name}
+                  onClick={() =>
+                    onOpenModal(item, shot.label.toLowerCase())
+                  }
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </motion.article>
   );
 }
