@@ -53,13 +53,11 @@ function ProofScreenshotCard({ src, label, projectName, onClick }) {
 function SplitProofCard({
   item,
   index,
-  isVisible,
   prefersReducedMotion,
   onOpenModal,
 }) {
   const Icon = PILL_ICONS[item.iconKey] || LuZap;
   const summaryRight = index % 2 === 1;
-  const cardDelay = 0.85 + index * 0.14;
 
   const checklistRows = [
     ...item.chips,
@@ -77,17 +75,14 @@ function SplitProofCard({
       initial={
         prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }
       }
-      animate={
-        isVisible || prefersReducedMotion
-          ? { opacity: 1, y: 0 }
-          : { opacity: 0, y: 24 }
-      }
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
       transition={
         prefersReducedMotion
           ? { duration: 0 }
           : {
               duration: 0.45,
-              delay: cardDelay,
+              delay: index === 0 ? 0.35 : 0.08,
               ease: [0.22, 1, 0.36, 1],
             }
       }
@@ -304,7 +299,11 @@ function SplitProofCard({
 
 export default function FixProofSection({ heading = FIX_PROOF_META.heading }) {
   const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, amount: 0.25 });
+  const isInView = useInView(sectionRef, {
+    once: true,
+    amount: "some",
+    margin: "0px 0px -60px 0px",
+  });
   const prefersReducedMotion = useReducedMotion();
 
   const [activeProof, setActiveProof] = useState(null);
@@ -385,14 +384,13 @@ export default function FixProofSection({ heading = FIX_PROOF_META.heading }) {
         </div>
       </div>
 
-      {/* 3 Separate Alternating Split Cards */}
+      {/* Separate Alternating Split Cards */}
       <div className="space-y-6">
         {FIX_PROOF_ITEMS.map((item, idx) => (
           <SplitProofCard
             key={item.id}
             item={item}
             index={idx}
-            isVisible={activeState}
             prefersReducedMotion={prefersReducedMotion}
             onOpenModal={openModal}
           />
