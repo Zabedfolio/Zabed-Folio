@@ -4,6 +4,7 @@ import ServiceHero from "@/components/ServiceHero";
 import FreeAuditForm from "@/components/FreeAuditForm";
 import FixProofSection from "@/components/FixProofSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import { HighlightText } from "@/components/HighlightText";
 import {
   LuCircleAlert,
   LuGauge,
@@ -75,6 +76,12 @@ export default function FreeAuditPage() {
                 <h2 className="font-bricolage text-2xl sm:text-3xl font-extrabold text-[#1a1a1a] leading-tight">
                   15 minutes of honest, actionable feedback.
                 </h2>
+                <HighlightText
+                  as="p"
+                  text="Delivered in 48 hours with zero sales pressure — just clear, prioritized fixes."
+                  highlights={["48 hours", "zero sales pressure"]}
+                  className="text-xs sm:text-sm text-black/65 leading-relaxed"
+                />
               </div>
 
               <div className="space-y-3">

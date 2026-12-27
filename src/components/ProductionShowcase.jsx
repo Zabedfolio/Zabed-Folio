@@ -8,6 +8,7 @@ import {
   HiOutlineArrowRight,
   HiOutlineSparkles,
 } from "react-icons/hi2";
+import { HighlightText } from "@/components/HighlightText";
 
 const FLAGSHIP_PROOF_CARDS = [
   {
@@ -65,9 +66,15 @@ export default function ProductionShowcase() {
             <h2 className="font-bricolage text-[clamp(1.85rem,4.5vw,3.1rem)] font-extrabold tracking-[-0.035em] text-[#1a1a1a] leading-[1.12]">
               Built, Fixed &amp; <span className="text-[#12A36B]">Measured.</span>
             </h2>
-            <p className="text-sm sm:text-base text-black/60 max-w-xl">
-              Real production sites with verified Google PageSpeed scores and measurable speed gains.
-            </p>
+            <HighlightText
+              as="p"
+              text="Real production sites with verified Google PageSpeed scores and measurable speed gains."
+              highlights={[
+                "verified Google PageSpeed scores",
+                "measurable speed gains",
+              ]}
+              className="text-sm sm:text-base text-black/60 max-w-xl"
+            />
           </div>
 
           <Link

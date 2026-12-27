@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { FaLinkedinIn } from "react-icons/fa";
 import { HiOutlineCheckBadge } from "react-icons/hi2";
+import { HighlightText } from "@/components/HighlightText";
 
 const testimonials = [
   {
@@ -13,6 +14,10 @@ const testimonials = [
     badge: "Client Review · JerseyX",
     badgeType: "client",
     avatar: "/testimonials/hasan-mahmud.jpg",
+    highlights: [
+      "creative and innovative mindset",
+      "make the website more user-friendly and better for visitors",
+    ],
     quote:
       "I’m really happy with my experience working with Zabed on my website, jerseyxsports.com. What I appreciate most is his creative and innovative mindset. He doesn’t just focus on getting the work done; he also comes up with new ideas, suggests improvements, and thinks about how to make the website more user-friendly and better for visitors. His professionalism, communication, and willingness to understand my vision have made the whole experience great. Highly recommended!",
   },
@@ -24,6 +29,10 @@ const testimonials = [
     badge: "LinkedIn Recommendation",
     badgeType: "linkedin",
     avatar: "/testimonials/redwanul-haque.png",
+    highlights: [
+      "building clean, functional websites",
+      "attention to detail and problem-solving mindset",
+    ],
     quote:
       "I have seen Zabed’s journey as a web developer very closely, and I can confidently say his passion for coding is unmatched. He is constantly learning, upgrading his skills, and building clean, functional websites. His attention to detail and problem-solving mindset are truly impressive. Whether it’s a personal project or a freelance gig, he always puts 100% into it. I highly recommend him to anyone looking for a dedicated and talented developer!",
   },
@@ -66,7 +75,12 @@ export default function TestimonialsSection() {
 
               {/* Quote */}
               <blockquote className="text-[0.96rem] sm:text-[1rem] leading-[1.75] text-black/75">
-                &ldquo;{item.quote}&rdquo;
+                &ldquo;
+                <HighlightText
+                  text={item.quote}
+                  highlights={item.highlights}
+                />
+                &rdquo;
               </blockquote>
             </div>
 
