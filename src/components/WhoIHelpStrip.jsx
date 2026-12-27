@@ -43,7 +43,7 @@ export default function WhoIHelpStrip() {
   return (
     <section
       aria-label="Which one sounds like you?"
-      className="relative z-10 pt-4 sm:pt-6"
+      className="relative z-10 pt-6 sm:pt-10"
     >
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">

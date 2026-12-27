@@ -126,7 +126,7 @@ export default function About() {
   return (
     <section id="story" className="relative z-10 pt-28 pb-40 sm:pt-36 sm:pb-52 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
-        <div className="space-y-10">
+        <div className="space-y-16 sm:space-y-24">
 
           {/* Main Hero Hook & Subline */}
           <motion.div
