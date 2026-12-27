@@ -11,39 +11,7 @@ import TestimonialsSection from "@/components/TestimonialsSection";
 import WorkProcess from "@/components/WorkProcess";
 import FaqSection from "@/components/FaqSection";
 import SiteFooter from "@/components/SiteFooter";
-import {
-  SiReact,
-  SiNextdotjs,
-  SiPostgresql,
-  SiMongodb,
-  SiNodedotjs,
-  SiStripe,
-} from 'react-icons/si';
-import { HiOutlineCode, HiOutlineArrowRight } from 'react-icons/hi';
-
-const TECH_MAP = {
-  react: { name: "React", icon: SiReact, color: "#00B4D8", bg: "rgba(0, 180, 216, 0.1)", border: "rgba(0, 180, 216, 0.25)" },
-  next: { name: "Next.js", icon: SiNextdotjs, color: "#1a1a1a", bg: "rgba(0, 0, 0, 0.06)", border: "rgba(0, 0, 0, 0.15)" },
-  node: { name: "Node.js", icon: SiNodedotjs, color: "#339933", bg: "rgba(51, 153, 51, 0.1)", border: "rgba(51, 153, 51, 0.25)" },
-  postgres: { name: "MongoDB / PostgreSQL", icon: SiPostgresql, color: "#336791", bg: "rgba(51, 103, 145, 0.1)", border: "rgba(51, 103, 145, 0.25)" },
-  mongo: { name: "MongoDB", icon: SiMongodb, color: "#13AA52", bg: "rgba(19, 170, 82, 0.1)", border: "rgba(19, 170, 82, 0.25)" },
-  stripe: { name: "Stripe", icon: SiStripe, color: "#635BFF", bg: "rgba(99, 91, 255, 0.1)", border: "rgba(99, 91, 255, 0.25)" },
-};
-
-function TechBadge({ name, techKey }) {
-  const item = TECH_MAP[techKey] || { name: name || techKey, icon: HiOutlineCode, color: "#12A36B", bg: "rgba(31, 181, 122, 0.1)", border: "rgba(18, 163, 107, 0.2)" };
-  const Icon = item.icon;
-
-  return (
-    <span
-      style={{ backgroundColor: item.bg, borderColor: item.border }}
-      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-mono text-[11.5px] font-bold align-middle shadow-sm"
-    >
-      <Icon style={{ color: item.color }} className="h-3.5 w-3.5 shrink-0" />
-      <span className="text-[#1a1a1a]">{item.name}</span>
-    </span>
-  );
-}
+import { HiOutlineArrowRight } from 'react-icons/hi';
 
 export default function About() {
   return (
@@ -204,19 +172,13 @@ export default function About() {
                   </div>
                 </div>
 
-                {/* 5 Core Buyer Tools + Full Background Link */}
-                <div className="pt-1 flex flex-wrap items-center gap-2">
-                  <TechBadge techKey="next" />
-                  <TechBadge techKey="react" />
-                  <TechBadge techKey="node" />
-                  <TechBadge techKey="postgres" />
-                  <TechBadge techKey="stripe" />
+                <div className="pt-1">
                   <Link
                     href="/more-about-page"
-                    className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-[#0F8A5A] hover:underline underline-offset-2"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0F8A5A] hover:underline underline-offset-2"
                   >
                     <span>Full background</span>
-                    <HiOutlineArrowRight className="h-3 w-3" />
+                    <HiOutlineArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </div>
